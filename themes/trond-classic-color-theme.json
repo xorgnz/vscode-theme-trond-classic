@@ -762,6 +762,75 @@
       "settings": {
         "foreground": "#FFD040"
       }
+    },
+    {
+      "scope": "source.yaml entity.name.tag",
+      "settings": {
+        "foreground": "#D0B0FF"
+      }
+    },
+    {
+      "scope": [
+        "source.yaml constant.language",
+        "source.yaml constant.language.boolean",
+        "source.yaml constant.language.null"
+      ],
+      "settings": {
+        "foreground": "#FF40FF"
+      }
+    },
+    {
+      "scope": [
+        "source.yaml punctuation.definition.block.sequence.item",
+        "source.yaml punctuation.separator.key-value",
+        "source.yaml punctuation.definition.sequence",
+        "source.yaml punctuation.definition.mapping",
+        "source.yaml punctuation.separator.sequence",
+        "source.yaml punctuation.separator.mapping",
+        "source.yaml punctuation.definition.tag"
+      ],
+      "settings": {
+        "foreground": "#FFF0C0"
+      }
+    },
+    {
+      "scope": [
+        "source.yaml keyword.control.flow.block-scalar",
+        "source.yaml entity.other.document",
+        "source.yaml keyword.other.directive",
+        "source.yaml punctuation.definition.directive"
+      ],
+      "settings": {
+        "foreground": "#6080FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": [
+        "source.yaml entity.name.type.anchor",
+        "source.yaml punctuation.definition.anchor"
+      ],
+      "settings": {
+        "foreground": "#FFD080"
+      }
+    },
+    {
+      "scope": [
+        "source.yaml variable.other.alias",
+        "source.yaml punctuation.definition.alias"
+      ],
+      "settings": {
+        "foreground": "#FF70A0"
+      }
+    },
+    {
+      "scope": [
+        "source.yaml storage.type.tag-handle",
+        "source.yaml support.type.tag"
+      ],
+      "settings": {
+        "foreground": "#00B0B0"
+      }
     }
   ],
   "semanticTokenColors": {
