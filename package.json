@@ -1,0 +1,20 @@
+{
+  "name": "trond-classic",
+  "displayName": "Trond Classic",
+  "description": "A dark theme with a black editor, amber comments and blue keywords, covering the whole VS Code workbench",
+  "version": "1.0.0",
+  "publisher": "trond",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Trond Classic",
+        "uiTheme": "vs-dark",
+        "path": "./themes/trond-classic-color-theme.json"
+      }
+    ]
+  }
+}
