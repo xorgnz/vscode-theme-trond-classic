@@ -41,3 +41,11 @@
 - Decision: Each target module exposes a name and a generate function. The build entry point holds an explicit registry of targets, loads the descriptor once, parses arguments, calls the targets and writes the files they return. Targets depend on the shared loader, the descriptor and their own mapping file, not on the entry point or on each other.
 - Context: The single build entry point must run one target or all of them, and later targets such as JetBrains must plug in without changing it.
 - Consequences: Adding a target means writing one module and adding it to the registry. Targets never write files or parse command-line arguments themselves. Target-specific options pass through the entry point. The VS Code generator is adapted to this contract when feature 01 is implemented.
+
+### Target base assets
+
+- Status: Approved
+- Source: `03-jetbrains-generator`
+- Decision: A target that needs a static base asset owns it in its own folder under `scripts/assets/<target>/`. The generator reads the asset as one of its inputs, alongside the loader, the descriptor and its mapping file. Values derived from the descriptor replace the asset's values, and the target's block in the descriptor replaces both. Anything the descriptor does not define comes unchanged from the asset.
+- Context: The JetBrains scheme must be standalone, starting from a frozen generic scheme so IDE updates cannot change it, and the descriptor holds only the theme's own values.
+- Consequences: The asset is changed only deliberately and is never regenerated from an IDE automatically. The descriptor never contains a target's bulk data. The entry point does not know about assets, so adding a target with an asset needs no entry point change.
