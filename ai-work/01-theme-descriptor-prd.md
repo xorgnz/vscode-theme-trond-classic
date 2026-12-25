@@ -12,7 +12,7 @@ Replace the hand-written VS Code theme with a YAML descriptor and a dependency-f
 
 ## Scope Boundaries
 
-- In scope: descriptor format and file; UI chrome, syntax, semantic tokens, and Python/bash/C++/Markdown refinements; Node generator; equivalence check; repo layout; `npm run build`.
+- In scope: descriptor format and file; UI chrome, syntax, semantic tokens, and Python/bash/C++/Markdown/YAML refinements; Node generator; equivalence check; repo layout; `npm run build`.
 - Out of scope: jEdit and JetBrains generators; byte-for-byte output; light variants or new colors; marketplace publishing.
 - Assumptions/constraints: YAML and Node; no third-party dependencies if practical; `package.json` manifest fields and theme path unchanged; descriptor names must not mirror VS Code scope or workbench keys.
 
@@ -21,7 +21,7 @@ Replace the hand-written VS Code theme with a YAML descriptor and a dependency-f
 ### Descriptor
 
 - R1. A named palette. Roles refer to palette entries, so a color is defined once.
-- R2. Agnostic syntax roles that cover every distinction in the current theme, including the four comment kinds (line, block, doc, doc tag), string vs. string quote, six Markdown heading levels, and the Python, bash and C++ refinements. Each role can carry a foreground color and font style.
+- R2. Agnostic syntax roles that cover every distinction in the current theme, including the four comment kinds (line, block, doc, doc tag), string vs. string quote, six Markdown heading levels, and the Python, bash, C++ and YAML refinements. Each role can carry a foreground color and font style.
 - R3. Agnostic UI roles for workbench chrome, such as surface, border, accent, selection, widget and state colors. Chrome a role can't express goes in a VS Code-only section.
 - R4. A separate semantic-tokens section for the 17 semantic token types.
 - R5. Per-target sections, starting with a VS Code section for scope lists and keys the generator needs. Other targets can add sections later.

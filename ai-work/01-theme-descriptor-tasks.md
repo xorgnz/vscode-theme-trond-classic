@@ -5,11 +5,11 @@
   - [x] 1.2 - Ignore `node_modules/` in `.gitignore`
   - [x] 1.3 - Copy the current theme to `scripts/fixtures/original-theme.json` as the equivalence baseline
   - [x] 1.4 - Check that `npm install` and `npm run build` run (the build may be a stub at this point)
-- [ ] 2 - Inventory the current theme into agnostic roles
-  - [ ] 2.1 - List every distinction the 74 token rules, 17 semantic tokens and 139 UI keys make
-  - [ ] 2.2 - Design the role hierarchy and language refinements, and the UI role set
-  - [ ] 2.3 - Record the inventory-to-role table as a working note for tasks 3 to 6
-  - [ ] 2.4 - Check that every token rule, semantic token and UI key has a destination role or a VS Code-only entry
+- [x] 2 - Inventory the current theme into agnostic roles
+  - [x] 2.1 - List every distinction the 74 token rules, 17 semantic tokens and 139 UI keys make
+  - [x] 2.2 - Design the role hierarchy and language refinements, and the UI role set
+  - [x] 2.3 - Record the inventory-to-role table as a working note for tasks 3 to 6
+  - [x] 2.4 - Check that every token rule, semantic token and UI key has a destination role or a VS Code-only entry
 - [ ] 3 - Write the descriptor: palette and UI roles
   - [ ] 3.1 - Create `descriptor/trond-classic.yaml` with theme metadata and the named palette
   - [ ] 3.2 - Add the agnostic UI roles
@@ -22,7 +22,8 @@
   - [ ] 5.2 - Add the bash refinements
   - [ ] 5.3 - Add the C++ refinements
   - [ ] 5.4 - Add the Markdown refinements (six heading levels, emphasis, code, links, quotes, lists, tables)
-  - [ ] 5.5 - Check each refinement against the inventory from task 2
+  - [ ] 5.5 - Add the YAML refinements (keys, directives, anchors)
+  - [ ] 5.6 - Check each refinement against the inventory from task 2
 - [ ] 6 - Write the descriptor: semantic tokens and VS Code target block
   - [ ] 6.1 - Add the semantic-tokens section for the 17 token types
   - [ ] 6.2 - Add the `targets.vscode` block for chrome and details no role can express
@@ -123,7 +124,7 @@
 
 **Outcome:** The language-specific rules of the current theme are expressed in the languages section.
 
-**Scope:** Python (keywords, `self`/`cls`, decorators, builtins, classes, f-string fields, escapes, string prefixes), bash (keywords, variables, options, builtins, command names), C++ (types, modifiers, preprocessor, attributes, namespaces, members, punctuation; applies only to C++ files), Markdown (six heading levels, bold, italic, inline code, links, quotes, lists, tables).
+**Scope:** Python (keywords, `self`/`cls`, decorators, builtins, classes, f-string fields, escapes, string prefixes), bash (keywords, variables, options, builtins, command names), C++ (types, modifiers, preprocessor, attributes, namespaces, members, punctuation; applies only to C++ files), Markdown (six heading levels, bold, italic, inline code, links, quotes, lists, tables), YAML (keys, directives and document markers, anchors).
 
 **Acceptance criteria:**
 - Each refinement overrides a general role or adds a role beneath a general parent.
