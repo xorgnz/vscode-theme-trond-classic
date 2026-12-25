@@ -1,7 +1,7 @@
 ## Tasks
 
 - [ ] 1 - Set up tooling and preserve the reference theme
-  - [ ] 1.1 - Add the `yaml` dev dependency and an `npm run build` script to `package.json`
+  - [ ] 1.1 - Add the `yaml` dev dependency and an `npm run build` script (running `node scripts/build.js`) to `package.json`
   - [ ] 1.2 - Ignore `node_modules/` in `.gitignore`
   - [ ] 1.3 - Copy the current theme to `scripts/fixtures/original-theme.json` as the equivalence baseline
   - [ ] 1.4 - Check that `npm install` and `npm run build` run (the build may be a stub at this point)
@@ -36,11 +36,11 @@
   - [ ] 8.1 - Create `scripts/mappings/vscode.yaml` mapping each syntax role to its TextMate scopes
   - [ ] 8.2 - Map each UI role to its workbench keys and each semantic token to its VS Code token type
   - [ ] 8.3 - Check that every role in the descriptor is mapped or deliberately unmapped
-- [ ] 9 - Write the VS Code generator
-  - [ ] 9.1 - Create `scripts/generate-vscode.js` with the default input and output paths
-  - [ ] 9.2 - Support optional input and output arguments
-  - [ ] 9.3 - Merge the `targets.vscode` block and write `themes/trond-classic-color-theme.json`
-  - [ ] 9.4 - Check that `npm run build` runs and writes a valid theme
+- [ ] 9 - Write the build entry point and VS Code generator
+  - [ ] 9.1 - Create `scripts/build.js`: parse arguments, load the descriptor once, hold an explicit registry of targets, call the requested target (or all), and write the files each returns
+  - [ ] 9.2 - Create `scripts/generate-vscode.js` exposing a name and a generate function that returns the theme file content (no file writing, no argument parsing)
+  - [ ] 9.3 - Support optional input and output path arguments in the entry point, and merge the `targets.vscode` block in the generator
+  - [ ] 9.4 - Check that `npm run build -- vscode` and `npm run build -- all` run and write a valid theme, and that an unknown target fails clearly
 - [ ] 10 - Write the equivalence check
   - [ ] 10.1 - Create `scripts/check-equivalence.js` comparing UI keys and semantic tokens
   - [ ] 10.2 - Resolve the winning color and font style for every scope name in either theme (most specific match, later rules win ties)
@@ -175,14 +175,14 @@
 <!-- task:8:end -->
 
 <!-- task:9:start -->
-### 9 - Write the VS Code generator
+### 9 - Write the build entry point and VS Code generator
 
-**Outcome:** `node scripts/generate-vscode.js` writes a valid VS Code theme from the descriptor.
+**Outcome:** `npm run build -- vscode` writes a valid VS Code theme from the descriptor, through an entry point that later targets can plug into.
 
-**Scope:** Reads `descriptor/trond-classic.yaml` by default, accepts optional input and output paths, uses the loader and the mapping file, and merges the `targets.vscode` block. The generator depends only on the loader, the descriptor and its own mapping.
+**Scope:** Follows the approved generator contract. The entry point (`scripts/build.js`) owns argument parsing, the target registry, loading the descriptor (default `descriptor/trond-classic.yaml`, optional input and output paths) and writing files. The VS Code generator (`scripts/generate-vscode.js`) exposes a name and a generate function, uses the loader's output and its own mapping, merges the `targets.vscode` block, and returns the theme content. It depends only on the loader, the descriptor and its mapping.
 
 **Acceptance criteria:**
-- `npm run build` writes `themes/trond-classic-color-theme.json`.
+- `npm run build -- vscode` and `npm run build -- all` write `themes/trond-classic-color-theme.json`.
 - The output is valid JSON with the same top-level keys as the original.
 
 **Dependencies:** 7, 8.

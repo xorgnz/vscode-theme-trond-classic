@@ -28,9 +28,9 @@ Replace the hand-written VS Code theme with a YAML descriptor and a dependency-f
 
 ### Generator
 
-- R6. `scripts/generate-vscode.js` reads `descriptor/trond-classic.yaml` by default, accepts optional input and output paths, and writes `themes/trond-classic-color-theme.json`.
+- R6. `scripts/build.js <target>` is the single entry point and accepts a target name or `all`. `scripts/generate-vscode.js` is the VS Code target: it reads `descriptor/trond-classic.yaml` by default, accepts optional input and output paths, and writes `themes/trond-classic-color-theme.json`.
 - R7. Node only. If a YAML parser is needed, the descriptor is read with a small built-in parser, or the dependency is justified and recorded in the tech stack.
-- R8. `npm run build` runs the generator. The generated theme is committed.
+- R8. `npm run build` calls `scripts/build.js` directly, so `npm run build -- vscode` or `npm run build -- all` works. The generated theme is committed.
 
 ### Verification
 
