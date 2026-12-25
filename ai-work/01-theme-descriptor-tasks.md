@@ -1,0 +1,248 @@
+## Tasks
+
+- [ ] 1 - Set up tooling and preserve the reference theme
+  - [ ] 1.1 - Add the `yaml` dev dependency and an `npm run build` script to `package.json`
+  - [ ] 1.2 - Ignore `node_modules/` in `.gitignore`
+  - [ ] 1.3 - Copy the current theme to `scripts/fixtures/original-theme.json` as the equivalence baseline
+  - [ ] 1.4 - Check that `npm install` and `npm run build` run (the build may be a stub at this point)
+- [ ] 2 - Inventory the current theme into agnostic roles
+  - [ ] 2.1 - List every distinction the 74 token rules, 17 semantic tokens and 139 UI keys make
+  - [ ] 2.2 - Design the role hierarchy and language refinements, and the UI role set
+  - [ ] 2.3 - Record the inventory-to-role table as a working note for tasks 3 to 6
+  - [ ] 2.4 - Check that every token rule, semantic token and UI key has a destination role or a VS Code-only entry
+- [ ] 3 - Write the descriptor: palette and UI roles
+  - [ ] 3.1 - Create `descriptor/trond-classic.yaml` with theme metadata and the named palette
+  - [ ] 3.2 - Add the agnostic UI roles
+  - [ ] 3.3 - Check that the file parses and every role refers to a palette entry
+- [ ] 4 - Write the descriptor: general syntax roles
+  - [ ] 4.1 - Add the role hierarchy with styles (comment kinds, string and quote, keyword, number, operator, punctuation and so on)
+  - [ ] 4.2 - Check that no role names copy VS Code scope names
+- [ ] 5 - Write the descriptor: language refinements
+  - [ ] 5.1 - Add the Python refinements
+  - [ ] 5.2 - Add the bash refinements
+  - [ ] 5.3 - Add the C++ refinements
+  - [ ] 5.4 - Add the Markdown refinements (six heading levels, emphasis, code, links, quotes, lists, tables)
+  - [ ] 5.5 - Check each refinement against the inventory from task 2
+- [ ] 6 - Write the descriptor: semantic tokens and VS Code target block
+  - [ ] 6.1 - Add the semantic-tokens section for the 17 token types
+  - [ ] 6.2 - Add the `targets.vscode` block for chrome and details no role can express
+  - [ ] 6.3 - Check that the agnostic sections contain no VS Code keys or scope names
+- [ ] 7 - Build the shared descriptor loader
+  - [ ] 7.1 - Create `scripts/lib/` with a loader that parses the YAML and resolves palette references
+  - [ ] 7.2 - Add role resolution with inheritance and language overrides
+  - [ ] 7.3 - Report clear errors for unknown palette names, unknown roles and cycles
+  - [ ] 7.4 - Check the loader on the real descriptor
+- [ ] 8 - Write the VS Code mapping file
+  - [ ] 8.1 - Create `scripts/mappings/vscode.yaml` mapping each syntax role to its TextMate scopes
+  - [ ] 8.2 - Map each UI role to its workbench keys and each semantic token to its VS Code token type
+  - [ ] 8.3 - Check that every role in the descriptor is mapped or deliberately unmapped
+- [ ] 9 - Write the VS Code generator
+  - [ ] 9.1 - Create `scripts/generate-vscode.js` with the default input and output paths
+  - [ ] 9.2 - Support optional input and output arguments
+  - [ ] 9.3 - Merge the `targets.vscode` block and write `themes/trond-classic-color-theme.json`
+  - [ ] 9.4 - Check that `npm run build` runs and writes a valid theme
+- [ ] 10 - Write the equivalence check
+  - [ ] 10.1 - Create `scripts/check-equivalence.js` comparing UI keys and semantic tokens
+  - [ ] 10.2 - Resolve the winning color and font style for every scope name in either theme (most specific match, later rules win ties)
+  - [ ] 10.3 - Support an allowlist file for intended differences and exit non-zero on any other mismatch
+  - [ ] 10.4 - Check that it fails on a deliberately broken theme
+- [ ] 11 - Reach equivalence
+  - [ ] 11.1 - Run the check and fix descriptor and mapping gaps until it passes
+  - [ ] 11.2 - Justify each allowlist entry in a comment, keeping the allowlist as short as possible
+  - [ ] 11.3 - Commit the regenerated theme and confirm `package.json` needs no manifest change
+  - [ ] 11.4 - Compare the example files in `examples/` by eye with the theme active
+- [ ] 12 - Update the documentation
+  - [ ] 12.1 - Update `README.md` for the descriptor, the build command and the layout
+  - [ ] 12.2 - Update `ai-work/00-project-overview.md` for the new current system
+  - [ ] 12.3 - Check that the README instructions work from a clean checkout
+- [ ] 13 - Write the tests
+  - [ ] 13.1 - Test role inheritance and language overrides with `node --test`
+  - [ ] 13.2 - Test palette resolution and error reporting
+  - [ ] 13.3 - Test the generator output shape and the equivalence check's detection
+  - [ ] 13.4 - Add an `npm test` script and check that it passes
+
+## Task Details
+
+<!-- task:1:start -->
+### 1 - Set up tooling and preserve the reference theme
+
+**Outcome:** The repo can install dev dependencies and run `npm run build`, and the original theme is preserved as the equivalence baseline.
+
+**Scope:** `package.json` (`devDependencies` with `yaml` per `TC2.1`, a `build` script, no change to the extension manifest fields), `.gitignore`, `scripts/fixtures/original-theme.json`.
+
+**Acceptance criteria:**
+- `npm install` succeeds and `npm run build` runs.
+- `scripts/fixtures/original-theme.json` is byte-identical to the current `themes/trond-classic-color-theme.json`.
+- The extension manifest fields in `package.json` are unchanged.
+<!-- task:1:end -->
+
+<!-- task:2:start -->
+### 2 - Inventory the current theme into agnostic roles
+
+**Outcome:** A reviewed table showing where each existing distinction lands in the role hierarchy, language refinements, UI roles or the VS Code-only block.
+
+**Scope:** Analysis only, with the result kept as a working note. Follows the approved role taxonomy: a hierarchy with inheritance, and language refinements in a separate section.
+
+**Acceptance criteria:**
+- Every token rule, semantic token and UI key is accounted for.
+- No role name copies a VS Code scope name or workbench key.
+- Distinctions such as the four comment kinds and six heading levels are each represented.
+<!-- task:2:end -->
+
+<!-- task:3:start -->
+### 3 - Write the descriptor: palette and UI roles
+
+**Outcome:** The first part of the descriptor holds the metadata, the palette and the UI roles.
+
+**Scope:** `descriptor/trond-classic.yaml`. Colors are defined once in the palette and referred to by name.
+
+**Acceptance criteria:**
+- The file parses.
+- Every role refers to an existing palette entry.
+- Colors match the original theme.
+
+**Dependencies:** 2.
+<!-- task:3:end -->
+
+<!-- task:4:start -->
+### 4 - Write the descriptor: general syntax roles
+
+**Outcome:** The general syntax roles are defined as a hierarchy with styles.
+
+**Scope:** Roles for comments (line, block, doc, doc tag), strings, string quotes, keywords, numbers, operators, punctuation and the other general distinctions from task 2.
+
+**Acceptance criteria:**
+- Child roles inherit from their parent unless they define their own style.
+- Role names are language concepts, not VS Code scope names.
+
+**Dependencies:** 3.
+<!-- task:4:end -->
+
+<!-- task:5:start -->
+### 5 - Write the descriptor: language refinements
+
+**Outcome:** The language-specific rules of the current theme are expressed in the languages section.
+
+**Scope:** Python (keywords, `self`/`cls`, decorators, builtins, classes, f-string fields, escapes, string prefixes), bash (keywords, variables, options, builtins, command names), C++ (types, modifiers, preprocessor, attributes, namespaces, members, punctuation; applies only to C++ files), Markdown (six heading levels, bold, italic, inline code, links, quotes, lists, tables).
+
+**Acceptance criteria:**
+- Each refinement overrides a general role or adds a role beneath a general parent.
+- The C++ rules still apply to C++ files only.
+
+**Dependencies:** 4.
+<!-- task:5:end -->
+
+<!-- task:6:start -->
+### 6 - Write the descriptor: semantic tokens and VS Code target block
+
+**Outcome:** Semantic token colors have their own section, and VS Code-only details live in `targets.vscode`.
+
+**Scope:** The 17 semantic token types as a separate section (per the PRD). The target block holds only what no agnostic role can express, such as raw scope rules and chrome with no UI role.
+
+**Acceptance criteria:**
+- Agnostic sections contain no VS Code keys or scope names.
+- Anything in the target block is there for a stated reason.
+
+**Dependencies:** 3, 4, 5.
+<!-- task:6:end -->
+
+<!-- task:7:start -->
+### 7 - Build the shared descriptor loader
+
+**Outcome:** A loader in `scripts/lib/` that every generator can reuse, so the parsing and role-resolution logic does not live inside `generate-vscode.js`.
+
+**Scope:** Parsing with the `yaml` package, palette reference resolution, role inheritance and language overrides. The loader knows nothing about any target's native keys.
+
+**Acceptance criteria:**
+- Resolved roles carry final colors and styles.
+- Unknown palette names, unknown roles and inheritance cycles produce clear errors.
+
+**Dependencies:** 6.
+<!-- task:7:end -->
+
+<!-- task:8:start -->
+### 8 - Write the VS Code mapping file
+
+**Outcome:** A data file that owns the translation from agnostic roles to VS Code scopes and keys.
+
+**Scope:** `scripts/mappings/vscode.yaml`. Per the approved role-to-target mapping decision, this file is owned by the VS Code generator and the descriptor holds no mappings.
+
+**Acceptance criteria:**
+- Every role is mapped or listed as deliberately unmapped.
+- Scope names carried over from the old theme are kept as they are.
+
+**Dependencies:** 2, 6.
+<!-- task:8:end -->
+
+<!-- task:9:start -->
+### 9 - Write the VS Code generator
+
+**Outcome:** `node scripts/generate-vscode.js` writes a valid VS Code theme from the descriptor.
+
+**Scope:** Reads `descriptor/trond-classic.yaml` by default, accepts optional input and output paths, uses the loader and the mapping file, and merges the `targets.vscode` block. The generator depends only on the loader, the descriptor and its own mapping.
+
+**Acceptance criteria:**
+- `npm run build` writes `themes/trond-classic-color-theme.json`.
+- The output is valid JSON with the same top-level keys as the original.
+
+**Dependencies:** 7, 8.
+<!-- task:9:end -->
+
+<!-- task:10:start -->
+### 10 - Write the equivalence check
+
+**Outcome:** `scripts/check-equivalence.js` compares two themes by effective colors and exits non-zero on any unexplained difference.
+
+**Scope:** Compares UI keys and semantic tokens directly, and the winning color and font style for every scope name in either theme (most specific scope match, later rules win ties). Depends on generator output only, not on generator internals.
+
+**Acceptance criteria:**
+- It reports every mismatch with the scope or key.
+- An allowlist file excuses intended differences.
+- It fails on a deliberately broken theme.
+
+**Dependencies:** 1.
+<!-- task:10:end -->
+
+<!-- task:11:start -->
+### 11 - Reach equivalence
+
+**Outcome:** The generated theme is equivalent to the original, and the generated file is committed as the new baseline.
+
+**Scope:** Iterating on the descriptor and mapping file until the check passes, then a visual check of `examples/`.
+
+**Acceptance criteria:**
+- The equivalence check passes with an empty or justified allowlist.
+- Changing a palette color and running `npm run build` changes it everywhere it is used.
+- The example files look the same as before.
+
+**Dependencies:** 9, 10.
+<!-- task:11:end -->
+
+<!-- task:12:start -->
+### 12 - Update the documentation
+
+**Outcome:** The README and project overview describe the descriptor workflow.
+
+**Scope:** `README.md` (layout, build command, how to edit the descriptor) and `ai-work/00-project-overview.md` (current system, directory guide).
+
+**Acceptance criteria:**
+- A new reader can edit a color and rebuild by following the README.
+- The overview no longer describes the VS Code file as the source of truth.
+
+**Dependencies:** 11.
+<!-- task:12:end -->
+
+<!-- task:13:start -->
+### 13 - Write the tests
+
+**Outcome:** Automated tests cover the loader, generator and equivalence check.
+
+**Scope:** Tests use `node --test` and need no new dependency. They sit after all implementation tasks, per the planning default.
+
+**Acceptance criteria:**
+- Tests cover role inheritance, language overrides, palette resolution and error reporting.
+- Tests confirm the equivalence check detects a broken theme.
+- `npm test` passes.
+
+**Dependencies:** 7, 9, 10.
+<!-- task:13:end -->
