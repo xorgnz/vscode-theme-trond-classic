@@ -1,10 +1,10 @@
 ## Tasks
 
-- [ ] 1 - Set up tooling and preserve the reference theme
-  - [ ] 1.1 - Add the `yaml` dev dependency and an `npm run build` script (running `node scripts/build.js`) to `package.json`
-  - [ ] 1.2 - Ignore `node_modules/` in `.gitignore`
-  - [ ] 1.3 - Copy the current theme to `scripts/fixtures/original-theme.json` as the equivalence baseline
-  - [ ] 1.4 - Check that `npm install` and `npm run build` run (the build may be a stub at this point)
+- [x] 1 - Set up tooling and preserve the reference theme
+  - [x] 1.1 - Add the `yaml` dev dependency and an `npm run build` script (running `node scripts/build.js`) to `package.json`
+  - [x] 1.2 - Ignore `node_modules/` in `.gitignore`
+  - [x] 1.3 - Copy the current theme to `scripts/fixtures/original-theme.json` as the equivalence baseline
+  - [x] 1.4 - Check that `npm install` and `npm run build` run (the build may be a stub at this point)
 - [ ] 2 - Inventory the current theme into agnostic roles
   - [ ] 2.1 - List every distinction the 74 token rules, 17 semantic tokens and 139 UI keys make
   - [ ] 2.2 - Design the role hierarchy and language refinements, and the UI role set
