@@ -10,10 +10,10 @@
   - [x] 2.2 - Design the role hierarchy and language refinements, and the UI role set
   - [x] 2.3 - Record the inventory-to-role table as a working note for tasks 3 to 6
   - [x] 2.4 - Check that every token rule, semantic token and UI key has a destination role or a VS Code-only entry
-- [ ] 3 - Write the descriptor: palette and UI roles
-  - [ ] 3.1 - Create `descriptor/trond-classic.yaml` with theme metadata and the named palette
-  - [ ] 3.2 - Add the agnostic UI roles
-  - [ ] 3.3 - Check that the file parses and every role refers to a palette entry
+- [x] 3 - Write the descriptor: palette and UI roles
+  - [x] 3.1 - Create `descriptor/trond-classic.yaml` with theme metadata and the named palette
+  - [x] 3.2 - Add the agnostic UI roles
+  - [x] 3.3 - Check that the file parses and every role refers to a palette entry
 - [ ] 4 - Write the descriptor: general syntax roles
   - [ ] 4.1 - Add the role hierarchy with styles (comment kinds, string and quote, keyword, number, operator, punctuation and so on)
   - [ ] 4.2 - Check that no role names copy VS Code scope names

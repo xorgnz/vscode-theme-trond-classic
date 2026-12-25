@@ -1,0 +1,184 @@
+# Trond Classic theme descriptor: the source of truth for the theme's colors and styles.
+# Editor-neutral: no editor's key or scope names belong outside the `targets` section.
+#
+# palette: every color is defined once here, as "#RRGGBB" or "#RRGGBBAA".
+# ui:      role path -> palette name. Paths use "/", for example surface/base.
+
+meta:
+  name: Trond Classic
+  type: dark
+
+palette:
+  # Neutrals, grays named by their channel value
+  black: "#000000"
+  white: "#FFFFFF"
+  gray-0c: "#0C0C0C"
+  gray-10: "#101010"
+  gray-14: "#141414"
+  gray-16: "#161616"
+  gray-1c: "#1C1C1C"
+  gray-26: "#262626"
+  gray-2a: "#2A2A2A"
+  gray-33: "#333333"
+  gray-3a: "#3A3A3A"
+  gray-60: "#606060"
+  gray-70: "#707070"
+  gray-80: "#808080"
+  gray-90: "#909090"
+  gray-b0: "#B0B0B0"
+  gray-c0: "#C0C0C0"
+  gray-c8: "#C8C8C8"
+  gray-e0: "#E0E0E0"
+
+  # Translucent
+  shadow: "#00000099"
+  gray-veil-faint: "#80808033"
+  gray-veil: "#80808066"
+  gray-veil-strong: "#808080AA"
+  amber-veil: "#44300055"
+
+  # Blues
+  ink: "#0A0A1A"
+  navy-dim: "#1A1A40"
+  navy-deep: "#02005A"
+  navy: "#000066"
+  navy-bright: "#000099"
+  cobalt-dim: "#1A1AA0"
+  cobalt: "#2040C0"
+  cobalt-bright: "#3050E0"
+  blue: "#6080FF"
+  blue-soft: "#80A0FF"
+  blue-pale: "#90A8FF"
+  steel: "#B0C4E8"
+  sky: "#52A9FF"
+  azure: "#2EA4F3"
+  cerulean: "#42A1D3"
+
+  # Purples and pinks
+  violet: "#B080FF"
+  lavender-bright: "#D1ADFA"
+  lavender: "#D0B0FF"
+  plum: "#700070"
+  magenta: "#FF40FF"
+  rose: "#FF70A0"
+  pink: "#FFB0D0"
+
+  # Cyans and teals
+  cyan: "#00D0D0"
+  cyan-mid: "#00C0C0"
+  teal: "#00B0B0"
+  teal-blue: "#3199A6"
+  aqua: "#50C0D0"
+  turquoise: "#00E0B0"
+
+  # Greens
+  sea-green: "#219178"
+  forest: "#10894B"
+  green-dark: "#008225"
+  green-mid: "#30C030"
+  green-pure: "#00D000"
+  green: "#60FF60"
+  green-soft: "#70FF70"
+  emerald: "#40E080"
+  spring: "#00FF73"
+  lime: "#C8FF80"
+  lime-pale: "#E0FFA0"
+
+  # Yellows, ambers and browns
+  olive-deep: "#333300"
+  yellow: "#FFFF00"
+  mustard: "#E0E000"
+  gold: "#FFD040"
+  sand: "#FFD080"
+  apricot-light: "#FFCC70"
+  apricot: "#FFB43C"
+  peach: "#FFB060"
+  coral: "#FF9060"
+  amber: "#FFA000"
+  amber-dark: "#E39000"
+  ochre: "#885500"
+  bronze: "#805000"
+  cream: "#FFF0C0"
+  umber: "#441100"
+
+  # Reds
+  red: "#FF6060"
+  maroon: "#330000"
+  olive-brown: "#332800"
+
+ui:
+  # Backgrounds
+  surface/base: black
+  surface/chrome: gray-0c
+  surface/section: gray-16
+  surface/raised: gray-14
+  surface/field: gray-10
+  surface/hover: gray-1c
+  surface/preview: ink
+
+  # Text and icons
+  text/editor: white
+  text/strong: white
+  text/bright: gray-e0
+  text/base: gray-c8
+  text/icon: gray-c0
+  text/unfocused: gray-b0
+  text/muted: gray-90
+  text/inactive: gray-80
+  text/faint: gray-70
+  text/disabled: gray-60
+  text/on-accent: black
+
+  # Lines
+  border/base: gray-2a
+  border/strong: gray-3a
+  border/separator: gray-33
+  border/shadow: shadow
+
+  # Accents
+  accent/primary: amber
+  accent/primary-dim: bronze
+  accent/primary-wash: amber-veil
+  accent/secondary: blue
+  accent/secondary-hover: blue-pale
+
+  # Selection
+  selection/editor: navy-deep
+  selection/text: navy-bright
+  selection/active: navy
+  selection/inactive: navy-dim
+
+  # Editor highlights
+  highlight/line: olive-deep
+  highlight/match: plum
+  highlight/fold: umber
+
+  # Buttons
+  button/primary: cobalt
+  button/primary-hover: cobalt-bright
+  button/secondary: gray-26
+  button/secondary-hover: gray-33
+
+  # Status bar
+  statusbar/base: navy
+  statusbar/hover: cobalt-dim
+  statusbar/no-project: umber
+  statusbar/debugging: ochre
+
+  # Scrollbar
+  scrollbar/idle: gray-veil-faint
+  scrollbar/hover: gray-veil
+  scrollbar/active: gray-veil-strong
+
+  # Problem states
+  state/error: red
+  state/error-surface: maroon
+  state/warning: gold
+  state/warning-surface: olive-brown
+
+  # Version control
+  vcs/added: green
+  vcs/modified: gold
+  vcs/deleted: red
+  vcs/conflict: magenta
+  vcs/ignored: gray-60
