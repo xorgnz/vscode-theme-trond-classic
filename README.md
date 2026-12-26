@@ -30,6 +30,7 @@ Delete an entry you don't want.
 | `npm run build` | Writes `themes/trond-classic-color-theme.json` from the descriptor |
 | `npm run deploy` | Builds, then installs the theme into each VS Code in `deploy.local.json` |
 | `npm run check` | Checks that the built theme styles everything the original theme did |
+| `npm test` | Tests the loader, the generator and the coverage check, and checks sample code against VS Code's own grammars |
 | `npm run swatches` | Opens a page of every color and where it is used, and lists shared colors |
 
 ## Changing colors
@@ -81,6 +82,7 @@ JavaScript, TypeScript, Java, C# and PHP do not have their own concepts yet, so 
 | :----- | :---- |
 | `descriptor/` | The theme's design |
 | `scripts/` | Build, deploy, check and swatch scripts. `scripts/fixtures/` keeps the original hand-written theme, which `npm run check` reads |
+| `test/` | Tests, run by `npm test` |
 | `themes/` | Generated themes, committed |
 | `examples/` | Sample code |
 | `ai-work/` | Planning documents |
@@ -88,5 +90,5 @@ JavaScript, TypeScript, Java, C# and PHP do not have their own concepts yet, so 
 ## Limitations
 
 - Some scope names in `editor-vscode.yaml` were carried over from the original theme and may not exist in the real grammars, so a few tokens may stay uncolored.
-- `npm run check` confirms that each rule exists with the right color. It does not confirm that the rule wins for a given piece of code, since VS Code may prefer a more specific one. To see what colors a token, run **Developer: Inspect Editor Tokens and Scopes**, then add its scope under the right concept in `editor-vscode.yaml`.
+- `npm run check` confirms that each rule exists with the right color. It does not confirm that the rule wins for a given piece of code, since VS Code may prefer a more specific one. `npm test` checks this for a few samples per language, and skips that part where VS Code is not installed. To see what colors a token, run **Developer: Inspect Editor Tokens and Scopes**, then add its scope under the right concept in `editor-vscode.yaml`.
 - Semantic highlighting is on. Where a language server supplies semantic tokens (for example Pylance for Python), those colors override the others.

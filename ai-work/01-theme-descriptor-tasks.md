@@ -60,11 +60,12 @@
   - [x] 13.1 - Update `README.md` for the descriptor, the build command and the layout
   - [x] 13.2 - Update `ai-work/00-project-overview.md` for the new current system
   - [x] 13.3 - Check that the README instructions work from a clean checkout
-- [ ] 14 - Write the tests
-  - [ ] 14.1 - Test role inheritance and language overrides with `node --test`
-  - [ ] 14.2 - Test palette resolution and error reporting
-  - [ ] 14.3 - Test the generator output shape and the coverage check's detection
-  - [ ] 14.4 - Add an `npm test` script and check that it passes
+- [x] 14 - Write the tests
+  - [x] 14.1 - Test role inheritance and language overrides with `node --test`
+  - [x] 14.2 - Test palette resolution and error reporting
+  - [x] 14.3 - Test the generator output shape and the coverage check's detection
+  - [x] 14.4 - Add an `npm test` script and check that it passes
+  - [x] 14.5 - Check sample code against VS Code's own grammars, skipping where VS Code is absent
 
 ## Task Details
 
@@ -262,6 +263,7 @@
 **Acceptance criteria:**
 - Tests cover role inheritance, language overrides, palette resolution and error reporting.
 - Tests confirm the coverage check detects a broken theme.
+- 14.5: sample code gets the intended colors under VS Code's own grammars; the test is skipped where VS Code is not installed.
 - `npm test` passes.
 
 **Dependencies:** 7, 9, 11.
