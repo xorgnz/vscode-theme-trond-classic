@@ -24,10 +24,10 @@
   - [x] 5.4 - Add the Markdown refinements (six heading levels, emphasis, code, links, quotes, lists, tables)
   - [x] 5.5 - Add the YAML refinements (keys, directives, anchors)
   - [x] 5.6 - Check each refinement against the inventory from task 2
-- [ ] 6 - Write the descriptor: semantic tokens and VS Code target block
-  - [ ] 6.1 - Add the semantic-tokens section for the 17 token types
-  - [ ] 6.2 - Complete the `targets.vscode` block (window chrome is in place) with details no role can express
-  - [ ] 6.3 - Check that the agnostic sections contain no VS Code keys or scope names
+- [x] 6 - Write the descriptor: semantic tokens and VS Code target block
+  - [x] 6.1 - Add the semantic-tokens section for the 17 token types
+  - [x] 6.2 - Complete the `targets.vscode` block (window chrome is in place) with details no role can express
+  - [x] 6.3 - Check that the agnostic sections contain no VS Code keys or scope names
 - [ ] 7 - Build the shared descriptor loader
   - [ ] 7.1 - Create `scripts/lib/` with a loader that parses the YAML and resolves palette references
   - [ ] 7.2 - Add role resolution with inheritance and language overrides

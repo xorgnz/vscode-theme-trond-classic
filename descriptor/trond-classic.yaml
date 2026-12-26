@@ -13,6 +13,7 @@
 # syntax:  role path -> {color: palette name, style: [bold | italic | underline | strikethrough]}.
 #          A role takes each of `color` and `style` from its parent path when it does not set it,
 #          so {} inherits everything. `style: []` means plain, even under a styled parent.
+#          Only markup roles use a font style.
 # languages: language -> role path -> the same form as syntax. Each role overrides a general
 #          role or adds one beneath it, and applies to that language only.
 
@@ -443,21 +444,21 @@ syntax:
   comment: {color: amber/base}
   comment/block: {color: amber/dark}
   comment/doc: {color: amber/light}
-  comment/doc/tag: {color: amber/lighter}
+  comment/doc/tag: {color: amber/lightest}
 
   # Literals
   string: {color: blue/lighter}
   string/quote: {color: lime/lighter}
   string/escape: {color: gold/light}
-  string/placeholder: {color: gold/light}
-  string/regexp: {color: orange/light}
+  string/placeholder: {color: gold/base}
+  string/regexp: {color: orange/lighter}
   number: {color: yellow/base}
   constant: {}
   constant/builtin: {color: magenta/light}
 
   # Keywords, operators and punctuation
   keyword: {color: blue/light}
-  operator: {color: lime/lighter}
+  operator: {color: lime/lightest}
   punctuation: {color: gold/lighter}
   punctuation/bracket: {}
 
@@ -465,11 +466,12 @@ syntax:
   function: {color: green/lighter}
   function/builtin: {color: mint/base-faded}
   type: {color: cyan/dark}
-  type/builtin: {color: cyan/dark}
-  variable: {color: pink/lighter}
+  type/builtin: {color: cyan/base}
+  type/namespace: {color: cerulean/base-faded}
+  variable: {color: pink/light}
   variable/parameter: {color: pink/lighter}
   variable/member: {color: purple/lighter}
-  variable/self: {color: orange/light, style: [italic]}
+  variable/self: {color: orange/light}
   annotation: {color: amber/lighter}
 
   # Markup
@@ -479,31 +481,30 @@ syntax:
   markup/italic: {color: mint/base, style: [italic]}
   markup/bold-italic: {color: azure/light, style: [bold, italic]}
   markup/strikethrough: {color: gray/90, style: [strikethrough]}
-  markup/code: {color: purple/lighter}
-  markup/quote: {color: blue/lighter, style: [italic]}
+  markup/code: {color: purple/lightest}
+  markup/quote: {color: blue/lighter-faded, style: [italic]}
   markup/link: {color: cerulean/dark-faded, style: [underline]}
-  markup/list-marker: {color: amber/lighter, style: [bold]}
+  markup/list-marker: {color: amber/light-faded, style: [bold]}
 
   # Changes in diffs
   change: {}
   change/added: {color: green/light}
-  change/modified: {color: gold/light}
+  change/modified: {color: gold/base-faded}
   change/deleted: {color: red/light}
 
 languages:
   python:
     string/doc: {color: amber/light}
-    string/prefix: {color: orange/light}
+    string/prefix: {color: orange/light-faded}
 
   bash:
     annotation/option: {}
     function/builtin/command: {}
-    variable/special: {color: magenta/light}
+    variable/special: {color: magenta/lighter}
 
   cpp:
-    keyword/modifier: {color: blue/lighter}
-    keyword/preprocessor: {color: purple/lighter}
-    type/namespace: {color: cerulean/base-faded}
+    keyword/modifier: {color: blue/light-faded}
+    keyword/preprocessor: {color: purple/light}
 
   markdown:
     markup/heading/1: {}
@@ -513,21 +514,51 @@ languages:
     markup/heading/5: {color: heading/5}
     markup/heading/6: {color: heading/6}
     markup/heading/marker: {color: gold/lighter}
-    markup/code/marker: {color: cyan/dark}
+    markup/code/marker: {color: cyan/light-faded}
     markup/quote/marker: {color: lime/lighter}
-    markup/link-label: {color: cerulean/dark-faded}
-    markup/link/definition: {color: purple/lighter}
-    markup/reference: {color: purple/lighter}
+    markup/link-label: {color: cerulean/lighter-faded}
+    markup/link/definition: {color: azure/lighter}
+    markup/reference: {color: purple/light-faded}
     markup/delimiter: {color: gold/lighter}
 
   yaml:
     variable/member/key: {}
-    keyword/directive: {style: [bold]}
+    keyword/directive: {}
     annotation/anchor: {}
+
+# semantic: kind of symbol, as reported by language analysis -> a syntax role path, or a style
+#           of its own in the same form as syntax. "/" narrows a kind by a modifier.
+semantic:
+  # Types
+  class: type
+  struct: type
+  type: type
+  interface: {color: cyan/light}
+  enum: {color: teal/dark}
+  type-parameter: {color: green/base-faded}
+  namespace: type/namespace
+
+  # Callables
+  function: function
+  method: function
+  method/static: {color: green/dark}
+  macro: annotation
+  decorator: annotation
+
+  # Values
+  variable: variable
+  variable/read-only: constant/builtin
+  parameter: variable/parameter
+  property: variable/member
+  enum-member: constant/builtin
 
 targets:
   # Window chrome, styled for VS Code only. Keys are VS Code's; values are palette names.
   vscode:
+    # Required by VS Code's theme file format.
+    schema: vscode://schemas/color-theme
+    # Tells VS Code to apply the `semantic` section.
+    semanticHighlighting: true
     colors:
       editor.findMatchHighlightBorder: gray/00
       focusBorder: blue/light

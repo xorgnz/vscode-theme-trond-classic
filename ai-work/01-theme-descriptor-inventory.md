@@ -59,6 +59,7 @@ Totals: 74 token rules (206 scopes), 17 semantic tokens, 139 UI keys. Every one 
 | `string/regexp` | #FFB060 | any |
 | `type` | #00B0B0 | python, cpp, yaml |
 | `type/builtin` | #00D0D0 | python, cpp |
+| `type/namespace` | #50C0D0 | cpp |
 | `variable` | #FF70A0 | bash, cpp, yaml |
 | `variable/member` | #D0B0FF | cpp |
 | `variable/parameter` | #FFB0D0 | python, bash, cpp |
@@ -73,7 +74,6 @@ Totals: 74 token rules (206 scopes), 17 semantic tokens, 139 UI keys. Every one 
 | bash | `variable/special` | #FF40FF |
 | cpp | `keyword/modifier` | #80A0FF |
 | cpp | `keyword/preprocessor` | #B080FF |
-| cpp | `type/namespace` | #50C0D0 |
 | markdown | `markup/code/marker` | #00D0D0 |
 | markdown | `markup/delimiter` | #FFF0C0 |
 | markdown | `markup/heading/1` | inherits |

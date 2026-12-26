@@ -25,6 +25,9 @@ function usage(descriptor) {
     used.set(name, [...(used.get(name) || []), role]);
   };
   for (const [role, name] of Object.entries(descriptor.editor || {})) add(name, `editor ${role}`);
+  for (const [kind, style] of Object.entries(descriptor.semantic || {})) {
+    if (style.color) add(style.color, `semantic ${kind}`);
+  }
   const chrome = {};
   for (const name of Object.values(descriptor.targets?.vscode?.colors || {})) chrome[name] = (chrome[name] || 0) + 1;
   for (const [name, count] of Object.entries(chrome)) add(name, `vscode chrome (${count})`);
@@ -37,6 +40,42 @@ function usage(descriptor) {
     }
   }
   return used;
+}
+
+// Concepts that could be mistaken for each other: the same color, whatever the style, and
+// able to appear in the same file. Roles that only inherit, and semantic kinds that point at a
+// role, are the same concept on purpose and are not listed.
+function sharedColors(descriptor) {
+  const { syntax = {}, languages = {}, semantic = {}, palette } = descriptor;
+  const effective = (roles, role) => {
+    const style = {};
+    for (const parts = role.split('/'); parts.length; parts.pop()) {
+      const path = parts.join('/');
+      const own = roles[path] || syntax[path] || {};
+      style.color ??= own.color;
+      style.style ??= own.style;
+    }
+    return style.color && palette[style.color];
+  };
+  const concepts = [];
+  const add = (scope, name, roles, role) => concepts.push({ scope, name, key: effective(roles, role) });
+  for (const [role, own] of Object.entries(syntax)) {
+    if (Object.keys(own).length) add('', role, {}, role);
+  }
+  for (const [language, roles] of Object.entries(languages)) {
+    for (const [role, own] of Object.entries(roles)) {
+      if (Object.keys(own).length) add(language, `${language} ${role}`, roles, role);
+    }
+  }
+  for (const [kind, own] of Object.entries(semantic)) {
+    if (typeof own !== 'string') add('', `semantic ${kind}`, { [kind]: own }, kind);
+  }
+
+  const groups = new Map();
+  for (const concept of concepts) groups.set(concept.key, [...(groups.get(concept.key) || []), concept]);
+  return [...groups]
+    .filter(([, group]) => group.some((a, i) => group.slice(i + 1).some((b) => !a.scope || !b.scope || a.scope === b.scope)))
+    .map(([key, group]) => [key, group.map((c) => c.name)]);
 }
 
 function render(descriptor) {
@@ -109,6 +148,7 @@ function render(descriptor) {
   .chip div { height: 100%; }
   .sample, code { font-family: ui-monospace, Consolas, monospace; }
   ul { margin: 4px 0 0; padding: 0; list-style: none; color: #909090; font-size: 11px; }
+  .shared { font-size: 13px; line-height: 1.6; }
   table { border-collapse: separate; border-spacing: 6px; table-layout: fixed; width: 100%; min-width: 1000px; }
   th { font-weight: normal; color: #909090; text-align: left; }
   th:first-child { width: 64px; }
@@ -118,6 +158,8 @@ function render(descriptor) {
 </head>
 <body>
 <h1>${esc(title)}</h1>
+<h2>Shared colors</h2>
+<ul class="shared">${sharedColors(descriptor).map(([key, names]) => `<li><span style="color:${esc(key)}">${esc(key)}</span> ${esc(names.join(', '))}</li>`).join('') || '<li>none</li>'}</ul>
 <p>Rows are fade levels, columns are lightness.</p>
 ${[...families].map(section).join('\n')}
 </body>
@@ -142,6 +184,8 @@ function open(file) {
 }
 
 fs.mkdirSync(path.dirname(output), { recursive: true });
-fs.writeFileSync(output, render(YAML.parse(fs.readFileSync(input, 'utf8'))));
+const descriptor = YAML.parse(fs.readFileSync(input, 'utf8'));
+fs.writeFileSync(output, render(descriptor));
+for (const [key, names] of sharedColors(descriptor)) console.log(`Shared color ${key}: ${names.join(', ')}`);
 console.log(`Wrote ${path.relative(root, output)}`);
 if (!process.argv.includes('--no-open')) open(output);
