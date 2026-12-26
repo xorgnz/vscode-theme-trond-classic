@@ -51,11 +51,11 @@
   - [x] 11.2 - Check every scope name in the old theme gets a color and font style (most specific match, later rules win ties) that match its role in the descriptor
   - [x] 11.3 - List old and new colors that differ noticeably in hue, for review, without failing
   - [x] 11.4 - Check that it fails on a deliberately broken theme
-- [ ] 12 - Reach full coverage
-  - [ ] 12.1 - Run the check and fix descriptor and mapping gaps until it passes
-  - [ ] 12.2 - Review the listed hue differences with the author
-  - [ ] 12.3 - Commit the regenerated theme and confirm `package.json` needs no manifest change
-  - [ ] 12.4 - Compare the example files in `examples/` by eye with the theme active
+- [x] 12 - Reach full coverage
+  - [x] 12.1 - Run the check and fix descriptor and mapping gaps until it passes
+  - [x] 12.2 - Review the listed hue differences with the author
+  - [x] 12.3 - Commit the regenerated theme and confirm `package.json` needs no manifest change
+  - [x] 12.4 - Compare the example files in `examples/` by eye with the theme active
 - [ ] 13 - Update the documentation
   - [ ] 13.1 - Update `README.md` for the descriptor, the build command and the layout
   - [ ] 13.2 - Update `ai-work/00-project-overview.md` for the new current system

@@ -182,7 +182,8 @@
         "comment keyword.other.documentation",
         "comment storage.type.class",
         "comment entity.name.tag",
-        "comment punctuation.definition.tag"
+        "comment punctuation.definition.tag",
+        "comment storage.type.class.doxygen"
       ],
       "settings": {
         "foreground": "#FFECCC"
@@ -194,7 +195,7 @@
         "string"
       ],
       "settings": {
-        "foreground": "#99ADFF"
+        "foreground": "#BDC3DB"
       }
     },
     {
@@ -258,7 +259,9 @@
       "name": "string/regexp",
       "scope": [
         "string.regexp",
-        "string.regexp punctuation"
+        "string.regexp punctuation",
+        "string.regexp punctuation.definition.string.begin",
+        "string.regexp punctuation.definition.string.end"
       ],
       "settings": {
         "foreground": "#FFBB99"
@@ -351,7 +354,7 @@
         "markup.underline.link"
       ],
       "settings": {
-        "foreground": "#24818F",
+        "foreground": "#4DE7FF",
         "fontStyle": "underline"
       }
     },
@@ -387,7 +390,9 @@
       "name": "python string/doc",
       "scope": [
         "string.quoted.docstring",
-        "string.quoted.docstring punctuation.definition.string"
+        "string.quoted.docstring punctuation.definition.string",
+        "string.quoted.docstring punctuation.definition.string.begin",
+        "string.quoted.docstring punctuation.definition.string.end"
       ],
       "settings": {
         "foreground": "#FFBE4D"
@@ -948,7 +953,7 @@
         "markup.underline.link.image.markdown"
       ],
       "settings": {
-        "foreground": "#24818F",
+        "foreground": "#4DE7FF",
         "fontStyle": "underline"
       }
     },
@@ -975,7 +980,8 @@
     {
       "name": "markdown markup/link/definition",
       "scope": [
-        "meta.link.reference.def.markdown markup.underline.link"
+        "meta.link.reference.def.markdown markup.underline.link",
+        "meta.link.reference.def.markdown markup.underline.link.markdown"
       ],
       "settings": {
         "foreground": "#99D6FF",

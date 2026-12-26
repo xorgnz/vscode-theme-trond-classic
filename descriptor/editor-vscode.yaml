@@ -33,6 +33,7 @@ syntax:
     - comment storage.type.class
     - comment entity.name.tag
     - comment punctuation.definition.tag
+    - comment storage.type.class.doxygen
   string:
     - string
   string/quote:
@@ -53,6 +54,8 @@ syntax:
   string/regexp:
     - string.regexp
     - string.regexp punctuation
+    - string.regexp punctuation.definition.string.begin
+    - string.regexp punctuation.definition.string.end
   markup/heading:
     - markup.heading
   markup/bold:
@@ -87,6 +90,8 @@ languages:
     string/doc:
       - string.quoted.docstring
       - string.quoted.docstring punctuation.definition.string
+      - string.quoted.docstring punctuation.definition.string.begin
+      - string.quoted.docstring punctuation.definition.string.end
     keyword:
       - storage.type.function.python
       - storage.type.function.lambda.python
@@ -289,6 +294,7 @@ languages:
       - constant.other.reference.link.markdown
     markup/link/definition:
       - meta.link.reference.def.markdown markup.underline.link
+      - meta.link.reference.def.markdown markup.underline.link.markdown
   yaml:
     variable/member/key:
       - source.yaml entity.name.tag

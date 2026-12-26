@@ -28,7 +28,7 @@ syntax:
   comment/doc/tag: {color: amber/lightest}
 
   # Literals
-  string: {color: blue/lighter}
+  string: {color: blue/lighter-grey}
   string/quote: {color: lime/lighter}
   string/escape: {color: gold/light}
   string/placeholder: {color: gold/base}
@@ -68,7 +68,7 @@ syntax:
   markup/strikethrough: {color: gray/90, style: [strikethrough]}
   markup/code: {color: purple/lightest}
   markup/quote: {color: blue/lighter-faded, style: [italic]}
-  markup/link: {color: cerulean/dark-faded, style: [underline]}
+  markup/link: {color: cerulean/light, style: [underline]}
   markup/list-marker: {color: amber/light-faded, style: [bold]}
 
   # Changes in diffs
