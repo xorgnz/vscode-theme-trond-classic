@@ -46,11 +46,11 @@
   - [x] 10.1 - Read VS Code command lines from a local, untracked config file, with a committed example
   - [x] 10.2 - Add `npm run deploy` to package the built extension and install it with each configured command line
   - [x] 10.3 - Check with the author that the theme appears and applies in both Windows and WSL VS Code
-- [ ] 11 - Write the coverage check
-  - [ ] 11.1 - Create `scripts/check-coverage.js` checking that every UI key and semantic token in the old theme is still styled
-  - [ ] 11.2 - Check every scope name in the old theme gets a color and font style (most specific match, later rules win ties) that match its role in the descriptor
-  - [ ] 11.3 - List old and new colors that differ noticeably in hue, for review, without failing
-  - [ ] 11.4 - Check that it fails on a deliberately broken theme
+- [x] 11 - Write the coverage check
+  - [x] 11.1 - Create `scripts/check-coverage.js` checking that every UI key and semantic token in the old theme is still styled
+  - [x] 11.2 - Check every scope name in the old theme gets a color and font style (most specific match, later rules win ties) that match its role in the descriptor
+  - [x] 11.3 - List old and new colors that differ noticeably in hue, for review, without failing
+  - [x] 11.4 - Check that it fails on a deliberately broken theme
 - [ ] 12 - Reach full coverage
   - [ ] 12.1 - Run the check and fix descriptor and mapping gaps until it passes
   - [ ] 12.2 - Review the listed hue differences with the author
