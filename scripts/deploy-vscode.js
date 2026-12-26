@@ -27,17 +27,27 @@ function findCli(pattern) {
 
 const windowsPath = (file) => execFileSync('wslpath', ['-w', file], { encoding: 'utf8' }).trim();
 
+// Windows programs may refuse files inside WSL's own file system (\\wsl.localhost\...), and
+// cmd.exe cannot start there, so the package is handed over from the Windows temp folder.
+function windowsCopy(file) {
+  const temp = execFileSync('cmd.exe', ['/d', '/c', 'echo %TEMP%'], { cwd: '/mnt/c', encoding: 'utf8' }).trim();
+  const folder = execFileSync('wslpath', ['-u', temp], { encoding: 'utf8' }).trim();
+  const copy = path.join(folder, path.basename(file));
+  fs.copyFileSync(file, copy);
+  return copy;
+}
+
 function install(vsix, { cli, extensionsDir }) {
   if (!cli) throw new Error('each vscode entry needs a "cli"');
   const command = findCli(cli);
   // A Windows VS Code is run through cmd.exe and needs Windows paths.
   const windows = /\.(cmd|bat)$/i.test(command);
   const toNative = windows ? windowsPath : (file) => file;
-  const args = ['--install-extension', toNative(vsix), '--force'];
+  const args = ['--install-extension', toNative(windows ? windowsCopy(vsix) : vsix), '--force'];
   if (extensionsDir) args.push('--extensions-dir', toNative(expandHome(extensionsDir)));
 
   const [program, programArgs] = windows ? ['cmd.exe', ['/d', '/c', 'call', windowsPath(command), ...args]] : [command, args];
-  const result = spawnSync(program, programArgs, { encoding: 'utf8' });
+  const result = spawnSync(program, programArgs, { cwd: windows ? '/mnt/c' : undefined, encoding: 'utf8' });
   const output = `${result.stdout || ''}${result.stderr || ''}`.trim();
   if (result.error) throw result.error;
   // The command line can report a failure and still exit 0.
