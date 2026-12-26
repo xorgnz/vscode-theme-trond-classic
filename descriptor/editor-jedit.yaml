@@ -1,0 +1,6 @@
+# Everything specific to jEdit: how the concepts map to its styles and color settings.
+# This is the only descriptor file that knows about jEdit.
+
+# Colors only jEdit uses, setting -> color name. None so far: everything jEdit needs has a
+# concept of its own.
+colors: {}

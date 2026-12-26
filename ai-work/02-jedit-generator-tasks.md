@@ -4,10 +4,10 @@
   - [x] 1.1 - Get a properties file saved from the author's jEdit with a background-colored style and a fold-line style changed
   - [x] 1.2 - Record the confirmed syntax for style values, backgrounds and fold-line keys, and the escaping rules, as a working note
   - [x] 1.3 - Check the note against the author's sample file (`view.*` keys and `\#AARRGGBB` colors)
-- [ ] 2 - Extend the descriptor for jEdit
-  - [ ] 2.1 - Add the agnostic roles jEdit needs: error, four fold levels, current-line highlight, selected-text foreground, multiple-selection, caret and the gutter colors (reusing existing roles where they fit)
-  - [ ] 2.2 - Start `descriptor/editor-jedit.yaml` for anything that has no agnostic equivalent
-  - [ ] 2.3 - Check that the generated VS Code theme is unchanged and that the agnostic sections contain no jEdit key names
+- [x] 2 - Extend the descriptor for jEdit
+  - [x] 2.1 - Add the agnostic roles jEdit needs: error, four fold levels, current-line highlight, selected-text foreground, multiple-selection, caret and the gutter colors (reusing existing roles where they fit)
+  - [x] 2.2 - Start `descriptor/editor-jedit.yaml` for anything that has no agnostic equivalent
+  - [x] 2.3 - Check that the generated VS Code theme is unchanged and that the agnostic sections contain no jEdit key names
 - [ ] 3 - Write the jEdit editor file
   - [ ] 3.1 - Create `descriptor/editor-jedit.yaml` assigning roles to the 20 token styles (comment, literal, keyword, function, label, operator, digit, markup, invalid), following PRD R2
   - [ ] 3.2 - Map the four fold-line styles, the text area color keys and the gutter color keys

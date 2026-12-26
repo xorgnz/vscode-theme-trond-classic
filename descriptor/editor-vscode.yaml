@@ -346,6 +346,9 @@ unmapped:
   - change
   - markup
 
+# Concepts VS Code is not given: `error`, `label` and `fold/1` to `fold/4`, and the editor concepts
+# for the caret, the gutter and selections, which keep VS Code's own colors.
+
 # Window chrome, which only VS Code gets themed. Workbench key -> color name.
 colors:
   editor.findMatchHighlightBorder: gray/00

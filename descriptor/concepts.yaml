@@ -1,10 +1,11 @@
 # General concepts and their colors. Nothing here depends on an editor or a language.
 #
 # editor: colors behind and around code. concept -> color name.
-# syntax: kinds of text and symbol. concept path -> {color: color name, style: [bold | italic |
-#         underline | strikethrough]}. A concept takes each of `color` and `style` from its parent
-#         path when it does not set it, so {} inherits everything. `style: []` means plain, even
-#         under a styled parent. Only markup concepts use a font style.
+# syntax: kinds of text and symbol. concept path -> {color: color name, background: color name,
+#         style: [bold | italic | underline | strikethrough]}. A concept takes each of these from
+#         its parent path when it does not set it, so {} inherits everything. `style: []` means
+#         plain, even under a styled parent. Only markup concepts use a font style, and only a few
+#         concepts have a background.
 
 meta:
   name: Trond Classic
@@ -19,6 +20,19 @@ editor:
   match: magenta/darker
   match-border: amber/base
   fold: orange/darkest
+  caret: red/base
+  selected-text: gray/ff
+  multiple-selection: purple/darker
+  # The strip beside the code, with line numbers and fold marks.
+  gutter/background: gray/0c
+  gutter/text: gray/70
+  gutter/highlight: gray/b0
+  gutter/current-line: yellow/light
+  gutter/structure: cyan/lightest
+  gutter/marker: lime/base
+  gutter/fold: gray/80
+  gutter/focus-border: azure/base
+  gutter/border: gray/2a
 
 syntax:
   # Comments
@@ -33,12 +47,14 @@ syntax:
   string/escape: {color: gold/light}
   string/placeholder: {color: gold/base}
   string/regexp: {color: orange/lighter}
+  string/doc: {color: amber/light}
   number: {color: yellow/base}
   constant: {}
   constant/builtin: {color: magenta/light}
 
   # Keywords, operators and punctuation
   keyword: {color: blue/light}
+  keyword/preprocessor: {color: purple/light}
   operator: {color: lime/lightest}
   punctuation: {color: gold/lighter}
   punctuation/bracket: {}
@@ -58,6 +74,17 @@ syntax:
   variable/member: {color: purple/lighter}
   variable/self: {color: orange/light}
   annotation: {color: amber/lighter}
+  label: {color: teal/light}
+
+  # Mistakes in the code
+  error: {color: red/lighter, background: red/darkest}
+
+  # Lines that stand for a folded block, by how deeply the block is nested
+  fold: {color: gray/e0}
+  fold/1: {background: teal/darkest}
+  fold/2: {background: azure/darkest}
+  fold/3: {background: blue/darkest}
+  fold/4: {background: purple/darkest}
 
   # Markup
   markup: {}

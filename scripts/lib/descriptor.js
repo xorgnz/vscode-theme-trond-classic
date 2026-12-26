@@ -61,9 +61,10 @@ function validate({ colors, concepts, languages }) {
       return;
     }
     for (const key of Object.keys(entry)) {
-      if (key !== 'color' && key !== 'style') problems.push(`${where}: unknown key "${key}"`);
+      if (!['color', 'background', 'style'].includes(key)) problems.push(`${where}: unknown key "${key}"`);
     }
     if (has(entry, 'color')) checkColor(entry.color, where);
+    if (has(entry, 'background')) checkColor(entry.background, where);
     if (!has(entry, 'style')) return;
     if (!Array.isArray(entry.style)) problems.push(`${where}: style must be a list`);
     else {
@@ -103,7 +104,7 @@ function build({ colors, concepts, languages }, directory) {
     return palette[name].toUpperCase();
   };
 
-  // Color and style are inherited separately. At each level of the path, the language's
+  // Color, background and style are inherited separately. At each level of the path, the language's
   // entry wins over the general one.
   function role(concept, language) {
     let refinements = {};
@@ -115,16 +116,23 @@ function build({ colors, concepts, languages }, directory) {
       throw new Error(`unknown concept "${concept}"${language ? ` for language "${language}"` : ''}`);
     }
     let name;
+    let background;
     let style;
     for (const level of lineage(concept)) {
       for (const roles of [refinements, syntax]) {
         if (!has(roles, level)) continue;
         name ??= roles[level].color;
+        background ??= roles[level].background;
         style ??= roles[level].style;
       }
     }
     // Grouping concepts such as "markup" have no color of their own.
-    return { color: name === undefined ? undefined : color(name), style: [...(style ?? [])] };
+    return {
+      color: name === undefined ? undefined : color(name),
+      // Present only for the few concepts that sit on a color of their own.
+      ...(background !== undefined && { background: color(background) }),
+      style: [...(style ?? [])],
+    };
   }
 
   return {

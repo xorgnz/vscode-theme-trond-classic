@@ -37,15 +37,17 @@ function usage(descriptor) {
 // able to appear in the same file. Roles that only inherit, and semantic kinds that point at a
 // role, are the same concept on purpose and are not listed.
 function sharedColors(descriptor) {
+  // A background tells concepts apart too.
+  const look = ({ color, background }) => (background ? `${color} on ${background}` : color);
   const { syntax, languages } = descriptor.source;
   const concepts = [];
   const add = (scope, name, key) => concepts.push({ scope, name, key });
   for (const [role, own] of Object.entries(syntax)) {
-    if (Object.keys(own).length) add('', role, descriptor.role(role).color);
+    if (Object.keys(own).length) add('', role, look(descriptor.role(role)));
   }
   for (const [language, roles] of Object.entries(languages)) {
     for (const [role, own] of Object.entries(roles)) {
-      if (Object.keys(own).length) add(language, `${language} ${role}`, descriptor.role(role, language).color);
+      if (Object.keys(own).length) add(language, `${language} ${role}`, look(descriptor.role(role, language)));
     }
   }
 
