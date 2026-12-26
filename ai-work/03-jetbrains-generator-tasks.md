@@ -1,10 +1,10 @@
 ## Tasks
 
-- [ ] 1 - Confirm the JetBrains scheme format and capture the base asset
-  - [ ] 1.1 - Get an exported `.icls` from the author's work IDE, with a few colors changed so the changes can be seen
-  - [ ] 1.2 - Record the file structure, attribute names, color format and the per-language attributes (PHP, JS/TS, Java, C#, Python, C++, bash, Markdown) found in it, as a working note
-  - [ ] 1.3 - Store the export as the frozen base at `scripts/assets/jetbrains/base.icls`
-  - [ ] 1.4 - Check that the file is XML and that `TC3` still applies (if not, stop and revisit `TC3`)
+- [x] 1 - Confirm the JetBrains scheme format and capture the base asset
+  - [x] 1.1 - Flatten the IDE's built-in dark scheme and its parents into one standalone scheme
+  - [x] 1.2 - Record the file structure, attribute names, color format and the per-language attributes (PHP, JS/TS, Java, C#, Python, C++, bash, Markdown) found in it, as a working note
+  - [x] 1.3 - Store it as the frozen base at `scripts/assets/jetbrains/base.icls`
+  - [x] 1.4 - Check that the file is XML and that `TC3` still applies (if not, stop and revisit `TC3`)
 - [ ] 2 - Extend the descriptor for JetBrains
   - [ ] 2.1 - Add PHP, JS/TS, Java and C# refinements, each inheriting its general role's color by default
   - [ ] 2.2 - Add any further agnostic roles the editor colors need (gutter, whitespace, matching braces, indent guides), reusing existing roles where they fit
@@ -18,7 +18,7 @@
 - [ ] 4 - Write the JetBrains generator
   - [ ] 4.1 - Add `@xmldom/xmldom` (`TC3`) as a dev dependency
   - [ ] 4.2 - Create `scripts/generate-jetbrains.js` exposing a name and a generate function, per the generator contract
-  - [ ] 4.3 - Read the base asset and overlay it: descriptor-derived values replace the base, then the `descriptor/editor-jetbrains.yaml` block replaces both
+  - [ ] 4.3 - Read the base asset and overlay it: descriptor-derived values replace the base, then the `descriptor/editor-jetbrains.yaml` block replaces both; remove the base's text color from unmapped code, markup and data attributes
   - [ ] 4.4 - Never write bold or italic, and write backgrounds only for roles that have one
   - [ ] 4.5 - Set the scheme name to "Trond Classic" with no parent scheme reference
   - [ ] 4.6 - Check that the output parses as XML and keeps the base's untouched attributes
@@ -30,7 +30,7 @@
   - [ ] 6.2 - Update `ai-work/00-project-overview.md` for the new target and files
   - [ ] 6.3 - Check that the import steps work in the author's IDE
 - [ ] 7 - Write the tests
-  - [ ] 7.1 - Test that descriptor values overlay the base and the base's other attributes are unchanged
+  - [ ] 7.1 - Test that descriptor values overlay the base, unmapped code colors are removed and the base's other attributes are unchanged
   - [ ] 7.2 - Test that no bold or italic is ever written
   - [ ] 7.3 - Test the precedence of the `descriptor/editor-jetbrains.yaml` block over mapped values
   - [ ] 7.4 - Test mapping errors (unknown role, unknown attribute)
@@ -43,7 +43,7 @@
 
 **Outcome:** The real `.icls` structure and attribute names are known, and the frozen base asset is in the repo.
 
-**Scope:** A manual step with the author, from their work IDE. The export becomes `scripts/assets/jetbrains/base.icls`, per the approved base-assets decision. The result is a working note plus the asset, not product code.
+**Scope:** Built from the schemes inside the installed IDEs, because an exported scheme inherits from a parent. It becomes `scripts/assets/jetbrains/base.icls`, per the approved base-assets decision. The result is a working note plus the asset, not product code.
 
 **Acceptance criteria:**
 - The note states the structure, attribute names and color format, and lists the PHP, JS/TS, Java, C#, Python, C++, bash and Markdown attributes present.
@@ -90,7 +90,7 @@
 **Acceptance criteria:**
 - Output is valid XML named "Trond Classic", with no parent scheme.
 - No bold or italic is written.
-- Attributes the descriptor does not define are identical to the base.
+- Unmapped code, markup and data attributes keep no text color of their own. All other attributes the descriptor does not define are identical to the base.
 
 **Dependencies:** 1, 3; feature 01 tasks 7 (loader) and 9 (entry point).
 <!-- task:4:end -->

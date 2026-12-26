@@ -64,6 +64,6 @@
 
 - Status: Approved
 - Source: `03-jetbrains-generator`
-- Decision: A target that needs a static base asset owns it in its own folder under `scripts/assets/<target>/`. The generator reads the asset as one of its inputs, alongside the loader, the descriptor and its editor file. Values derived from the descriptor replace the asset's values, and values set directly in the target's editor file replace both. Anything the descriptor does not define comes unchanged from the asset.
+- Decision: A target that needs a static base asset owns it in its own folder under `scripts/assets/<target>/`. The generator reads the asset as one of its inputs, alongside the loader, the descriptor and its editor file. Values derived from the descriptor replace the asset's values, and values set directly in the target's editor file replace both. Anything the descriptor does not define comes unchanged from the asset, except where the target's editor file names a set of the asset's values to drop, so that they follow the editor's own fallback to the theme's general values.
 - Context: The JetBrains scheme must be standalone, starting from a frozen generic scheme so IDE updates cannot change it, and the descriptor holds only the theme's own values.
 - Consequences: The asset is changed only deliberately and is never regenerated from an IDE automatically. The descriptor never contains a target's bulk data. The entry point does not know about assets, so adding a target with an asset needs no entry point change.

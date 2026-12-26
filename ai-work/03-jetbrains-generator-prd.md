@@ -20,7 +20,7 @@ Generate a standalone JetBrains editor color scheme (`.icls`) from the theme des
 
 ### Format confirmation (blocking)
 
-- R1. Before generator work starts, the author supplies an exported `.icls` from their work IDE, which also serves as the base asset (R6). The attribute names, color format and structure found in it are recorded as the reference for R2 to R8.
+- R1. Before generator work starts, a standalone base scheme is built by flattening the IDE's built-in New UI dark scheme and its parents, which serves as the base asset (R6). An exported scheme is not used because it inherits from a parent. The attribute names, color format and structure found in it are recorded as the reference for R2 to R8.
 
 ### Descriptor
 
@@ -31,7 +31,7 @@ Generate a standalone JetBrains editor color scheme (`.icls`) from the theme des
 
 - R4. `descriptor/editor-jetbrains.yaml` maps each role to the JetBrains general and per-language attribute names.
 - R5. `scripts/generate-jetbrains.js` exposes a name and a generate function that returns the `.icls` content, per the generator contract. It never writes files or parses arguments.
-- R6. The generator starts from the frozen base scheme in the repo and replaces the attributes the descriptor defines: syntax attributes and the core editor colors (background, text, caret, current line, selection, line numbers, gutter, whitespace, matching braces, indent guides). Everything else comes unchanged from the base.
+- R6. The generator starts from the frozen base scheme in the repo and replaces the attributes the descriptor defines: syntax attributes and the core editor colors (background, text, caret, current line, selection, line numbers, gutter, whitespace, matching braces, indent guides). For code, markup and data attributes the descriptor does not map, the base's own text color is removed, so they follow the IDE's fallback to the general colors. Which attributes count as code, markup and data is listed in `descriptor/editor-jetbrains.yaml`. Everything else, such as console, log, terminal and menu colors, comes unchanged from the base.
 - R7. Bold and italic are never written, even when the descriptor defines them. Backgrounds are written only for roles that have one.
 - R8. The scheme has its own name, "Trond Classic", and does not refer to a built-in parent scheme.
 
