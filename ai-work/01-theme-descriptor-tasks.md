@@ -56,10 +56,10 @@
   - [x] 12.2 - Review the listed hue differences with the author
   - [x] 12.3 - Commit the regenerated theme and confirm `package.json` needs no manifest change
   - [x] 12.4 - Compare the example files in `examples/` by eye with the theme active
-- [ ] 13 - Update the documentation
-  - [ ] 13.1 - Update `README.md` for the descriptor, the build command and the layout
-  - [ ] 13.2 - Update `ai-work/00-project-overview.md` for the new current system
-  - [ ] 13.3 - Check that the README instructions work from a clean checkout
+- [x] 13 - Update the documentation
+  - [x] 13.1 - Update `README.md` for the descriptor, the build command and the layout
+  - [x] 13.2 - Update `ai-work/00-project-overview.md` for the new current system
+  - [x] 13.3 - Check that the README instructions work from a clean checkout
 - [ ] 14 - Write the tests
   - [ ] 14.1 - Test role inheritance and language overrides with `node --test`
   - [ ] 14.2 - Test palette resolution and error reporting

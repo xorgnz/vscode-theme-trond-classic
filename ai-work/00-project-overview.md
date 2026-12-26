@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Trond Classic is a dark editor theme: black background, amber comments, blue keywords. The project is moving from a single hand-written VS Code theme to a tool-agnostic theme descriptor, with scripts that generate native theme files for VS Code, jEdit and JetBrains IDEs from that one source.
+Trond Classic is a dark editor theme: black background, amber comments, blue keywords. A tool-agnostic theme descriptor is the source of truth, and scripts generate native theme files from it: for VS Code now, and for jEdit and JetBrains IDEs next.
 
 ## Intended Users
 
@@ -18,14 +18,15 @@ Trond Classic is a dark editor theme: black background, amber comments, blue key
   1. VS Code color theme JSON (must style everything the existing theme does).
   2. jEdit properties file.
   3. JetBrains editor color scheme (`.icls`). The author will do this one later, so it is last and not blocking.
-- Per-language rules for Python, bash, C++ and Markdown.
+- Per-language rules for Python, bash, C++, Markdown and YAML, with JavaScript, TypeScript, Java, C# and PHP planned. Each language is styled in every editor that can tell it apart.
+- Installing the themes into the editors on the author's machines.
 - Per-target overrides where a tool cannot express a role the same way.
 
 ### Out of Scope
 
 - Light variants.
 - Editors other than the three above.
-- Marketplace publishing or packaging.
+- Marketplace publishing.
 
 ## Initial Constraints
 
@@ -38,19 +39,25 @@ Trond Classic is a dark editor theme: black background, amber comments, blue key
 
 The descriptor covers everything the current VS Code theme styles, through a generator that rebuilds `themes/trond-classic-color-theme.json`. A jEdit generator then emits the editor and syntax colors as properties that can be merged into a jEdit settings file.
 
-## Current System Summary (before the change)
+## Current System Summary
 
-The repo is a VS Code extension with one theme. It has 139 workbench colors, 74 TextMate token rules and semantic token colors, with semantic highlighting on. The VS Code theme file is the only source of truth today.
+The descriptor in `descriptor/` is the source of truth, in layers: colors, editor-neutral concepts, per-language concepts, and one file per editor. A shared loader reads it, and `npm run build` generates the VS Code theme. `npm run deploy` installs that theme into VS Code on Windows and in WSL. `npm run check` confirms it styles everything the original hand-written theme did. jEdit and JetBrains generators are not built yet.
 
 ## Directory Guide
 
 ### Top-Level Layout
 
-- `themes/` - The hand-written VS Code theme (`trond-classic-color-theme.json`, about 850 lines), which shows what the descriptor must cover.
+- `descriptor/` - The theme's design.
+- `scripts/` - Build, deploy, check and swatch scripts. `lib/` holds the shared code and `fixtures/` the original hand-written theme.
+- `themes/` - Generated themes. Not edited by hand.
 - `examples/` - Sample files in Java, Python, bash, C#, C++, TypeScript and Markdown, for checking colors by eye.
 - `ai-work/` - Planning documents.
 
 ### Key Files
 
-- `package.json` - VS Code extension manifest.
-- `README.md` - Install steps, palette tables and known limitations.
+- `descriptor/colors.yaml` and `descriptor/concepts.yaml` - The colors and what uses them.
+- `descriptor/editor-vscode.yaml` - Everything specific to VS Code.
+- `scripts/build.js` and `scripts/deploy.js` - The build and install entry points.
+- `deploy.local.example.json` - Template for the untracked `deploy.local.json`.
+- `package.json` - VS Code extension manifest and commands.
+- `README.md` - Setup, commands and how to change colors.
