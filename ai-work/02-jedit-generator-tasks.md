@@ -28,10 +28,10 @@
   - [x] 6.3 - Write a `.bak` copy before changing the file, and refuse to continue if the backup fails
   - [x] 6.4 - Pass `--merge <file>` from the entry point to the apply step, and print a warning that jEdit must be closed
   - [x] 6.5 - Check the merge against a copy of the author's sample file
-- [ ] 7 - Update the documentation
-  - [ ] 7.1 - Add a jEdit section to `README.md`: build, merge and the close-jEdit warning
-  - [ ] 7.2 - Update `ai-work/00-project-overview.md` for the new target and files
-  - [ ] 7.3 - Check that the README steps work against a copy of the sample file
+- [x] 7 - Update the documentation
+  - [x] 7.1 - Add a jEdit section to `README.md`: build, merge and the close-jEdit warning
+  - [x] 7.2 - Update `ai-work/00-project-overview.md` for the new target and files
+  - [x] 7.3 - Check that the README steps work against a copy of the sample file
 - [ ] 8 - Write the tests
   - [ ] 8.1 - Snapshot test of the generated snippet
   - [ ] 8.2 - Test that the merge preserves unrelated lines, ordering and line endings, appends missing keys and writes a backup
