@@ -28,6 +28,8 @@ editor:
   wrap-guide: gray/33
   page-break: purple/dark
   bracket-match: mint/light
+  whitespace: gray/3a
+  indent-guide: gray/26
   # The strip beside the code, with line numbers and fold marks.
   gutter/background: gray/0c
   gutter/text: gray/70

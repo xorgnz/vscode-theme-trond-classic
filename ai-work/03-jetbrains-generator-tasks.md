@@ -5,12 +5,12 @@
   - [x] 1.2 - Record the file structure, attribute names, color format and the per-language attributes (PHP, JS/TS, Java, C#, Python, C++, bash, Markdown) found in it, as a working note
   - [x] 1.3 - Store it as the frozen base at `scripts/assets/jetbrains/base.icls`
   - [x] 1.4 - Check that the file is XML and that `TC3` still applies (if not, stop and revisit `TC3`)
-- [ ] 2 - Extend the descriptor for JetBrains
-  - [ ] 2.1 - Add PHP, JS/TS, Java and C# refinements, each inheriting its general role's color by default
-  - [ ] 2.2 - Add any further agnostic roles the editor colors need (gutter, whitespace, matching braces, indent guides), reusing existing roles where they fit
-  - [ ] 2.3 - Start `descriptor/editor-jetbrains.yaml` for anything with no agnostic equivalent
-  - [ ] 2.4 - Map the new languages in `descriptor/editor-vscode.yaml` and the other editor files
-  - [ ] 2.5 - Check that VS Code output changes only for the new languages and the agnostic sections contain no JetBrains names
+- [x] 2 - Extend the descriptor for JetBrains
+  - [x] 2.1 - Add PHP, JS/TS, Java and C# refinements, each inheriting its general role's color by default
+  - [x] 2.2 - Add any further agnostic roles the editor colors need (gutter, whitespace, matching braces, indent guides), reusing existing roles where they fit
+  - [x] 2.3 - Start `descriptor/editor-jetbrains.yaml` for anything with no agnostic equivalent
+  - [x] 2.4 - Map the new languages in `descriptor/editor-vscode.yaml` and the other editor files
+  - [x] 2.5 - Check that VS Code output changes only for the new languages and the agnostic sections contain no JetBrains names
 - [ ] 3 - Write the JetBrains editor file
   - [ ] 3.1 - Create `descriptor/editor-jetbrains.yaml` mapping roles to the general and per-language attribute names found in task 1
   - [ ] 3.2 - Map the core editor colors (background, text, caret, current line, selection, line numbers, gutter, whitespace, matching braces, indent guides)

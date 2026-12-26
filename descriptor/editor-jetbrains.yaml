@@ -1,0 +1,5 @@
+# Everything specific to JetBrains IDEs: how the concepts map to their color and attribute names.
+# This is the only descriptor file that knows about JetBrains.
+
+# Colors only JetBrains uses, name -> color name. None so far.
+colors: {}

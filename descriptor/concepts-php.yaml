@@ -1,0 +1,4 @@
+# PHP concepts. Each overrides a general concept in concepts.yaml or adds one beneath it,
+# and applies to PHP only. Same form as `syntax` there.
+
+keyword/modifier: {}

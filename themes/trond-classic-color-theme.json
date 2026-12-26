@@ -1064,6 +1064,849 @@
       "settings": {
         "foreground": "#00B2B3"
       }
+    },
+    {
+      "name": "java comment/doc",
+      "scope": [
+        "comment variable.parameter.java"
+      ],
+      "settings": {
+        "foreground": "#FFBE4D"
+      }
+    },
+    {
+      "name": "java keyword",
+      "scope": [
+        "source.java storage.type.local",
+        "source.java storage.modifier.extends",
+        "source.java storage.modifier.implements",
+        "source.java storage.modifier.super",
+        "source.java keyword.other.import",
+        "source.java keyword.other.package"
+      ],
+      "settings": {
+        "foreground": "#4D70FF"
+      }
+    },
+    {
+      "name": "java keyword/modifier",
+      "scope": [
+        "source.java storage.modifier"
+      ],
+      "settings": {
+        "foreground": "#4D70FF"
+      }
+    },
+    {
+      "name": "java type",
+      "scope": [
+        "source.java storage.type",
+        "source.java entity.name.type",
+        "source.java entity.other.inherited-class"
+      ],
+      "settings": {
+        "foreground": "#00B2B3"
+      }
+    },
+    {
+      "name": "java type/builtin",
+      "scope": [
+        "source.java storage.type.primitive"
+      ],
+      "settings": {
+        "foreground": "#00FFFF"
+      }
+    },
+    {
+      "name": "java type/enum",
+      "scope": [
+        "source.java entity.name.type.enum"
+      ],
+      "settings": {
+        "foreground": "#00B38C"
+      }
+    },
+    {
+      "name": "java type/namespace",
+      "scope": [
+        "source.java storage.modifier.import",
+        "source.java storage.modifier.package"
+      ],
+      "settings": {
+        "foreground": "#33B8CC"
+      }
+    },
+    {
+      "name": "java function",
+      "scope": [
+        "source.java entity.name.function"
+      ],
+      "settings": {
+        "foreground": "#99FF99"
+      }
+    },
+    {
+      "name": "java annotation",
+      "scope": [
+        "source.java storage.type.annotation",
+        "source.java punctuation.definition.annotation"
+      ],
+      "settings": {
+        "foreground": "#FFDA99"
+      }
+    },
+    {
+      "name": "java constant/builtin",
+      "scope": [
+        "source.java constant.language",
+        "source.java constant.other.enum"
+      ],
+      "settings": {
+        "foreground": "#FF4DFF"
+      }
+    },
+    {
+      "name": "java operator",
+      "scope": [
+        "source.java storage.type.function.arrow"
+      ],
+      "settings": {
+        "foreground": "#EBFFCC"
+      }
+    },
+    {
+      "name": "java variable",
+      "scope": [
+        "source.java variable.other"
+      ],
+      "settings": {
+        "foreground": "#FF4D8E"
+      }
+    },
+    {
+      "name": "java variable/member",
+      "scope": [
+        "source.java variable.other.object.property"
+      ],
+      "settings": {
+        "foreground": "#C299FF"
+      }
+    },
+    {
+      "name": "java variable/parameter",
+      "scope": [
+        "source.java variable.parameter"
+      ],
+      "settings": {
+        "foreground": "#FF99BE"
+      }
+    },
+    {
+      "name": "java punctuation",
+      "scope": [
+        "source.java punctuation.terminator",
+        "source.java punctuation.separator",
+        "source.java punctuation.section",
+        "source.java punctuation.bracket.angle"
+      ],
+      "settings": {
+        "foreground": "#FFE799"
+      }
+    },
+    {
+      "name": "java punctuation/bracket",
+      "scope": [
+        "source.java punctuation.bracket",
+        "source.java punctuation.definition.parameters",
+        "source.java punctuation.definition.annotation-arguments"
+      ],
+      "settings": {
+        "foreground": "#FFE799"
+      }
+    },
+    {
+      "name": "csharp comment/doc",
+      "scope": [
+        "source.cs comment.block.documentation string",
+        "source.cs comment.block.documentation punctuation.definition.string.begin.cs",
+        "source.cs comment.block.documentation punctuation.definition.string.end.cs",
+        "comment punctuation.separator.equals.cs"
+      ],
+      "settings": {
+        "foreground": "#FFBE4D"
+      }
+    },
+    {
+      "name": "csharp keyword",
+      "scope": [
+        "source.cs storage.type",
+        "source.cs keyword.operator.expression",
+        "source.cs keyword.other.directive"
+      ],
+      "settings": {
+        "foreground": "#4D70FF"
+      }
+    },
+    {
+      "name": "csharp keyword/modifier",
+      "scope": [
+        "source.cs storage.modifier"
+      ],
+      "settings": {
+        "foreground": "#4D70FF"
+      }
+    },
+    {
+      "name": "csharp keyword/preprocessor",
+      "scope": [
+        "source.cs meta.preprocessor",
+        "source.cs punctuation.separator.hash"
+      ],
+      "settings": {
+        "foreground": "#944DFF"
+      }
+    },
+    {
+      "name": "csharp type",
+      "scope": [
+        "source.cs entity.name.type"
+      ],
+      "settings": {
+        "foreground": "#00B2B3"
+      }
+    },
+    {
+      "name": "csharp type/builtin",
+      "scope": [
+        "source.cs keyword.type"
+      ],
+      "settings": {
+        "foreground": "#00FFFF"
+      }
+    },
+    {
+      "name": "csharp type/interface",
+      "scope": [
+        "source.cs entity.name.type.interface"
+      ],
+      "settings": {
+        "foreground": "#4DFFFF"
+      }
+    },
+    {
+      "name": "csharp type/enum",
+      "scope": [
+        "source.cs entity.name.type.enum"
+      ],
+      "settings": {
+        "foreground": "#00B38C"
+      }
+    },
+    {
+      "name": "csharp type/parameter",
+      "scope": [
+        "source.cs entity.name.type.type-parameter"
+      ],
+      "settings": {
+        "foreground": "#33CC33"
+      }
+    },
+    {
+      "name": "csharp type/namespace",
+      "scope": [
+        "source.cs entity.name.type.namespace"
+      ],
+      "settings": {
+        "foreground": "#33B8CC"
+      }
+    },
+    {
+      "name": "csharp function",
+      "scope": [
+        "source.cs entity.name.function"
+      ],
+      "settings": {
+        "foreground": "#99FF99"
+      }
+    },
+    {
+      "name": "csharp constant/builtin",
+      "scope": [
+        "source.cs constant.language",
+        "source.cs entity.name.variable.enum-member"
+      ],
+      "settings": {
+        "foreground": "#FF4DFF"
+      }
+    },
+    {
+      "name": "csharp variable",
+      "scope": [
+        "source.cs entity.name.variable",
+        "source.cs variable.other"
+      ],
+      "settings": {
+        "foreground": "#FF4D8E"
+      }
+    },
+    {
+      "name": "csharp variable/member",
+      "scope": [
+        "source.cs entity.name.variable.field",
+        "source.cs entity.name.variable.property",
+        "source.cs entity.name.variable.event",
+        "source.cs variable.other.object.property"
+      ],
+      "settings": {
+        "foreground": "#C299FF"
+      }
+    },
+    {
+      "name": "csharp variable/parameter",
+      "scope": [
+        "source.cs entity.name.variable.parameter"
+      ],
+      "settings": {
+        "foreground": "#FF99BE"
+      }
+    },
+    {
+      "name": "csharp variable/self",
+      "scope": [
+        "source.cs variable.language"
+      ],
+      "settings": {
+        "foreground": "#FF884D"
+      }
+    },
+    {
+      "name": "csharp string/quote",
+      "scope": [
+        "source.cs punctuation.definition.char.begin",
+        "source.cs punctuation.definition.char.end"
+      ],
+      "settings": {
+        "foreground": "#D6FF99"
+      }
+    },
+    {
+      "name": "csharp string/placeholder",
+      "scope": [
+        "source.cs punctuation.definition.interpolation"
+      ],
+      "settings": {
+        "foreground": "#FFC300"
+      }
+    },
+    {
+      "name": "csharp punctuation",
+      "scope": [
+        "source.cs punctuation.terminator",
+        "source.cs punctuation.separator",
+        "source.cs punctuation.curlybrace",
+        "source.cs punctuation.accessor"
+      ],
+      "settings": {
+        "foreground": "#FFE799"
+      }
+    },
+    {
+      "name": "csharp punctuation/bracket",
+      "scope": [
+        "source.cs punctuation.parenthesis",
+        "source.cs punctuation.squarebracket",
+        "source.cs punctuation.definition.typeparameters"
+      ],
+      "settings": {
+        "foreground": "#FFE799"
+      }
+    },
+    {
+      "name": "php comment/doc",
+      "scope": [
+        "comment keyword.other.type.php",
+        "comment punctuation.separator.delimiter.php"
+      ],
+      "settings": {
+        "foreground": "#FFBE4D"
+      }
+    },
+    {
+      "name": "php comment/doc/tag",
+      "scope": [
+        "comment keyword.other.phpdoc.php"
+      ],
+      "settings": {
+        "foreground": "#FFECCC"
+      }
+    },
+    {
+      "name": "php keyword",
+      "scope": [
+        "source.php storage.type",
+        "source.php keyword.other.namespace",
+        "source.php keyword.other.use",
+        "source.php keyword.other.use-as",
+        "source.php keyword.other.new",
+        "source.php keyword.operator.as",
+        "source.php keyword.operator.type",
+        "source.php support.function.construct"
+      ],
+      "settings": {
+        "foreground": "#4D70FF"
+      }
+    },
+    {
+      "name": "php keyword/modifier",
+      "scope": [
+        "source.php storage.modifier"
+      ],
+      "settings": {
+        "foreground": "#4D70FF"
+      }
+    },
+    {
+      "name": "php keyword/preprocessor",
+      "scope": [
+        "punctuation.section.embedded.begin.php",
+        "punctuation.section.embedded.end.php"
+      ],
+      "settings": {
+        "foreground": "#944DFF"
+      }
+    },
+    {
+      "name": "php type",
+      "scope": [
+        "source.php entity.name.type",
+        "source.php entity.other.inherited-class",
+        "source.php entity.other.alias",
+        "source.php support.class"
+      ],
+      "settings": {
+        "foreground": "#00B2B3"
+      }
+    },
+    {
+      "name": "php type/builtin",
+      "scope": [
+        "source.php keyword.other.type"
+      ],
+      "settings": {
+        "foreground": "#00FFFF"
+      }
+    },
+    {
+      "name": "php type/interface",
+      "scope": [
+        "source.php entity.name.type.interface"
+      ],
+      "settings": {
+        "foreground": "#4DFFFF"
+      }
+    },
+    {
+      "name": "php type/enum",
+      "scope": [
+        "source.php entity.name.type.enum"
+      ],
+      "settings": {
+        "foreground": "#00B38C"
+      }
+    },
+    {
+      "name": "php type/namespace",
+      "scope": [
+        "source.php entity.name.type.namespace",
+        "source.php support.other.namespace"
+      ],
+      "settings": {
+        "foreground": "#33B8CC"
+      }
+    },
+    {
+      "name": "php function",
+      "scope": [
+        "source.php entity.name.function",
+        "source.php support.function.constructor"
+      ],
+      "settings": {
+        "foreground": "#99FF99"
+      }
+    },
+    {
+      "name": "php function/builtin",
+      "scope": [
+        "source.php support.function"
+      ],
+      "settings": {
+        "foreground": "#33CC78"
+      }
+    },
+    {
+      "name": "php annotation",
+      "scope": [
+        "source.php support.attribute"
+      ],
+      "settings": {
+        "foreground": "#FFDA99"
+      }
+    },
+    {
+      "name": "php constant/builtin",
+      "scope": [
+        "source.php constant.language",
+        "source.php constant.other",
+        "source.php constant.enum",
+        "source.php support.constant"
+      ],
+      "settings": {
+        "foreground": "#FF4DFF"
+      }
+    },
+    {
+      "name": "php operator",
+      "scope": [
+        "source.php keyword.definition.arrow",
+        "source.php punctuation.definition.arrow"
+      ],
+      "settings": {
+        "foreground": "#EBFFCC"
+      }
+    },
+    {
+      "name": "php variable",
+      "scope": [
+        "source.php variable.other",
+        "source.php punctuation.definition.variable"
+      ],
+      "settings": {
+        "foreground": "#FF4D8E"
+      }
+    },
+    {
+      "name": "php variable/member",
+      "scope": [
+        "source.php variable.other.property",
+        "source.php variable.other.class",
+        "source.php variable.other.class punctuation.definition.variable"
+      ],
+      "settings": {
+        "foreground": "#C299FF"
+      }
+    },
+    {
+      "name": "php variable/self",
+      "scope": [
+        "source.php variable.language",
+        "source.php variable.language punctuation.definition.variable"
+      ],
+      "settings": {
+        "foreground": "#FF884D"
+      }
+    },
+    {
+      "name": "php punctuation",
+      "scope": [
+        "source.php punctuation.terminator",
+        "source.php punctuation.separator",
+        "source.php punctuation.definition.begin",
+        "source.php punctuation.definition.end",
+        "source.php punctuation.section.array"
+      ],
+      "settings": {
+        "foreground": "#FFE799"
+      }
+    },
+    {
+      "name": "php punctuation/bracket",
+      "scope": [
+        "source.php punctuation.definition.arguments",
+        "source.php punctuation.definition.parameters",
+        "source.php punctuation.definition.class",
+        "source.php punctuation.definition.enum",
+        "source.php punctuation.definition.interface",
+        "source.php punctuation.definition.trait",
+        "source.php punctuation.definition.match-expression",
+        "source.php punctuation.definition.section"
+      ],
+      "settings": {
+        "foreground": "#FFE799"
+      }
+    },
+    {
+      "name": "javascript comment/doc",
+      "scope": [
+        "comment variable.other.jsdoc",
+        "comment entity.name.type.instance.jsdoc"
+      ],
+      "settings": {
+        "foreground": "#FFBE4D"
+      }
+    },
+    {
+      "name": "javascript comment/doc/tag",
+      "scope": [
+        "comment punctuation.definition.block.tag.jsdoc"
+      ],
+      "settings": {
+        "foreground": "#FFECCC"
+      }
+    },
+    {
+      "name": "javascript keyword",
+      "scope": [
+        "source.js storage.type",
+        "source.ts storage.type",
+        "source.tsx storage.type",
+        "source.js keyword.operator.new",
+        "source.ts keyword.operator.new",
+        "source.tsx keyword.operator.new",
+        "source.js keyword.operator.expression",
+        "source.ts keyword.operator.expression",
+        "source.tsx keyword.operator.expression"
+      ],
+      "settings": {
+        "foreground": "#4D70FF"
+      }
+    },
+    {
+      "name": "javascript keyword/modifier",
+      "scope": [
+        "source.js storage.modifier",
+        "source.ts storage.modifier",
+        "source.tsx storage.modifier"
+      ],
+      "settings": {
+        "foreground": "#4D70FF"
+      }
+    },
+    {
+      "name": "javascript type",
+      "scope": [
+        "source.js entity.name.type",
+        "source.ts entity.name.type",
+        "source.tsx entity.name.type",
+        "source.js entity.other.inherited-class",
+        "source.ts entity.other.inherited-class",
+        "source.tsx entity.other.inherited-class",
+        "source.js new.expr entity.name.function",
+        "source.ts new.expr entity.name.function",
+        "source.tsx new.expr entity.name.function"
+      ],
+      "settings": {
+        "foreground": "#00B2B3"
+      }
+    },
+    {
+      "name": "javascript type/builtin",
+      "scope": [
+        "source.js support.type.primitive",
+        "source.ts support.type.primitive",
+        "source.tsx support.type.primitive",
+        "source.js support.type.builtin",
+        "source.ts support.type.builtin",
+        "source.tsx support.type.builtin"
+      ],
+      "settings": {
+        "foreground": "#00FFFF"
+      }
+    },
+    {
+      "name": "javascript type/interface",
+      "scope": [
+        "source.js entity.name.type.interface",
+        "source.ts entity.name.type.interface",
+        "source.tsx entity.name.type.interface"
+      ],
+      "settings": {
+        "foreground": "#4DFFFF"
+      }
+    },
+    {
+      "name": "javascript type/enum",
+      "scope": [
+        "source.js entity.name.type.enum",
+        "source.ts entity.name.type.enum",
+        "source.tsx entity.name.type.enum"
+      ],
+      "settings": {
+        "foreground": "#00B38C"
+      }
+    },
+    {
+      "name": "javascript function",
+      "scope": [
+        "source.js entity.name.function",
+        "source.ts entity.name.function",
+        "source.tsx entity.name.function"
+      ],
+      "settings": {
+        "foreground": "#99FF99"
+      }
+    },
+    {
+      "name": "javascript function/builtin",
+      "scope": [
+        "source.js support.function",
+        "source.ts support.function",
+        "source.tsx support.function"
+      ],
+      "settings": {
+        "foreground": "#33CC78"
+      }
+    },
+    {
+      "name": "javascript annotation",
+      "scope": [
+        "source.js punctuation.decorator",
+        "source.ts punctuation.decorator",
+        "source.tsx punctuation.decorator",
+        "source.js meta.decorator entity.name.function",
+        "source.ts meta.decorator entity.name.function",
+        "source.tsx meta.decorator entity.name.function",
+        "source.js meta.decorator variable.other.readwrite",
+        "source.ts meta.decorator variable.other.readwrite",
+        "source.tsx meta.decorator variable.other.readwrite"
+      ],
+      "settings": {
+        "foreground": "#FFDA99"
+      }
+    },
+    {
+      "name": "javascript constant/builtin",
+      "scope": [
+        "source.js constant.language",
+        "source.ts constant.language",
+        "source.tsx constant.language",
+        "source.js variable.other.enummember",
+        "source.ts variable.other.enummember",
+        "source.tsx variable.other.enummember"
+      ],
+      "settings": {
+        "foreground": "#FF4DFF"
+      }
+    },
+    {
+      "name": "javascript operator",
+      "scope": [
+        "source.js storage.type.function.arrow",
+        "source.ts storage.type.function.arrow",
+        "source.tsx storage.type.function.arrow"
+      ],
+      "settings": {
+        "foreground": "#EBFFCC"
+      }
+    },
+    {
+      "name": "javascript variable",
+      "scope": [
+        "source.js variable.other",
+        "source.ts variable.other",
+        "source.tsx variable.other",
+        "source.js support.type.object",
+        "source.ts support.type.object",
+        "source.tsx support.type.object"
+      ],
+      "settings": {
+        "foreground": "#FF4D8E"
+      }
+    },
+    {
+      "name": "javascript variable/member",
+      "scope": [
+        "source.js variable.other.property",
+        "source.ts variable.other.property",
+        "source.tsx variable.other.property",
+        "source.js variable.other.object.property",
+        "source.ts variable.other.object.property",
+        "source.tsx variable.other.object.property",
+        "source.js variable.other.constant.property",
+        "source.ts variable.other.constant.property",
+        "source.tsx variable.other.constant.property",
+        "source.js variable.object.property",
+        "source.ts variable.object.property",
+        "source.tsx variable.object.property",
+        "source.js support.variable.property",
+        "source.ts support.variable.property",
+        "source.tsx support.variable.property"
+      ],
+      "settings": {
+        "foreground": "#C299FF"
+      }
+    },
+    {
+      "name": "javascript variable/parameter",
+      "scope": [
+        "source.js variable.parameter",
+        "source.ts variable.parameter",
+        "source.tsx variable.parameter"
+      ],
+      "settings": {
+        "foreground": "#FF99BE"
+      }
+    },
+    {
+      "name": "javascript variable/self",
+      "scope": [
+        "source.js variable.language",
+        "source.ts variable.language",
+        "source.tsx variable.language"
+      ],
+      "settings": {
+        "foreground": "#FF884D"
+      }
+    },
+    {
+      "name": "javascript string/placeholder",
+      "scope": [
+        "source.js punctuation.definition.template-expression",
+        "source.ts punctuation.definition.template-expression",
+        "source.tsx punctuation.definition.template-expression"
+      ],
+      "settings": {
+        "foreground": "#FFC300"
+      }
+    },
+    {
+      "name": "javascript punctuation",
+      "scope": [
+        "source.js punctuation.terminator",
+        "source.ts punctuation.terminator",
+        "source.tsx punctuation.terminator",
+        "source.js punctuation.separator",
+        "source.ts punctuation.separator",
+        "source.tsx punctuation.separator",
+        "source.js punctuation.definition.block",
+        "source.ts punctuation.definition.block",
+        "source.tsx punctuation.definition.block",
+        "source.js punctuation.accessor",
+        "source.ts punctuation.accessor",
+        "source.tsx punctuation.accessor"
+      ],
+      "settings": {
+        "foreground": "#FFE799"
+      }
+    },
+    {
+      "name": "javascript punctuation/bracket",
+      "scope": [
+        "source.js meta.brace",
+        "source.ts meta.brace",
+        "source.tsx meta.brace",
+        "source.js punctuation.definition.parameters",
+        "source.ts punctuation.definition.parameters",
+        "source.tsx punctuation.definition.parameters",
+        "source.js punctuation.definition.typeparameters",
+        "source.ts punctuation.definition.typeparameters",
+        "source.tsx punctuation.definition.typeparameters",
+        "source.js punctuation.definition.binding-pattern",
+        "source.ts punctuation.definition.binding-pattern",
+        "source.tsx punctuation.definition.binding-pattern"
+      ],
+      "settings": {
+        "foreground": "#FFE799"
+      }
     }
   ],
   "semanticTokenColors": {

@@ -92,11 +92,9 @@ Two rules of the design:
 
 ## Language support
 
-Every language gets the general colors. Python, bash, C++, Markdown and YAML also have their own concepts. C++ rules apply only to C++ files.
+Every language gets the general colors. Python, bash, C++, Java, C#, PHP, JavaScript, TypeScript, Markdown and YAML also have their own concepts. The rules for one language apply only to its files.
 
 jEdit has one set of token styles for all languages, so it gets only general colors.
-
-JavaScript, TypeScript, Java, C# and PHP do not have their own concepts yet, so they look fairly plain.
 
 [examples/](examples/) has sample files for checking colors by eye.
 

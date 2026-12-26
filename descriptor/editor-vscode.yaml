@@ -324,6 +324,321 @@ languages:
     type:
       - source.yaml storage.type.tag-handle
       - source.yaml support.type.tag
+  java:
+    comment/doc:
+      - comment variable.parameter.java
+    keyword:
+      - source.java storage.type.local
+      - source.java storage.modifier.extends
+      - source.java storage.modifier.implements
+      - source.java storage.modifier.super
+      - source.java keyword.other.import
+      - source.java keyword.other.package
+    keyword/modifier:
+      - source.java storage.modifier
+    type:
+      - source.java storage.type
+      - source.java entity.name.type
+      - source.java entity.other.inherited-class
+    type/builtin:
+      - source.java storage.type.primitive
+    type/enum:
+      - source.java entity.name.type.enum
+    type/namespace:
+      - source.java storage.modifier.import
+      - source.java storage.modifier.package
+    function:
+      - source.java entity.name.function
+    annotation:
+      - source.java storage.type.annotation
+      - source.java punctuation.definition.annotation
+    constant/builtin:
+      - source.java constant.language
+      - source.java constant.other.enum
+    operator:
+      - source.java storage.type.function.arrow
+    variable:
+      - source.java variable.other
+    variable/member:
+      - source.java variable.other.object.property
+    variable/parameter:
+      - source.java variable.parameter
+    punctuation:
+      - source.java punctuation.terminator
+      - source.java punctuation.separator
+      - source.java punctuation.section
+      - source.java punctuation.bracket.angle
+    punctuation/bracket:
+      - source.java punctuation.bracket
+      - source.java punctuation.definition.parameters
+      - source.java punctuation.definition.annotation-arguments
+  csharp:
+    comment/doc:
+      - source.cs comment.block.documentation string
+      - source.cs comment.block.documentation punctuation.definition.string.begin.cs
+      - source.cs comment.block.documentation punctuation.definition.string.end.cs
+      - comment punctuation.separator.equals.cs
+    keyword:
+      - source.cs storage.type
+      - source.cs keyword.operator.expression
+      - source.cs keyword.other.directive
+    keyword/modifier:
+      - source.cs storage.modifier
+    keyword/preprocessor:
+      - source.cs meta.preprocessor
+      - source.cs punctuation.separator.hash
+    type:
+      - source.cs entity.name.type
+    type/builtin:
+      - source.cs keyword.type
+    type/interface:
+      - source.cs entity.name.type.interface
+    type/enum:
+      - source.cs entity.name.type.enum
+    type/parameter:
+      - source.cs entity.name.type.type-parameter
+    type/namespace:
+      - source.cs entity.name.type.namespace
+    function:
+      - source.cs entity.name.function
+    constant/builtin:
+      - source.cs constant.language
+      - source.cs entity.name.variable.enum-member
+    variable:
+      - source.cs entity.name.variable
+      - source.cs variable.other
+    variable/member:
+      - source.cs entity.name.variable.field
+      - source.cs entity.name.variable.property
+      - source.cs entity.name.variable.event
+      - source.cs variable.other.object.property
+    variable/parameter:
+      - source.cs entity.name.variable.parameter
+    variable/self:
+      - source.cs variable.language
+    string/quote:
+      - source.cs punctuation.definition.char.begin
+      - source.cs punctuation.definition.char.end
+    string/placeholder:
+      - source.cs punctuation.definition.interpolation
+    punctuation:
+      - source.cs punctuation.terminator
+      - source.cs punctuation.separator
+      - source.cs punctuation.curlybrace
+      - source.cs punctuation.accessor
+    punctuation/bracket:
+      - source.cs punctuation.parenthesis
+      - source.cs punctuation.squarebracket
+      - source.cs punctuation.definition.typeparameters
+  php:
+    comment/doc:
+      - comment keyword.other.type.php
+      - comment punctuation.separator.delimiter.php
+    comment/doc/tag:
+      - comment keyword.other.phpdoc.php
+    keyword:
+      - source.php storage.type
+      - source.php keyword.other.namespace
+      - source.php keyword.other.use
+      - source.php keyword.other.use-as
+      - source.php keyword.other.new
+      - source.php keyword.operator.as
+      - source.php keyword.operator.type
+      - source.php support.function.construct
+    keyword/modifier:
+      - source.php storage.modifier
+    keyword/preprocessor:
+      - punctuation.section.embedded.begin.php
+      - punctuation.section.embedded.end.php
+    type:
+      - source.php entity.name.type
+      - source.php entity.other.inherited-class
+      - source.php entity.other.alias
+      - source.php support.class
+    type/builtin:
+      - source.php keyword.other.type
+    type/interface:
+      - source.php entity.name.type.interface
+    type/enum:
+      - source.php entity.name.type.enum
+    type/namespace:
+      - source.php entity.name.type.namespace
+      - source.php support.other.namespace
+    function:
+      - source.php entity.name.function
+      - source.php support.function.constructor
+    function/builtin:
+      - source.php support.function
+    annotation:
+      - source.php support.attribute
+    constant/builtin:
+      - source.php constant.language
+      - source.php constant.other
+      - source.php constant.enum
+      - source.php support.constant
+    operator:
+      - source.php keyword.definition.arrow
+      - source.php punctuation.definition.arrow
+    variable:
+      - source.php variable.other
+      - source.php punctuation.definition.variable
+    variable/member:
+      - source.php variable.other.property
+      - source.php variable.other.class
+      - source.php variable.other.class punctuation.definition.variable
+    variable/self:
+      - source.php variable.language
+      - source.php variable.language punctuation.definition.variable
+    punctuation:
+      - source.php punctuation.terminator
+      - source.php punctuation.separator
+      - source.php punctuation.definition.begin
+      - source.php punctuation.definition.end
+      - source.php punctuation.section.array
+    punctuation/bracket:
+      - source.php punctuation.definition.arguments
+      - source.php punctuation.definition.parameters
+      - source.php punctuation.definition.class
+      - source.php punctuation.definition.enum
+      - source.php punctuation.definition.interface
+      - source.php punctuation.definition.trait
+      - source.php punctuation.definition.match-expression
+      - source.php punctuation.definition.section
+  javascript:
+    comment/doc:
+      - comment variable.other.jsdoc
+      - comment entity.name.type.instance.jsdoc
+    comment/doc/tag:
+      - comment punctuation.definition.block.tag.jsdoc
+    keyword:
+      - source.js storage.type
+      - source.ts storage.type
+      - source.tsx storage.type
+      - source.js keyword.operator.new
+      - source.ts keyword.operator.new
+      - source.tsx keyword.operator.new
+      - source.js keyword.operator.expression
+      - source.ts keyword.operator.expression
+      - source.tsx keyword.operator.expression
+    keyword/modifier:
+      - source.js storage.modifier
+      - source.ts storage.modifier
+      - source.tsx storage.modifier
+    type:
+      - source.js entity.name.type
+      - source.ts entity.name.type
+      - source.tsx entity.name.type
+      - source.js entity.other.inherited-class
+      - source.ts entity.other.inherited-class
+      - source.tsx entity.other.inherited-class
+      - source.js new.expr entity.name.function
+      - source.ts new.expr entity.name.function
+      - source.tsx new.expr entity.name.function
+    type/builtin:
+      - source.js support.type.primitive
+      - source.ts support.type.primitive
+      - source.tsx support.type.primitive
+      - source.js support.type.builtin
+      - source.ts support.type.builtin
+      - source.tsx support.type.builtin
+    type/interface:
+      - source.js entity.name.type.interface
+      - source.ts entity.name.type.interface
+      - source.tsx entity.name.type.interface
+    type/enum:
+      - source.js entity.name.type.enum
+      - source.ts entity.name.type.enum
+      - source.tsx entity.name.type.enum
+    function:
+      - source.js entity.name.function
+      - source.ts entity.name.function
+      - source.tsx entity.name.function
+    function/builtin:
+      - source.js support.function
+      - source.ts support.function
+      - source.tsx support.function
+    annotation:
+      - source.js punctuation.decorator
+      - source.ts punctuation.decorator
+      - source.tsx punctuation.decorator
+      - source.js meta.decorator entity.name.function
+      - source.ts meta.decorator entity.name.function
+      - source.tsx meta.decorator entity.name.function
+      - source.js meta.decorator variable.other.readwrite
+      - source.ts meta.decorator variable.other.readwrite
+      - source.tsx meta.decorator variable.other.readwrite
+    constant/builtin:
+      - source.js constant.language
+      - source.ts constant.language
+      - source.tsx constant.language
+      - source.js variable.other.enummember
+      - source.ts variable.other.enummember
+      - source.tsx variable.other.enummember
+    operator:
+      - source.js storage.type.function.arrow
+      - source.ts storage.type.function.arrow
+      - source.tsx storage.type.function.arrow
+    variable:
+      - source.js variable.other
+      - source.ts variable.other
+      - source.tsx variable.other
+      - source.js support.type.object
+      - source.ts support.type.object
+      - source.tsx support.type.object
+    variable/member:
+      - source.js variable.other.property
+      - source.ts variable.other.property
+      - source.tsx variable.other.property
+      - source.js variable.other.object.property
+      - source.ts variable.other.object.property
+      - source.tsx variable.other.object.property
+      - source.js variable.other.constant.property
+      - source.ts variable.other.constant.property
+      - source.tsx variable.other.constant.property
+      - source.js variable.object.property
+      - source.ts variable.object.property
+      - source.tsx variable.object.property
+      - source.js support.variable.property
+      - source.ts support.variable.property
+      - source.tsx support.variable.property
+    variable/parameter:
+      - source.js variable.parameter
+      - source.ts variable.parameter
+      - source.tsx variable.parameter
+    variable/self:
+      - source.js variable.language
+      - source.ts variable.language
+      - source.tsx variable.language
+    string/placeholder:
+      - source.js punctuation.definition.template-expression
+      - source.ts punctuation.definition.template-expression
+      - source.tsx punctuation.definition.template-expression
+    punctuation:
+      - source.js punctuation.terminator
+      - source.ts punctuation.terminator
+      - source.tsx punctuation.terminator
+      - source.js punctuation.separator
+      - source.ts punctuation.separator
+      - source.tsx punctuation.separator
+      - source.js punctuation.definition.block
+      - source.ts punctuation.definition.block
+      - source.tsx punctuation.definition.block
+      - source.js punctuation.accessor
+      - source.ts punctuation.accessor
+      - source.tsx punctuation.accessor
+    punctuation/bracket:
+      - source.js meta.brace
+      - source.ts meta.brace
+      - source.tsx meta.brace
+      - source.js punctuation.definition.parameters
+      - source.ts punctuation.definition.parameters
+      - source.tsx punctuation.definition.parameters
+      - source.js punctuation.definition.typeparameters
+      - source.ts punctuation.definition.typeparameters
+      - source.tsx punctuation.definition.typeparameters
+      - source.js punctuation.definition.binding-pattern
+      - source.ts punctuation.definition.binding-pattern
+      - source.tsx punctuation.definition.binding-pattern
 
 # syntax concept -> VS Code semantic token types
 semantic:
@@ -347,7 +662,7 @@ unmapped:
   - markup
 
 # Concepts VS Code is not given: `error`, `label` and `fold/1` to `fold/4`, and the editor concepts
-# for the caret, the gutter, selections and text area guides, which keep VS Code's own colors.
+# for the caret, the gutter, selections, whitespace and text area guides, which keep VS Code's own colors.
 
 # Window chrome, which only VS Code gets themed. Workbench key -> color name.
 colors:
