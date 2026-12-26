@@ -6,10 +6,10 @@
   - [ ] 1.3 - Check the note against the author's sample file (`view.*` keys and `\#AARRGGBB` colors)
 - [ ] 2 - Extend the descriptor for jEdit
   - [ ] 2.1 - Add the agnostic roles jEdit needs: error, four fold levels, current-line highlight, selected-text foreground, multiple-selection and caret (reusing existing roles where they fit)
-  - [ ] 2.2 - Add the `targets.jedit` block for anything that has no agnostic equivalent
+  - [ ] 2.2 - Start `descriptor/editor-jedit.yaml` for anything that has no agnostic equivalent
   - [ ] 2.3 - Check that the generated VS Code theme is unchanged and that the agnostic sections contain no jEdit key names
-- [ ] 3 - Write the jEdit mapping file
-  - [ ] 3.1 - Create `scripts/mappings/jedit.yaml` assigning roles to the 20 token styles (comment, literal, keyword, function, label, operator, digit, markup, invalid), following PRD R2
+- [ ] 3 - Write the jEdit editor file
+  - [ ] 3.1 - Create `descriptor/editor-jedit.yaml` assigning roles to the 20 token styles (comment, literal, keyword, function, label, operator, digit, markup, invalid), following PRD R2
   - [ ] 3.2 - Map the four fold-line styles and the text area color keys
   - [ ] 3.3 - Define which role wins when several roles compete for one style
   - [ ] 3.4 - Check that every style is mapped and every mapped role exists in the descriptor
@@ -60,7 +60,7 @@
 
 **Outcome:** The descriptor carries every role jEdit needs, without any jEdit key names in its agnostic sections.
 
-**Scope:** `descriptor/trond-classic.yaml`. New agnostic roles are added only where no existing role fits. Per the approved per-target data decision, anything jEdit-specific goes in `targets.jedit`.
+**Scope:** `descriptor/`. New agnostic roles are added only where no existing role fits. Per the approved descriptor file layout, anything jEdit-specific goes in `descriptor/editor-jedit.yaml`.
 
 **Acceptance criteria:**
 - The generated VS Code theme is unchanged.
@@ -70,11 +70,11 @@
 <!-- task:2:end -->
 
 <!-- task:3:start -->
-### 3 - Write the jEdit mapping file
+### 3 - Write the jEdit editor file
 
 **Outcome:** A data file that owns the translation from roles to jEdit styles.
 
-**Scope:** `scripts/mappings/jedit.yaml`, per the approved role-to-target mapping decision. The initial assignment follows PRD R2 and is tuned by eye later.
+**Scope:** `descriptor/editor-jedit.yaml`, per the approved descriptor file layout. The initial assignment follows PRD R2 and is tuned by eye later.
 
 **Acceptance criteria:**
 - Every jEdit style is mapped.
@@ -88,7 +88,7 @@
 
 **Outcome:** A generate function that turns the resolved descriptor into jEdit properties content.
 
-**Scope:** `scripts/generate-jedit.js`. Per the generator contract it returns content and does not write files or parse arguments. It depends only on the shared loader, the descriptor and `scripts/mappings/jedit.yaml`.
+**Scope:** `scripts/generate-jedit.js`. Per the generator contract it returns content and does not write files or parse arguments. It depends only on the shared loader, the descriptor and `descriptor/editor-jedit.yaml`.
 
 **Acceptance criteria:**
 - Output uses jEdit's escaped `\#AARRGGBB` form and the confirmed style syntax.

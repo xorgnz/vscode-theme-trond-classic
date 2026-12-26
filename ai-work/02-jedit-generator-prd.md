@@ -12,7 +12,7 @@ Generate jEdit highlight settings from the theme descriptor (feature 01) and app
 
 ## Scope Boundaries
 
-- In scope: the `targets.jedit` block and new descriptor roles; mapping file; generator; merge into an existing properties file; unified entry point; snapshot test.
+- In scope: new descriptor roles; the editor file `descriptor/editor-jedit.yaml`; generator; merge into an existing properties file; unified entry point; snapshot test.
 - Out of scope: language-specific highlighting, mode files, Swing chrome, fonts and geometry, bold/italic, automated visual checks.
 - Assumptions: feature 01 is complete first; the author checks the result by eye in jEdit.
 
@@ -24,12 +24,12 @@ Generate jEdit highlight settings from the theme descriptor (feature 01) and app
 
 ### Mapping
 
-- R2. `scripts/mappings/jedit.yaml` assigns descriptor roles to jEdit styles. Initial assignment, from the usage observed in jEdit's mode files and tuned by eye later:
+- R2. `descriptor/editor-jedit.yaml` assigns descriptor roles to jEdit styles. Initial assignment, from the usage observed in jEdit's mode files and tuned by eye later:
   - COMMENT1 line comment; COMMENT2 block comment; COMMENT3 doc comment; COMMENT4 doc tag.
   - LITERAL1 string; LITERAL2 docstring and inline code; LITERAL3 strong emphasis; LITERAL4 escape and emphasis.
   - KEYWORD1 keyword; KEYWORD2 builtin, variable and preprocessor operator; KEYWORD3 type; KEYWORD4 decorator and link.
   - DIGIT number; OPERATOR operator; FUNCTION function; LABEL label; MARKUP preprocessor directive; INVALID error.
-- R3. When several roles compete for one style, the mapping file says which wins.
+- R3. When several roles compete for one style, the editor file says which wins.
 
 ### Colors and styles
 
@@ -49,7 +49,7 @@ Generate jEdit highlight settings from the theme descriptor (feature 01) and app
 ## Constraints and Considerations
 
 - Uses `TC1` (Node) and `TC2`/`TC2.1` (YAML via `yaml`). No new technology.
-- Follows the approved architecture: the generator reads the descriptor, its `targets.jedit` block and its own mapping file.
+- Follows the approved architecture: the generator reads the descriptor and its editor file `descriptor/editor-jedit.yaml`.
 - Unconfirmed: the style-value syntax for a background color and the fold-line style names. A properties file saved from jEdit with those styles changed confirms them.
 
 ## Risks

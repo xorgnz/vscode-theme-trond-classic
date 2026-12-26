@@ -3,10 +3,10 @@
 const fs = require('fs');
 const path = require('path');
 const { spawn, execFileSync } = require('child_process');
-const { loadDescriptor } = require('./lib/descriptor');
+const { loadDescriptor, readYaml } = require('./lib/descriptor');
 
 const root = path.join(__dirname, '..');
-const input = path.join(root, 'descriptor', 'trond-classic.yaml');
+const input = path.join(root, 'descriptor');
 const output = path.join(root, 'build', 'swatches.html');
 
 // family/lightness[-fade]; grays (hex names) don't match.
@@ -24,19 +24,11 @@ function usage(descriptor) {
     used.set(name, [...(used.get(name) || []), role]);
   };
   for (const [role, name] of Object.entries(descriptor.editor || {})) add(name, `editor ${role}`);
-  for (const [kind, style] of Object.entries(descriptor.semantic || {})) {
-    if (style.color) add(style.color, `semantic ${kind}`);
-  }
-  const chrome = {};
-  for (const name of Object.values(descriptor.targets?.vscode?.colors || {})) chrome[name] = (chrome[name] || 0) + 1;
-  for (const [name, count] of Object.entries(chrome)) add(name, `vscode chrome (${count})`);
-  for (const [role, style] of Object.entries(descriptor.syntax || {})) {
-    if (style.color) add(style.color, `syntax ${role}`);
-  }
-  for (const [language, roles] of Object.entries(descriptor.languages || {})) {
-    for (const [role, style] of Object.entries(roles)) {
-      if (style.color) add(style.color, `${language} ${role}`);
-    }
+  // Editor files may also color things by name; count those so they don't look unused.
+  for (const [editor, { colors = {} }] of Object.entries(descriptor.editors)) {
+    const counts = {};
+    for (const name of Object.values(colors)) counts[name] = (counts[name] || 0) + 1;
+    for (const [name, count] of Object.entries(counts)) add(name, `${editor} only (${count})`);
   }
   return used;
 }
@@ -45,7 +37,7 @@ function usage(descriptor) {
 // able to appear in the same file. Roles that only inherit, and semantic kinds that point at a
 // role, are the same concept on purpose and are not listed.
 function sharedColors(descriptor) {
-  const { syntax, languages, semantic } = descriptor.source;
+  const { syntax, languages } = descriptor.source;
   const concepts = [];
   const add = (scope, name, key) => concepts.push({ scope, name, key });
   for (const [role, own] of Object.entries(syntax)) {
@@ -55,9 +47,6 @@ function sharedColors(descriptor) {
     for (const [role, own] of Object.entries(roles)) {
       if (Object.keys(own).length) add(language, `${language} ${role}`, descriptor.role(role, language).color);
     }
-  }
-  for (const [kind, own] of Object.entries(semantic)) {
-    if (typeof own !== 'string') add('', `semantic ${kind}`, descriptor.semantic[kind].color);
   }
 
   const groups = new Map();
@@ -174,7 +163,14 @@ function open(file) {
 
 fs.mkdirSync(path.dirname(output), { recursive: true });
 const descriptor = loadDescriptor(input);
-fs.writeFileSync(output, render(descriptor.source, sharedColors(descriptor)));
+// Each editor-<name>.yaml in the descriptor folder.
+const editors = Object.fromEntries(
+  fs.readdirSync(input)
+    .filter((file) => /^editor-.+\.yaml$/.test(file))
+    .map((file) => [file.slice('editor-'.length, -'.yaml'.length), readYaml(path.join(input, file))]),
+);
+const view = { meta: descriptor.meta, ...descriptor.source, editors };
+fs.writeFileSync(output, render(view, sharedColors(descriptor)));
 for (const [key, names] of sharedColors(descriptor)) console.log(`Shared color ${key}: ${names.join(', ')}`);
 console.log(`Wrote ${path.relative(root, output)}`);
 if (!process.argv.includes('--no-open')) open(output);

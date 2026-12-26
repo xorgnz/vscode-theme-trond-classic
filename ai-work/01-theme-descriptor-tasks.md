@@ -33,14 +33,14 @@
   - [x] 7.2 - Add role resolution with inheritance and language overrides
   - [x] 7.3 - Report clear errors for unknown palette names, unknown roles and cycles
   - [x] 7.4 - Check the loader on the real descriptor
-- [ ] 8 - Write the VS Code mapping file
-  - [ ] 8.1 - Create `scripts/mappings/vscode.yaml` mapping each syntax role to its TextMate scopes
-  - [ ] 8.2 - Map each editor role to its workbench keys and each semantic token to its VS Code token type
-  - [ ] 8.3 - Check that every role in the descriptor is mapped or deliberately unmapped
+- [x] 8 - Write the VS Code mapping file
+  - [x] 8.1 - Create `scripts/mappings/vscode.yaml` mapping each syntax role to its TextMate scopes
+  - [x] 8.2 - Map each editor role to its workbench keys and each semantic token to its VS Code token type
+  - [x] 8.3 - Check that every role in the descriptor is mapped or deliberately unmapped
 - [ ] 9 - Write the build entry point and VS Code generator
-  - [ ] 9.1 - Create `scripts/build.js`: parse arguments, load the descriptor once, hold an explicit registry of targets, call the requested target (or all), and write the files each returns
+  - [ ] 9.1 - Create `scripts/build.js`: parse arguments, load the `descriptor/` folder once, hold an explicit registry of targets, call the requested target (or all), and write the files each returns
   - [ ] 9.2 - Create `scripts/generate-vscode.js` exposing a name and a generate function that returns the theme file content (no file writing, no argument parsing)
-  - [ ] 9.3 - Support optional input and output path arguments in the entry point, and merge the `targets.vscode` block in the generator
+  - [ ] 9.3 - Support optional input and output path arguments in the entry point, and read `descriptor/editor-vscode.yaml` in the generator
   - [ ] 9.4 - Check that `npm run build -- vscode` and `npm run build -- all` run and write a valid theme, and that an unknown target fails clearly
 - [ ] 10 - Write the coverage check
   - [ ] 10.1 - Create `scripts/check-coverage.js` checking that every UI key and semantic token in the old theme is still styled
@@ -180,7 +180,7 @@
 
 **Outcome:** `npm run build -- vscode` writes a valid VS Code theme from the descriptor, through an entry point that later targets can plug into.
 
-**Scope:** Follows the approved generator contract. The entry point (`scripts/build.js`) owns argument parsing, the target registry, loading the descriptor (default `descriptor/trond-classic.yaml`, optional input and output paths) and writing files. The VS Code generator (`scripts/generate-vscode.js`) exposes a name and a generate function, uses the loader's output and its own mapping, merges the `targets.vscode` block, and returns the theme content. It depends only on the loader, the descriptor and its mapping.
+**Scope:** Follows the approved generator contract. The entry point (`scripts/build.js`) owns argument parsing, the target registry, loading the descriptor (default folder `descriptor/`, optional input folder and output path) and writing files. The VS Code generator (`scripts/generate-vscode.js`) exposes a name and a generate function, uses the loader's output and `descriptor/editor-vscode.yaml`, and returns the theme content. It depends only on the loader and the descriptor files.
 
 **Acceptance criteria:**
 - `npm run build -- vscode` and `npm run build -- all` write `themes/trond-classic-color-theme.json`.
@@ -194,7 +194,7 @@
 
 **Outcome:** `scripts/check-coverage.js` shows that the generated theme styles everything the old theme styled, and exits non-zero otherwise.
 
-**Scope:** Takes the list of UI keys, semantic tokens and scope names from the old theme. Each must be styled by the generated theme with the color and font style of its role in the descriptor, using the most specific scope match (later rules win ties). Old colors are not expected to be kept. Separately it lists old and new colors that differ noticeably in hue, as a review aid. Depends on the generator's output, the descriptor and the VS Code mapping.
+**Scope:** Takes the list of UI keys, semantic tokens and scope names from the old theme. Each must be styled by the generated theme with the color and font style of its role in the descriptor, using the most specific scope match (later rules win ties). Old colors are not expected to be kept. Separately it lists old and new colors that differ noticeably in hue, as a review aid. Depends on the generator's output, the descriptor, including `editor-vscode.yaml`.
 
 **Acceptance criteria:**
 - It reports every missing or wrong entry with the scope or key.
@@ -209,7 +209,7 @@
 
 **Outcome:** The generated theme styles everything the old one did, looks right to the author, and is committed.
 
-**Scope:** Iterating on the descriptor and mapping file until the check passes, then reviewing the hue differences and `examples/`.
+**Scope:** Iterating on the descriptor files until the check passes, then reviewing the hue differences and `examples/`.
 
 **Acceptance criteria:**
 - The coverage check passes.
@@ -247,3 +247,7 @@
 
 **Dependencies:** 7, 9, 10.
 <!-- task:13:end -->
+
+## Layout change after task 8
+
+Tasks 1 to 8 describe a single `descriptor/trond-classic.yaml` and `scripts/mappings/vscode.yaml`. Both were replaced by the layered files in `descriptor/` (PRD R5, architecture "Descriptor file layout").

@@ -1,0 +1,5 @@
+# Python concepts. Each overrides a general concept in concepts.yaml or adds one beneath it,
+# and applies to Python only. Same form as `syntax` there.
+
+string/doc: {color: amber/light}
+string/prefix: {color: orange/light-faded}

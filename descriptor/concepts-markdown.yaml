@@ -1,0 +1,16 @@
+# Markdown concepts. Each overrides a general concept in concepts.yaml or adds one beneath it,
+# and applies to Markdown only. Same form as `syntax` there.
+
+markup/heading/1: {}
+markup/heading/2: {color: heading/2}
+markup/heading/3: {color: heading/3}
+markup/heading/4: {color: heading/4}
+markup/heading/5: {color: heading/5}
+markup/heading/6: {color: heading/6}
+markup/heading/marker: {color: gold/lighter}
+markup/code/marker: {color: cyan/light-faded}
+markup/quote/marker: {color: lime/lighter}
+markup/link-label: {color: cerulean/lighter-faded}
+markup/link/definition: {color: azure/lighter}
+markup/reference: {color: purple/light-faded}
+markup/delimiter: {color: gold/lighter}

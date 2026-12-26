@@ -2,22 +2,23 @@
 
 - [ ] 1 - Confirm the JetBrains scheme format and capture the base asset
   - [ ] 1.1 - Get an exported `.icls` from the author's work IDE, with a few colors changed so the changes can be seen
-  - [ ] 1.2 - Record the file structure, attribute names, color format and the per-language attributes (PHP, JS/TS, Python, C++, bash, Markdown) found in it, as a working note
+  - [ ] 1.2 - Record the file structure, attribute names, color format and the per-language attributes (PHP, JS/TS, Java, C#, Python, C++, bash, Markdown) found in it, as a working note
   - [ ] 1.3 - Store the export as the frozen base at `scripts/assets/jetbrains/base.icls`
   - [ ] 1.4 - Check that the file is XML and that `TC3` still applies (if not, stop and revisit `TC3`)
 - [ ] 2 - Extend the descriptor for JetBrains
-  - [ ] 2.1 - Add PHP and JS/TS refinements, each inheriting its general role's color by default
+  - [ ] 2.1 - Add PHP, JS/TS, Java and C# refinements, each inheriting its general role's color by default
   - [ ] 2.2 - Add any further agnostic roles the editor colors need (gutter, whitespace, matching braces, indent guides), reusing existing roles where they fit
-  - [ ] 2.3 - Add the `targets.jetbrains` block for anything with no agnostic equivalent
-  - [ ] 2.4 - Check that the generated VS Code theme is unchanged and the agnostic sections contain no JetBrains names
-- [ ] 3 - Write the JetBrains mapping file
-  - [ ] 3.1 - Create `scripts/mappings/jetbrains.yaml` mapping roles to the general and per-language attribute names found in task 1
+  - [ ] 2.3 - Start `descriptor/editor-jetbrains.yaml` for anything with no agnostic equivalent
+  - [ ] 2.4 - Map the new languages in `descriptor/editor-vscode.yaml` and the other editor files
+  - [ ] 2.5 - Check that VS Code output changes only for the new languages and the agnostic sections contain no JetBrains names
+- [ ] 3 - Write the JetBrains editor file
+  - [ ] 3.1 - Create `descriptor/editor-jetbrains.yaml` mapping roles to the general and per-language attribute names found in task 1
   - [ ] 3.2 - Map the core editor colors (background, text, caret, current line, selection, line numbers, gutter, whitespace, matching braces, indent guides)
   - [ ] 3.3 - Check that every mapped attribute exists in the base asset and every mapped role exists in the descriptor
 - [ ] 4 - Write the JetBrains generator
   - [ ] 4.1 - Add `@xmldom/xmldom` (`TC3`) as a dev dependency
   - [ ] 4.2 - Create `scripts/generate-jetbrains.js` exposing a name and a generate function, per the generator contract
-  - [ ] 4.3 - Read the base asset and overlay it: descriptor-derived values replace the base, then the `targets.jetbrains` block replaces both
+  - [ ] 4.3 - Read the base asset and overlay it: descriptor-derived values replace the base, then the `descriptor/editor-jetbrains.yaml` block replaces both
   - [ ] 4.4 - Never write bold or italic, and write backgrounds only for roles that have one
   - [ ] 4.5 - Set the scheme name to "Trond Classic" with no parent scheme reference
   - [ ] 4.6 - Check that the output parses as XML and keeps the base's untouched attributes
@@ -31,7 +32,7 @@
 - [ ] 7 - Write the tests
   - [ ] 7.1 - Test that descriptor values overlay the base and the base's other attributes are unchanged
   - [ ] 7.2 - Test that no bold or italic is ever written
-  - [ ] 7.3 - Test the precedence of the `targets.jetbrains` block over mapped values
+  - [ ] 7.3 - Test the precedence of the `descriptor/editor-jetbrains.yaml` block over mapped values
   - [ ] 7.4 - Test mapping errors (unknown role, unknown attribute)
   - [ ] 7.5 - Check that `npm test` passes
 
@@ -45,7 +46,7 @@
 **Scope:** A manual step with the author, from their work IDE. The export becomes `scripts/assets/jetbrains/base.icls`, per the approved base-assets decision. The result is a working note plus the asset, not product code.
 
 **Acceptance criteria:**
-- The note states the structure, attribute names and color format, and lists the PHP, JS/TS, Python, C++, bash and Markdown attributes present.
+- The note states the structure, attribute names and color format, and lists the PHP, JS/TS, Java, C#, Python, C++, bash and Markdown attributes present.
 - The asset is committed and is XML.
 
 **Dependencies:** none (can start before feature 01 finishes).
@@ -56,21 +57,21 @@
 
 **Outcome:** The descriptor carries every role JetBrains needs, without JetBrains names in its agnostic sections.
 
-**Scope:** `descriptor/trond-classic.yaml`. Per the approved role taxonomy, new refinements sit in the languages section and inherit from general roles. JetBrains-only details go in `targets.jetbrains`.
+**Scope:** `descriptor/`. Per the approved role taxonomy, new refinements sit in per-language concept files and inherit from general roles. JetBrains-only details go in `descriptor/editor-jetbrains.yaml`.
 
 **Acceptance criteria:**
-- The generated VS Code theme is unchanged.
-- New PHP and JS/TS refinements change nothing visually until tuned.
+- PHP, JS/TS, Java and C# are highlighted in VS Code and in every other supported editor.
+- VS Code output for previously supported languages is unchanged.
 
 **Dependencies:** 1; feature 01 complete.
 <!-- task:2:end -->
 
 <!-- task:3:start -->
-### 3 - Write the JetBrains mapping file
+### 3 - Write the JetBrains editor file
 
 **Outcome:** A data file that owns the translation from roles to JetBrains attribute names.
 
-**Scope:** `scripts/mappings/jetbrains.yaml`, per the approved role-to-target mapping decision.
+**Scope:** `descriptor/editor-jetbrains.yaml`, per the approved descriptor file layout.
 
 **Acceptance criteria:**
 - Every mapping refers to an attribute that exists in the base.
@@ -84,7 +85,7 @@
 
 **Outcome:** A generate function that overlays the descriptor on the frozen base and returns the `.icls` content.
 
-**Scope:** `scripts/generate-jetbrains.js`. Per the generator contract it returns content and does not write files or parse arguments. Per the base-assets decision it reads `scripts/assets/jetbrains/base.icls`, with precedence base < mapped descriptor values < `targets.jetbrains`. Uses `TC3` for XML.
+**Scope:** `scripts/generate-jetbrains.js`. Per the generator contract it returns content and does not write files or parse arguments. Per the base-assets decision it reads `scripts/assets/jetbrains/base.icls`, with precedence base < mapped descriptor values < `descriptor/editor-jetbrains.yaml`. Uses `TC3` for XML.
 
 **Acceptance criteria:**
 - Output is valid XML named "Trond Classic", with no parent scheme.

@@ -1,0 +1,78 @@
+# General concepts and their colors. Nothing here depends on an editor or a language.
+#
+# editor: colors behind and around code. concept -> color name.
+# syntax: kinds of text and symbol. concept path -> {color: color name, style: [bold | italic |
+#         underline | strikethrough]}. A concept takes each of `color` and `style` from its parent
+#         path when it does not set it, so {} inherits everything. `style: []` means plain, even
+#         under a styled parent. Only markup concepts use a font style.
+
+meta:
+  name: Trond Classic
+  type: dark
+
+# Colors behind and around the code itself.
+editor:
+  background: gray/00
+  text: gray/ff
+  current-line: yellow/darkest
+  selection: navy/darker
+  match: magenta/darker
+  match-border: amber/base
+  fold: orange/darkest
+
+syntax:
+  # Comments
+  comment: {color: amber/base}
+  comment/block: {color: amber/dark}
+  comment/doc: {color: amber/light}
+  comment/doc/tag: {color: amber/lightest}
+
+  # Literals
+  string: {color: blue/lighter}
+  string/quote: {color: lime/lighter}
+  string/escape: {color: gold/light}
+  string/placeholder: {color: gold/base}
+  string/regexp: {color: orange/lighter}
+  number: {color: yellow/base}
+  constant: {}
+  constant/builtin: {color: magenta/light}
+
+  # Keywords, operators and punctuation
+  keyword: {color: blue/light}
+  operator: {color: lime/lightest}
+  punctuation: {color: gold/lighter}
+  punctuation/bracket: {}
+
+  # Names
+  function: {color: green/lighter}
+  function/builtin: {color: mint/base-faded}
+  function/static: {color: green/dark}
+  type: {color: cyan/dark}
+  type/builtin: {color: cyan/base}
+  type/namespace: {color: cerulean/base-faded}
+  type/interface: {color: cyan/light}
+  type/enum: {color: teal/dark}
+  type/parameter: {color: green/base-faded}
+  variable: {color: pink/light}
+  variable/parameter: {color: pink/lighter}
+  variable/member: {color: purple/lighter}
+  variable/self: {color: orange/light}
+  annotation: {color: amber/lighter}
+
+  # Markup
+  markup: {}
+  markup/heading: {color: heading/1, style: [bold]}
+  markup/bold: {color: yellow/dark, style: [bold]}
+  markup/italic: {color: mint/base, style: [italic]}
+  markup/bold-italic: {color: azure/light, style: [bold, italic]}
+  markup/strikethrough: {color: gray/90, style: [strikethrough]}
+  markup/code: {color: purple/lightest}
+  markup/quote: {color: blue/lighter-faded, style: [italic]}
+  markup/link: {color: cerulean/dark-faded, style: [underline]}
+  markup/list-marker: {color: amber/light-faded, style: [bold]}
+
+  # Changes in diffs
+  change: {}
+  change/added: {color: green/light}
+  change/modified: {color: gold/base-faded}
+  change/deleted: {color: red/light}

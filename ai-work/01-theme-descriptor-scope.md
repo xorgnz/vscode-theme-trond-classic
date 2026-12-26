@@ -16,7 +16,7 @@ The author, who wants one source of truth for the theme across editors, and VS C
 
 1. Define a YAML descriptor, using agnostic concepts, that is at least as expressive as the current VS Code theme.
 2. Generate a VS Code theme from it that styles everything the current one styles, with a similar look.
-3. Keep the descriptor open to per-target sections, so features 02 and 03 can add targets without redesigning it.
+3. Keep the descriptor open to per-target files, so features 02 and 03 can add targets without redesigning it.
 
 ## In Scope
 

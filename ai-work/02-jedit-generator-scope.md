@@ -20,8 +20,8 @@ The author, who uses jEdit and wants it to match the VS Code theme.
 
 ## In Scope
 
-- A `targets.jedit` block and any new agnostic roles jEdit needs, added to the descriptor.
-- A jEdit mapping data file that assigns each role to its nearest jEdit style.
+- Any new agnostic roles jEdit needs, added to the descriptor.
+- A jEdit editor file that assigns each role to its nearest jEdit style.
 - A generator that writes a theme-only properties snippet.
 - A merge step that updates only the theme's keys in a supplied properties file, with a backup.
 - A snapshot test of the generated output.
@@ -38,5 +38,5 @@ The author, who uses jEdit and wants it to match the VS Code theme.
 
 - Feature 01 is complete first: the descriptor, the shared loader and the role hierarchy.
 - The exact syntax-style entry format is confirmed against the author's jEdit during checking.
-- Several descriptor roles may share one jEdit style, so the mapping file defines which role wins.
-- Follows the approved architecture: the generator reads the descriptor and its own mapping file, and nothing else.
+- Several descriptor roles may share one jEdit style, so the editor file defines which role wins.
+- Follows the approved architecture: the generator reads the descriptor, including its own editor file, and nothing else.

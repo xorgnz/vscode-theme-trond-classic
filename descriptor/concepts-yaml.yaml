@@ -1,0 +1,6 @@
+# YAML concepts. Each overrides a general concept in concepts.yaml or adds one beneath it,
+# and applies to YAML only. Same form as `syntax` there.
+
+variable/member/key: {}
+keyword/directive: {}
+annotation/anchor: {}

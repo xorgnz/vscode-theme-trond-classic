@@ -12,7 +12,7 @@ Generate a standalone JetBrains editor color scheme (`.icls`) from the theme des
 
 ## Scope Boundaries
 
-- In scope: `targets.jetbrains` block; new agnostic roles and PHP and JS/TS refinements in the descriptor; mapping file; generator; frozen base asset; import instructions; tests.
+- In scope: new agnostic roles and PHP, JS/TS, Java and C# refinements in the descriptor; the editor file `descriptor/editor-jetbrains.yaml`; generator; frozen base asset; import instructions; tests.
 - Out of scope: UI theme (`.theme.json`), plugin packaging, live inheritance from a built-in scheme, automated visual checks.
 - Assumptions: feature 01 is complete first. The `.icls` format is confirmed by the author from an exported scheme at work.
 
@@ -24,12 +24,12 @@ Generate a standalone JetBrains editor color scheme (`.icls`) from the theme des
 
 ### Descriptor
 
-- R2. The descriptor gains PHP and JS/TS refinements, alongside the existing Python, bash, C++ and Markdown ones, using the agnostic hierarchy. Each new refinement inherits its general role's color by default, so there is no visual change until it is tuned.
-- R3. Any other agnostic roles JetBrains needs (editor, gutter and selection colors) are added to the descriptor. JetBrains-only details go in `targets.jetbrains`.
+- R2. The descriptor gains PHP, JS/TS, Java and C# refinements, alongside the existing Python, bash, C++ and Markdown ones, using the agnostic hierarchy. Each new refinement inherits its general role's color by default. The new languages are also mapped in `descriptor/editor-vscode.yaml` and in every other editor file, so all editors support them.
+- R3. Any other agnostic roles JetBrains needs (editor, gutter and selection colors) are added to the descriptor. JetBrains-only details go in `descriptor/editor-jetbrains.yaml`.
 
 ### Mapping and generation
 
-- R4. `scripts/mappings/jetbrains.yaml` maps each role to the JetBrains general and per-language attribute names.
+- R4. `descriptor/editor-jetbrains.yaml` maps each role to the JetBrains general and per-language attribute names.
 - R5. `scripts/generate-jetbrains.js` exposes a name and a generate function that returns the `.icls` content, per the generator contract. It never writes files or parses arguments.
 - R6. The generator starts from the frozen base scheme in the repo and replaces the attributes the descriptor defines: syntax attributes and the core editor colors (background, text, caret, current line, selection, line numbers, gutter, whitespace, matching braces, indent guides). Everything else comes unchanged from the base.
 - R7. Bold and italic are never written, even when the descriptor defines them. Backgrounds are written only for roles that have one.
@@ -47,12 +47,12 @@ Generate a standalone JetBrains editor color scheme (`.icls`) from the theme des
 ## Constraints and Considerations
 
 - Uses `TC1` (Node) and `TC2`/`TC2.1` (YAML via `yaml`). No new technology.
-- Follows the approved architecture: the generator reads the descriptor, its `targets.jetbrains` block, its mapping file and the base asset. How a target stores and combines a base asset is registered in `00-architecture.md` as an open question.
+- Follows the approved architecture: the generator reads the descriptor, its editor file `descriptor/editor-jetbrains.yaml` and the base asset. How a target stores and combines a base asset is registered in `00-architecture.md` as an open question.
 - No license check is needed for the base scheme. It is a generic starting point and the author's own export.
 
 ## Risks
 
-- The first PHP and JS/TS refinements are guesses until the real attribute list is seen in the export.
+- The first PHP, JS/TS, Java and C# refinements are guesses until the real attribute list is seen in the export.
 - Some IDE-specific attributes (PhpStorm, WebStorm, Rider) may not appear in a single export.
 
 ## Open Questions

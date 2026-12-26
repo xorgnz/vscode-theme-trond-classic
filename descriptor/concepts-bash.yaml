@@ -1,0 +1,6 @@
+# bash concepts. Each overrides a general concept in concepts.yaml or adds one beneath it,
+# and applies to bash only. Same form as `syntax` there.
+
+annotation/option: {}
+function/builtin/command: {}
+variable/special: {color: magenta/lighter}

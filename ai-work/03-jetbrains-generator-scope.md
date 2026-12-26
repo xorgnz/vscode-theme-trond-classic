@@ -20,8 +20,8 @@ The author, working mainly in PhpStorm and WebStorm, and also in Rider, PyCharm 
 
 ## In Scope
 
-- A `targets.jetbrains` block and any new agnostic roles JetBrains needs, added to the descriptor.
-- A JetBrains mapping data file.
+- Any new agnostic roles JetBrains needs, added to the descriptor.
+- A JetBrains editor file.
 - A generator that returns the scheme content, per the approved generator contract.
 - A frozen base scheme asset kept in the repo, used for attributes the descriptor does not define.
 - Import instructions (Settings > Editor > Color Scheme > Import Scheme).
@@ -37,7 +37,7 @@ The author, working mainly in PhpStorm and WebStorm, and also in Rider, PyCharm 
 
 ## Assumptions and Constraints
 
-- Feature 01 is complete first. The generator follows the approved architecture: it reads the descriptor, its `targets.jetbrains` block and its own mapping file.
+- Feature 01 is complete first. The generator follows the approved architecture: it reads the descriptor and its editor file `descriptor/editor-jetbrains.yaml`.
 - The exact `.icls` format and attribute names are confirmed by the author from an exported scheme at work before the generator is written.
 - The source and license of the frozen base scheme need confirming before it is committed.
 - Supports recent (2024 and later) IntelliJ-platform IDEs.

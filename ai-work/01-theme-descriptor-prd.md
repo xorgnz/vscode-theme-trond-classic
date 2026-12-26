@@ -20,15 +20,15 @@ Replace the hand-written VS Code theme with a YAML descriptor and a dependency-f
 
 ### Descriptor
 
-- R1. A named palette. Roles refer to palette entries, so a color is defined once.
+- R1. A named palette in `colors.yaml`. Everything else refers to colors by name, so a color is defined once.
 - R2. Agnostic syntax roles that cover every distinction in the current theme, including the four comment kinds (line, block, doc, doc tag), string vs. string quote, six Markdown heading levels, and the Python, bash, C++ and YAML refinements. Each role can carry a foreground color and font style.
 - R3. Agnostic editor roles for the colors behind and around code, such as background, text, current line, selection, find matches and folds. Window chrome is out of the shared theme: it is styled for VS Code only, in the VS Code target section.
-- R4. A separate semantic-tokens section for the 17 semantic token types.
-- R5. Per-target sections, starting with a VS Code section for scope lists and keys the generator needs. Other targets can add sections later.
+- R4. The 17 semantic token types are covered by syntax concepts; the VS Code file says which concept colors which type.
+- R5. Layered files: `colors.yaml`, `concepts.yaml`, one `concepts-<language>.yaml` per language and one `editor-<target>.yaml` per target, starting with `editor-vscode.yaml`. Only an editor file knows about its editor.
 
 ### Generator
 
-- R6. `scripts/build.js <target>` is the single entry point and accepts a target name or `all`. `scripts/generate-vscode.js` is the VS Code target: it reads `descriptor/trond-classic.yaml` by default, accepts optional input and output paths, and writes `themes/trond-classic-color-theme.json`.
+- R6. `scripts/build.js <target>` is the single entry point and accepts a target name or `all`. `scripts/generate-vscode.js` is the VS Code target: it reads the `descriptor/` folder and `descriptor/editor-vscode.yaml` by default, accepts optional input folder and output path, and writes `themes/trond-classic-color-theme.json`.
 - R7. Node only. If a YAML parser is needed, the descriptor is read with a small built-in parser, or the dependency is justified and recorded in the tech stack.
 - R8. `npm run build` calls `scripts/build.js` directly, so `npm run build -- vscode` or `npm run build -- all` works. The generated theme is committed.
 

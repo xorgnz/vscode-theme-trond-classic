@@ -1,0 +1,475 @@
+# Everything specific to VS Code: how the concepts map to its names, and what only it has.
+# This is the only descriptor file that knows about VS Code.
+
+# Required by VS Code's theme file format.
+schema: vscode://schemas/color-theme
+# Tells VS Code to apply the semantic token colors.
+semanticHighlighting: true
+
+# editor concept -> workbench color keys
+editor:
+  background: [editor.background]
+  text: [editor.foreground]
+  current-line: [editor.lineHighlightBackground]
+  selection: [editor.selectionBackground]
+  match: [editor.findMatchHighlightBackground, editor.findMatchBackground]
+  match-border: [editor.findMatchBorder]
+  fold: [editor.foldBackground]
+
+# syntax concept -> TextMate scopes that apply in any language
+syntax:
+  comment:
+    - comment
+  comment/block:
+    - comment.block
+  comment/doc:
+    - comment.block.documentation
+    - comment.block.javadoc
+    - comment.line.documentation
+    - comment.line.double-slash.documentation
+    - comment.line.triple-slash.documentation
+  comment/doc/tag:
+    - comment keyword.other.documentation
+    - comment storage.type.class
+    - comment entity.name.tag
+    - comment punctuation.definition.tag
+  string:
+    - string
+  string/quote:
+    - punctuation.definition.string.begin
+    - punctuation.definition.string.end
+    - punctuation.definition.string
+  number:
+    - constant.numeric
+  operator:
+    - keyword.operator
+  punctuation/bracket:
+    - punctuation.section.parens.begin
+    - punctuation.section.parens.end
+  keyword:
+    - keyword.control
+  string/escape:
+    - constant.character.escape
+  string/regexp:
+    - string.regexp
+    - string.regexp punctuation
+  markup/heading:
+    - markup.heading
+  markup/bold:
+    - markup.bold
+  markup/italic:
+    - markup.italic
+  markup/bold-italic:
+    - 'markup.bold markup.italic, markup.italic markup.bold'
+  markup/strikethrough:
+    - markup.strikethrough
+  markup/code:
+    - markup.inline.raw
+    - markup.raw.block
+  markup/quote:
+    - markup.quote
+  markup/list-marker:
+    - markup.list.numbered.bullet
+    - markup.list.unnumbered.bullet
+  markup/link:
+    - markup.underline.link
+  change/added:
+    - markup.inserted
+    - markup.inserted.git_gutter
+  change/deleted:
+    - markup.deleted
+  change/modified:
+    - markup.changed
+
+# language -> concept -> TextMate scopes. The color is the concept's color as that language sees it.
+languages:
+  python:
+    string/doc:
+      - string.quoted.docstring
+      - string.quoted.docstring punctuation.definition.string
+    keyword:
+      - storage.type.function.python
+      - storage.type.function.lambda.python
+      - storage.type.function.async.python
+      - storage.type.class.python
+      - storage.modifier.declaration.python
+      - keyword.control.flow.python
+      - keyword.control.import.python
+      - keyword.control.import.from.python
+      - keyword.operator.logical.python
+      - keyword.operator.expression.in.python
+      - keyword.operator.expression.is.python
+      - keyword.operator.expression.not.python
+    constant/builtin:
+      - constant.language.python
+      - support.variable.magic.python
+    variable/self:
+      - variable.language.special.self.python
+      - variable.parameter.function.language.special.self.python
+      - variable.parameter.function.language.special.cls.python
+    annotation:
+      - entity.name.function.decorator.python
+      - meta.function.decorator.python
+      - punctuation.definition.decorator.python
+    function:
+      - entity.name.function.python
+      - meta.function-call.generic.python
+    function/builtin:
+      - support.function.builtin.python
+      - support.function.magic.python
+    type:
+      - entity.name.class.python
+      - entity.other.inherited-class.python
+      - support.type.python
+      - support.type.exception.python
+      - support.class.python
+    type/builtin:
+      - entity.name.type.python
+      - support.type.builtin.python
+    variable/parameter:
+      - variable.parameter.function.python
+      - variable.parameter.function-call.python
+    string/placeholder:
+      - constant.character.format.placeholder.other.python
+      - storage.type.format.python
+    string/prefix:
+      - storage.type.string.python
+  bash:
+    keyword:
+      - keyword.control.shell
+      - keyword.control.conditional.shell
+      - keyword.control.loop.shell
+      - keyword.other.shell
+    constant/builtin:
+      - constant.language.shell
+    function:
+      - entity.name.function.shell
+    function/builtin:
+      - support.function.builtin.shell
+    function/builtin/command:
+      - entity.name.command.shell
+      - meta.statement.command.name.shell
+    variable/parameter:
+      - variable.parameter.positional.shell
+    variable:
+      - variable.other.normal.shell
+      - variable.other.bracket.shell
+      - variable.other.assignment.shell
+      - variable.other.readwrite.shell
+      - variable.other.positional.shell
+      - punctuation.definition.variable.shell
+    variable/special:
+      - variable.other.special.shell
+      - variable.language.special.shell
+    annotation/option:
+      - constant.other.option.shell
+      - constant.other.option.dash.shell
+      - string.unquoted.argument.shell constant.other.option
+    string/placeholder:
+      - constant.character.format.placeholder.other.shell
+    punctuation:
+      - punctuation.definition.evaluation.parens.shell
+      - punctuation.definition.subshell.shell
+      - punctuation.section.expansion.parameter.begin.shell
+      - punctuation.section.expansion.parameter.end.shell
+      - punctuation.separator.statement.shell
+      - punctuation.separator.pipe-sign.shell
+  cpp:
+    type/builtin:
+      - source.cpp storage.type
+      - source.cpp support.type
+      - source.cpp support.class
+    keyword:
+      - source.cpp storage.type.class
+      - source.cpp storage.type.struct
+      - source.cpp storage.type.union
+      - source.cpp storage.type.enum
+      - source.cpp storage.type.namespace
+      - source.cpp storage.type.template
+      - source.cpp storage.type.modifier.access
+      - source.cpp keyword.other
+      - source.cpp keyword.operator.new
+      - source.cpp keyword.operator.delete
+      - source.cpp keyword.operator.sizeof
+      - source.cpp keyword.operator.alignof
+      - source.cpp keyword.operator.typeid
+      - source.cpp keyword.operator.cast
+      - source.cpp keyword.operator.wordlike
+    keyword/modifier:
+      - source.cpp storage.modifier
+    constant/builtin:
+      - source.cpp constant.language
+    variable/self:
+      - source.cpp variable.language.this
+    keyword/preprocessor:
+      - source.cpp keyword.control.directive
+      - source.cpp punctuation.definition.directive
+    annotation:
+      - source.cpp entity.name.function.preprocessor
+      - source.cpp meta.preprocessor entity.name
+      - source.cpp support.other.attribute
+      - source.cpp entity.name.other.attribute
+    function:
+      - source.cpp entity.name.function
+    type:
+      - source.cpp entity.name.type
+      - source.cpp entity.name.class
+      - source.cpp entity.name.struct
+      - source.cpp entity.name.enum
+    type/namespace:
+      - source.cpp entity.name.namespace
+      - source.cpp entity.name.scope-resolution
+    function/builtin:
+      - source.cpp support.function
+    variable:
+      - source.cpp variable.other
+    variable/member:
+      - source.cpp variable.other.property
+      - source.cpp variable.other.member
+    variable/parameter:
+      - source.cpp variable.parameter
+    punctuation:
+      - source.cpp punctuation.section.angle-brackets
+      - source.cpp punctuation.definition.capture
+      - source.cpp punctuation.section.block
+      - source.cpp punctuation.terminator.statement
+  markdown:
+    markup/heading/1:
+      - heading.1.markdown entity.name.section.markdown
+      - markup.heading.setext.1.markdown
+    markup/heading/2:
+      - heading.2.markdown entity.name.section.markdown
+      - markup.heading.setext.2.markdown
+    markup/heading/3:
+      - heading.3.markdown entity.name.section.markdown
+    markup/heading/4:
+      - heading.4.markdown entity.name.section.markdown
+    markup/heading/5:
+      - heading.5.markdown entity.name.section.markdown
+    markup/heading/6:
+      - heading.6.markdown entity.name.section.markdown
+    markup/heading/marker:
+      - punctuation.definition.heading.markdown
+      - punctuation.definition.heading.setext.markdown
+    markup/delimiter:
+      - punctuation.definition.bold.markdown
+      - punctuation.definition.italic.markdown
+      - punctuation.definition.strikethrough.markdown
+      - punctuation.definition.link.markdown
+      - punctuation.definition.string.begin.markdown
+      - punctuation.definition.string.end.markdown
+      - punctuation.definition.metadata.markdown
+      - punctuation.definition.image.markdown
+      - meta.separator.markdown
+      - markup.table
+      - punctuation.separator.table.markdown
+      - punctuation.separator.pipe.markdown
+    markup/code:
+      - markup.inline.raw.string.markdown
+    markup/code/marker:
+      - punctuation.definition.raw.markdown
+      - punctuation.definition.markdown
+      - fenced_code.block.language
+      - fenced_code.block.language.attributes.markdown
+    markup/quote:
+      - markup.quote.markdown
+    markup/quote/marker:
+      - punctuation.definition.quote.begin.markdown
+    markup/list-marker:
+      - punctuation.definition.list.begin.markdown
+      - beginning.punctuation.definition.list.markdown
+    markup/link:
+      - markup.underline.link.markdown
+      - markup.underline.link.image.markdown
+    markup/link-label:
+      - string.other.link.title.markdown
+      - string.other.link.description.markdown
+      - string.other.link.description.title.markdown
+    markup/reference:
+      - constant.other.reference.link.markdown
+    markup/link/definition:
+      - meta.link.reference.def.markdown markup.underline.link
+  yaml:
+    variable/member/key:
+      - source.yaml entity.name.tag
+    constant/builtin:
+      - source.yaml constant.language
+      - source.yaml constant.language.boolean
+      - source.yaml constant.language.null
+    punctuation:
+      - source.yaml punctuation.definition.block.sequence.item
+      - source.yaml punctuation.separator.key-value
+      - source.yaml punctuation.definition.sequence
+      - source.yaml punctuation.definition.mapping
+      - source.yaml punctuation.separator.sequence
+      - source.yaml punctuation.separator.mapping
+      - source.yaml punctuation.definition.tag
+    keyword/directive:
+      - source.yaml keyword.control.flow.block-scalar
+      - source.yaml entity.other.document
+      - source.yaml keyword.other.directive
+      - source.yaml punctuation.definition.directive
+    annotation/anchor:
+      - source.yaml entity.name.type.anchor
+      - source.yaml punctuation.definition.anchor
+    variable:
+      - source.yaml variable.other.alias
+      - source.yaml punctuation.definition.alias
+    type:
+      - source.yaml storage.type.tag-handle
+      - source.yaml support.type.tag
+
+# syntax concept -> VS Code semantic token types
+semantic:
+  type: [class, struct, type]
+  type/interface: [interface]
+  type/enum: [enum]
+  type/parameter: [typeParameter]
+  type/namespace: [namespace]
+  function: [function, method]
+  function/static: [method.static]
+  annotation: [macro, decorator]
+  variable: [variable]
+  variable/parameter: [parameter]
+  variable/member: [property]
+  constant/builtin: [variable.readonly, enumMember]
+
+# Concepts with nothing of their own to color: they only group the concepts beneath them.
+unmapped:
+  - constant
+  - change
+  - markup
+
+# Window chrome, which only VS Code gets themed. Workbench key -> color name.
+colors:
+  editor.findMatchHighlightBorder: gray/00
+  focusBorder: blue/light
+  foreground: gray/c8
+  descriptionForeground: gray/90
+  disabledForeground: gray/60
+  errorForeground: red/light
+  icon.foreground: gray/c0
+  selection.background: navy/dark
+  widget.shadow: gray/00-a60
+  sash.hoverBorder: blue/light
+  activityBar.background: gray/0c
+  activityBar.foreground: gray/ff
+  activityBar.inactiveForeground: gray/70
+  activityBar.border: gray/2a
+  activityBar.activeBorder: amber/base
+  activityBarBadge.background: blue/light
+  activityBarBadge.foreground: gray/00
+  sideBar.background: gray/0c
+  sideBar.foreground: gray/c8
+  sideBar.border: gray/2a
+  sideBarTitle.foreground: amber/base
+  sideBarSectionHeader.background: gray/16
+  sideBarSectionHeader.foreground: gray/e0
+  sideBarSectionHeader.border: gray/2a
+  list.activeSelectionBackground: navy/darker
+  list.activeSelectionForeground: gray/ff
+  list.inactiveSelectionBackground: navy/darker-grey
+  list.hoverBackground: gray/1c
+  list.focusBackground: navy/darker
+  list.highlightForeground: amber/base
+  list.errorForeground: red/light
+  list.warningForeground: gold/light
+  tree.indentGuidesStroke: gray/33
+  editorGroupHeader.tabsBackground: gray/0c
+  editorGroupHeader.tabsBorder: gray/2a
+  editorGroup.border: gray/2a
+  tab.activeBackground: gray/00
+  tab.activeForeground: gray/ff
+  tab.activeBorderTop: amber/base
+  tab.inactiveBackground: gray/0c
+  tab.inactiveForeground: gray/80
+  tab.border: gray/2a
+  tab.hoverBackground: gray/1c
+  tab.unfocusedActiveForeground: gray/b0
+  tab.unfocusedActiveBorderTop: amber/darker
+  breadcrumb.foreground: gray/90
+  breadcrumb.focusForeground: gray/ff
+  breadcrumb.activeSelectionForeground: amber/base
+  panel.background: gray/00
+  panel.border: gray/2a
+  panelTitle.activeForeground: gray/ff
+  panelTitle.activeBorder: amber/base
+  panelTitle.inactiveForeground: gray/80
+  statusBar.background: navy/darker
+  statusBar.foreground: gray/ff
+  statusBar.border: gray/2a
+  statusBar.noFolderBackground: orange/darkest
+  statusBar.debuggingBackground: amber/darker
+  statusBar.debuggingForeground: gray/ff
+  statusBarItem.hoverBackground: navy/dark-faded
+  statusBarItem.remoteBackground: blue/light
+  statusBarItem.remoteForeground: gray/00
+  titleBar.activeBackground: gray/0c
+  titleBar.activeForeground: gray/c8
+  titleBar.inactiveBackground: gray/0c
+  titleBar.inactiveForeground: gray/70
+  titleBar.border: gray/2a
+  menu.background: gray/14
+  menu.foreground: gray/e0
+  menu.selectionBackground: navy/darker
+  menu.selectionForeground: gray/ff
+  menu.separatorBackground: gray/33
+  menubar.selectionBackground: gray/1c
+  input.background: gray/10
+  input.foreground: gray/ff
+  input.border: gray/3a
+  input.placeholderForeground: gray/70
+  inputOption.activeBorder: amber/base
+  inputOption.activeBackground: amber/darkest-a33
+  inputValidation.errorBackground: red/darkest
+  inputValidation.errorBorder: red/light
+  inputValidation.warningBackground: gold/darkest
+  inputValidation.warningBorder: gold/light
+  dropdown.background: gray/10
+  dropdown.foreground: gray/e0
+  dropdown.border: gray/3a
+  button.background: blue/base-faded
+  button.foreground: gray/ff
+  button.hoverBackground: blue/base-faded
+  button.secondaryBackground: gray/26
+  button.secondaryForeground: gray/e0
+  button.secondaryHoverBackground: gray/33
+  badge.background: blue/light
+  badge.foreground: gray/00
+  progressBar.background: amber/base
+  scrollbarSlider.background: gray/80-a20
+  scrollbarSlider.hoverBackground: gray/80-a40
+  scrollbarSlider.activeBackground: gray/80-a67
+  editorWidget.background: gray/14
+  editorWidget.border: gray/3a
+  editorSuggestWidget.background: gray/14
+  editorSuggestWidget.selectedBackground: navy/darker
+  editorSuggestWidget.highlightForeground: amber/base
+  editorHoverWidget.background: gray/14
+  editorHoverWidget.border: gray/3a
+  quickInput.background: gray/14
+  quickInputList.focusBackground: navy/darker
+  quickInputTitle.background: gray/1c
+  pickerGroup.foreground: amber/base
+  pickerGroup.border: gray/2a
+  notifications.background: gray/14
+  notifications.foreground: gray/e0
+  notifications.border: gray/3a
+  notificationCenterHeader.background: gray/1c
+  peekView.border: blue/light
+  peekViewEditor.background: navy/darkest-faded
+  peekViewResult.background: gray/0c
+  peekViewTitle.background: gray/0c
+  terminal.background: gray/00
+  terminal.foreground: gray/e0
+  terminalCursor.foreground: amber/base
+  terminal.selectionBackground: navy/dark
+  gitDecoration.modifiedResourceForeground: gold/light
+  gitDecoration.addedResourceForeground: green/light
+  gitDecoration.untrackedResourceForeground: green/light
+  gitDecoration.deletedResourceForeground: red/light
+  gitDecoration.conflictingResourceForeground: magenta/light
+  gitDecoration.ignoredResourceForeground: gray/60
+  textLink.foreground: blue/light
+  textLink.activeForeground: blue/lighter
+  textCodeBlock.background: gray/14
