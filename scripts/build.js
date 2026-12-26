@@ -7,7 +7,7 @@ const { parseArgs } = require('util');
 const { loadDescriptor } = require('./lib/descriptor');
 
 // Add a target by writing its module and listing it here.
-const TARGETS = [require('./generate-vscode'), require('./generate-jedit')];
+const TARGETS = [require('./generate-vscode'), require('./generate-jedit'), require('./generate-jetbrains')];
 
 // Paths and names used in messages
 const root = path.join(__dirname, '..');

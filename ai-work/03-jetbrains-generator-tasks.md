@@ -22,9 +22,9 @@
   - [x] 4.4 - Never write bold or italic, and write backgrounds only for roles that have one
   - [x] 4.5 - Set the scheme name to "Trond Classic" with no parent scheme reference
   - [x] 4.6 - Check that the output parses as XML and keeps the base's untouched attributes
-- [ ] 5 - Register the target with the build entry point
-  - [ ] 5.1 - Add the JetBrains target to the registry in `scripts/build.js` so `npm run build -- jetbrains` writes `themes/jetbrains/Trond Classic.icls`
-  - [ ] 5.2 - Check that `npm run build -- all` builds every registered target
+- [x] 5 - Register the target with the build entry point
+  - [x] 5.1 - Add the JetBrains target to the registry in `scripts/build.js` so `npm run build -- jetbrains` writes `themes/jetbrains/Trond Classic.icls`
+  - [x] 5.2 - Check that `npm run build -- all` builds every registered target
 - [ ] 6 - Update the documentation
   - [ ] 6.1 - Add a JetBrains section to `README.md`, with the import steps (Settings > Editor > Color Scheme > Import Scheme)
   - [ ] 6.2 - Update `ai-work/00-project-overview.md` for the new target and files
