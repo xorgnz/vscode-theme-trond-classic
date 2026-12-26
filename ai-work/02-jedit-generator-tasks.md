@@ -19,9 +19,9 @@
   - [x] 4.3 - Never emit bold or italic, even when the role defines them
   - [x] 4.4 - Emit the text area, current-line, selection, gutter and fold-line entries
   - [x] 4.5 - Check the generated snippet against the author's sample file format
-- [ ] 5 - Register the target with the build entry point
-  - [ ] 5.1 - Add the jEdit target to the registry in `scripts/build.js` so `npm run build -- jedit` writes `themes/jedit/trond-classic.props`
-  - [ ] 5.2 - Check that `npm run build -- all` builds both VS Code and jEdit
+- [x] 5 - Register the target with the build entry point
+  - [x] 5.1 - Add the jEdit target to the registry in `scripts/build.js` so `npm run build -- jedit` writes `themes/jedit/trond-classic.props`
+  - [x] 5.2 - Check that `npm run build -- all` builds both VS Code and jEdit
 - [ ] 6 - Write the apply (merge) step
   - [ ] 6.1 - Create `scripts/apply-jedit.js` as a separate module owned by the jEdit target, taking the generated entries and an existing properties file
   - [ ] 6.2 - Replace the values of the theme's keys in place, append any missing keys, and keep every other line, the order and the line endings
