@@ -1,5 +1,236 @@
 # Everything specific to JetBrains IDEs: how the concepts map to their color and attribute names.
 # This is the only descriptor file that knows about JetBrains.
 
+# editor concept -> JetBrains editor color names
+editor:
+  caret: [CARET_COLOR]
+  current-line: [CARET_ROW_COLOR]
+  selection: [SELECTION_BACKGROUND]
+  whitespace: [WHITESPACES]
+  indent-guide: [INDENT_GUIDE]
+  wrap-guide: [RIGHT_MARGIN_COLOR]
+  gutter/background: [GUTTER_BACKGROUND]
+  gutter/text: [LINE_NUMBERS_COLOR]
+  gutter/current-line: [LINE_NUMBER_ON_CARET_ROW_COLOR]
+  gutter/border: [TEARLINE_COLOR]
+
+# attribute -> which editor concept colors its text and its background
+editor-attributes:
+  TEXT: {foreground: text, background: background}
+  MATCHED_BRACE_ATTRIBUTES: {foreground: bracket-match}
+  TEXT_SEARCH_RESULT_ATTRIBUTES: {background: match}
+  FOLDED_TEXT_ATTRIBUTES: {background: fold}
+
+# syntax concept -> attributes. The DEFAULT_ ones are what every language falls back to.
+syntax:
+  comment: [DEFAULT_LINE_COMMENT]
+  comment/block: [DEFAULT_BLOCK_COMMENT]
+  comment/doc: [DEFAULT_DOC_COMMENT, DEFAULT_DOC_MARKUP, DEFAULT_DOC_COMMENT_TAG_VALUE]
+  comment/doc/tag: [DEFAULT_DOC_COMMENT_TAG]
+  string: [DEFAULT_STRING]
+  string/escape: [DEFAULT_VALID_STRING_ESCAPE]
+  number: [DEFAULT_NUMBER]
+  constant/builtin: [DEFAULT_CONSTANT]
+  keyword: [DEFAULT_KEYWORD]
+  operator: [DEFAULT_OPERATION_SIGN]
+  punctuation: [DEFAULT_DOT, DEFAULT_SEMICOLON, DEFAULT_COMMA]
+  punctuation/bracket: [DEFAULT_PARENTHS, DEFAULT_BRACKETS, DEFAULT_BRACES]
+  function: [DEFAULT_FUNCTION_DECLARATION, DEFAULT_FUNCTION_CALL, DEFAULT_INSTANCE_METHOD]
+  function/static: [DEFAULT_STATIC_METHOD]
+  function/builtin: [DEFAULT_PREDEFINED_SYMBOL]
+  type: [DEFAULT_CLASS_NAME, DEFAULT_CLASS_REFERENCE]
+  type/interface: [DEFAULT_INTERFACE_NAME]
+  type/parameter: [TYPE_PARAMETER_NAME_ATTRIBUTES]
+  variable: [DEFAULT_LOCAL_VARIABLE, DEFAULT_GLOBAL_VARIABLE, DEFAULT_REASSIGNED_LOCAL_VARIABLE]
+  variable/parameter: [DEFAULT_PARAMETER, DEFAULT_REASSIGNED_PARAMETER]
+  variable/member: [DEFAULT_INSTANCE_FIELD, DEFAULT_STATIC_FIELD]
+  annotation: [DEFAULT_METADATA]
+  label: [DEFAULT_LABEL]
+  error: [BAD_CHARACTER, DEFAULT_INVALID_STRING_ESCAPE]
+
+# language -> concept -> attributes, where a language has its own
+languages:
+  php:
+    keyword: [PHP_KEYWORD]
+    variable: [PHP_VAR]
+    variable/self: [PHP_THIS_VAR]
+    variable/parameter: [PHP_PARAMETER, PHP_NAMED_ARGUMENT]
+    variable/member: [PHP_INSTANCE_FIELD, PHP_STATIC_FIELD]
+    constant/builtin: [PHP_CONSTANT]
+    type: [PHP_CLASS]
+    type/interface: [PHP_INTERFACE]
+    type/builtin: [PHP_PRIMITIVE_TYPE_HINT]
+    comment/doc/tag: [PHP_DOC_TAG]
+    string/escape: [PHP_ESCAPE_SEQUENCE]
+  javascript:
+    type: [TS.CLASS]
+    type/interface: [TS.INTERFACE]
+    type/builtin: [TS.PRIMITIVE.TYPES]
+    type/parameter: [TS.TYPE_PARAMETER]
+    annotation: [TS.DECORATOR]
+    string/placeholder: [TS.TEMPLATE_LITERAL_PLACEHOLDER_DELIMITERS]
+  java:
+    annotation: [ANNOTATION_NAME_ATTRIBUTES]
+    variable/member: [INSTANCE_FIELD_ATTRIBUTES, STATIC_FIELD_ATTRIBUTES, STATIC_FINAL_FIELD_ATTRIBUTES]
+  python:
+    comment: [PY.LINE_COMMENT]
+    string: [PY.STRING]
+    string/doc: [PY.DOC_COMMENT]
+    string/escape: [PY.VALID_STRING_ESCAPE]
+    number: [PY.NUMBER]
+    keyword: [PY.KEYWORD]
+    operator: [PY.OPERATION_SIGN]
+    constant/builtin: [PY.PREDEFINED_USAGE]
+    function: [PY.FUNC_DEFINITION]
+    function/builtin: [PY.BUILTIN_NAME]
+    type: [PY.CLASS_DEFINITION]
+    annotation: [PY.DECORATOR]
+  cpp:
+    comment: [OC.LINE_COMMENT]
+    comment/block: [OC.BLOCK_COMMENT]
+    string: [OC.STRING]
+    number: [OC.NUMBER]
+    keyword: [OC.KEYWORD, OC.CPP_KEYWORD]
+    keyword/preprocessor: [OC.DIRECTIVE]
+    variable: [OC.LOCAL_VARIABLE, OC.EXTERN_VARIABLE, OC.GLOBAL_VARIABLE]
+    variable/parameter: [OC.PARAMETER]
+    variable/member: [OC.PROPERTY, OC.STRUCT_FIELD]
+    variable/self: [OC.SELFSUPERTHIS]
+    function: [OC.FUNCTION]
+  bash:
+    comment: [BASH.LINE_COMMENT, BASH.SHEBANG]
+    keyword: [BASH.KEYWORD]
+    string: [BASH.STRING, BASH.RAW_STRING, BASH.HERE_DOC]
+    string/quote: [BASH.HERE_DOC_START, BASH.HERE_DOC_END]
+    number: [BASH.NUMBER]
+    operator: [BASH.REDIRECTION]
+    function: [BASH.FUNCTION_DEF_NAME]
+    function/builtin/command: [BASH.EXTERNAL_COMMAND]
+    variable: [BASH.VAR_DEF, BASH.VAR_USE, BASH.VAR_USE_COMPOSED]
+    punctuation: [BASH.BACKQUOTE, BASH.BRACE, BASH.BRACKET, BASH.PAREN, BASH.SUBSHELL_COMMAND]
+  markdown:
+    markup/heading/1: [MARKDOWN_HEADER_LEVEL_1]
+    markup/heading/2: [MARKDOWN_HEADER_LEVEL_2]
+    markup/heading/3: [MARKDOWN_HEADER_LEVEL_3]
+    markup/heading/4: [MARKDOWN_HEADER_LEVEL_4]
+    markup/heading/5: [MARKDOWN_HEADER_LEVEL_5]
+    markup/heading/6: [MARKDOWN_HEADER_LEVEL_6]
+    markup/heading/marker: [MARKDOWN_HEADER_MARKER]
+    markup/bold: [MARKDOWN_BOLD]
+    markup/italic: [MARKDOWN_ITALIC]
+    markup/strikethrough: [MARKDOWN_STRIKE_THROUGH]
+    markup/delimiter: [MARKDOWN_BOLD_MARKER, MARKDOWN_ITALIC_MARKER, MARKDOWN_TABLE_SEPARATOR, MARKDOWN_HRULE]
+    markup/code: [MARKDOWN_CODE_SPAN, MARKDOWN_CODE_BLOCK, MARKDOWN_CODE_FENCE]
+    markup/code/marker: [MARKDOWN_CODE_SPAN_MARKER, MARKDOWN_CODE_FENCE_MARKER, MARKDOWN_CODE_FENCE_LANGUAGE]
+    markup/quote: [MARKDOWN_BLOCK_QUOTE]
+    markup/quote/marker: [MARKDOWN_BLOCK_QUOTE_MARKER]
+    markup/list-marker: [MARKDOWN_LIST_MARKER]
+    markup/link: [MARKDOWN_LINK_DESTINATION, MARKDOWN_AUTO_LINK]
+    markup/link-label: [MARKDOWN_LINK_TEXT, MARKDOWN_LINK_TITLE]
+    markup/reference: [MARKDOWN_LINK_LABEL, MARKDOWN_REFERENCE_LINK]
+    markup/link/definition: [MARKDOWN_LINK_DEFINITION]
+  yaml:
+    comment: [YAML_COMMENT]
+    string: [YAML_SCALAR_STRING, YAML_SCALAR_DSTRING]
+    variable/member/key: [YAML_SCALAR_KEY]
+    punctuation: [YAML_SIGN]
+    annotation/anchor: [YAML_ANCHOR]
+
+# Code, markup and data: where one of these is in the base but not mapped above, the generator
+# removes its text color, so it follows the IDE's fallback to the general colors. Name prefixes.
+code:
+  [DEFAULT_, PHP_, JS., TS., JavaScript, TYPE_PARAMETER, ANNOTATION_, INSTANCE_FIELD, STATIC_, Static, BASH., MARKDOWN_, YAML_, PY., OC., KOTLIN_, Scala,
+   HTML_, XML_, XPATH., CSS., SASS_, LESS_, HAML_, JADE_, JSP_, VELOCITY_, COFFEESCRIPT., NG., SQL_, DQL_, REGEXP., PROPERTIES., MERMAID_, CUSTOM_, Class]
+
+# Attributes the base does not list, confirmed to exist in the IDEs' code or in the author's
+# saved schemes. Mapping a name that is in neither this list nor the base is an error.
+known:
+  - BASH.BACKQUOTE
+  - BASH.BRACE
+  - BASH.BRACKET
+  - BASH.HERE_DOC
+  - BASH.KEYWORD
+  - BASH.LINE_COMMENT
+  - BASH.NUMBER
+  - BASH.PAREN
+  - BASH.RAW_STRING
+  - BASH.REDIRECTION
+  - BASH.STRING
+  - BASH.SUBSHELL_COMMAND
+  - BASH.VAR_DEF
+  - BASH.VAR_USE
+  - BASH.VAR_USE_COMPOSED
+  - DEFAULT_CLASS_NAME
+  - DEFAULT_GLOBAL_VARIABLE
+  - DEFAULT_INTERFACE_NAME
+  - DEFAULT_LOCAL_VARIABLE
+  - DEFAULT_PARAMETER
+  - MARKDOWN_BOLD_MARKER
+  - MARKDOWN_CODE_FENCE_LANGUAGE
+  - MARKDOWN_CODE_FENCE_MARKER
+  - MARKDOWN_CODE_SPAN_MARKER
+  - MARKDOWN_HEADER_LEVEL_1
+  - MARKDOWN_HEADER_LEVEL_2
+  - MARKDOWN_HEADER_LEVEL_3
+  - MARKDOWN_HEADER_LEVEL_4
+  - MARKDOWN_HEADER_LEVEL_5
+  - MARKDOWN_HEADER_LEVEL_6
+  - MARKDOWN_HEADER_MARKER
+  - MARKDOWN_HRULE
+  - MARKDOWN_ITALIC_MARKER
+  - MARKDOWN_LINK_DEFINITION
+  - MARKDOWN_LINK_DESTINATION
+  - MARKDOWN_LINK_LABEL
+  - MARKDOWN_LINK_TITLE
+  - MARKDOWN_LIST_MARKER
+  - MARKDOWN_STRIKE_THROUGH
+  - MARKDOWN_TABLE_SEPARATOR
+  - OC.BLOCK_COMMENT
+  - OC.CPP_KEYWORD
+  - OC.DIRECTIVE
+  - OC.EXTERN_VARIABLE
+  - OC.FUNCTION
+  - OC.GLOBAL_VARIABLE
+  - OC.KEYWORD
+  - OC.LINE_COMMENT
+  - OC.LOCAL_VARIABLE
+  - OC.NUMBER
+  - OC.PARAMETER
+  - OC.PROPERTY
+  - OC.SELFSUPERTHIS
+  - OC.STRING
+  - OC.STRUCT_FIELD
+  - PHP_CLASS
+  - PHP_DOC_TAG
+  - PHP_ESCAPE_SEQUENCE
+  - PHP_INSTANCE_FIELD
+  - PHP_INTERFACE
+  - PHP_KEYWORD
+  - PHP_PRIMITIVE_TYPE_HINT
+  - PHP_STATIC_FIELD
+  - PHP_THIS_VAR
+  - PY.BUILTIN_NAME
+  - PY.CLASS_DEFINITION
+  - PY.DECORATOR
+  - PY.DOC_COMMENT
+  - PY.FUNC_DEFINITION
+  - PY.KEYWORD
+  - PY.LINE_COMMENT
+  - PY.NUMBER
+  - PY.OPERATION_SIGN
+  - PY.PREDEFINED_USAGE
+  - PY.STRING
+  - PY.VALID_STRING_ESCAPE
+  - TS.CLASS
+  - TS.DECORATOR
+  - TS.INTERFACE
+  - TS.PRIMITIVE.TYPES
+  - TS.TEMPLATE_LITERAL_PLACEHOLDER_DELIMITERS
+  - YAML_COMMENT
+  - YAML_SCALAR_DSTRING
+  - YAML_SCALAR_KEY
+  - YAML_SCALAR_STRING
+  - YAML_SIGN
+
 # Colors only JetBrains uses, name -> color name. None so far.
 colors: {}

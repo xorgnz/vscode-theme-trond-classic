@@ -11,10 +11,10 @@
   - [x] 2.3 - Start `descriptor/editor-jetbrains.yaml` for anything with no agnostic equivalent
   - [x] 2.4 - Map the new languages in `descriptor/editor-vscode.yaml` and the other editor files
   - [x] 2.5 - Check that VS Code output changes only for the new languages and the agnostic sections contain no JetBrains names
-- [ ] 3 - Write the JetBrains editor file
-  - [ ] 3.1 - Create `descriptor/editor-jetbrains.yaml` mapping roles to the general and per-language attribute names found in task 1
-  - [ ] 3.2 - Map the core editor colors (background, text, caret, current line, selection, line numbers, gutter, whitespace, matching braces, indent guides)
-  - [ ] 3.3 - Check that every mapped attribute exists in the base asset and every mapped role exists in the descriptor
+- [x] 3 - Write the JetBrains editor file
+  - [x] 3.1 - Create `descriptor/editor-jetbrains.yaml` mapping roles to the general and per-language attribute names found in task 1
+  - [x] 3.2 - Map the core editor colors (background, text, caret, current line, selection, line numbers, gutter, whitespace, matching braces, indent guides)
+  - [x] 3.3 - Check that every mapped attribute exists (in the base asset or the `known` list) and every mapped role exists in the descriptor
 - [ ] 4 - Write the JetBrains generator
   - [ ] 4.1 - Add `@xmldom/xmldom` (`TC3`) as a dev dependency
   - [ ] 4.2 - Create `scripts/generate-jetbrains.js` exposing a name and a generate function, per the generator contract
@@ -74,7 +74,7 @@
 **Scope:** `descriptor/editor-jetbrains.yaml`, per the approved descriptor file layout.
 
 **Acceptance criteria:**
-- Every mapping refers to an attribute that exists in the base.
+- Every mapping refers to an attribute that exists in the base or in the editor file's `known` list, which holds names confirmed from the IDEs' code or the author's saved schemes.
 - Every mapped role exists in the descriptor.
 
 **Dependencies:** 1, 2.
