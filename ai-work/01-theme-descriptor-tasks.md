@@ -28,11 +28,11 @@
   - [x] 6.1 - Add the semantic-tokens section for the 17 token types
   - [x] 6.2 - Complete the `targets.vscode` block (window chrome is in place) with details no role can express
   - [x] 6.3 - Check that the agnostic sections contain no VS Code keys or scope names
-- [ ] 7 - Build the shared descriptor loader
-  - [ ] 7.1 - Create `scripts/lib/` with a loader that parses the YAML and resolves palette references
-  - [ ] 7.2 - Add role resolution with inheritance and language overrides
-  - [ ] 7.3 - Report clear errors for unknown palette names, unknown roles and cycles
-  - [ ] 7.4 - Check the loader on the real descriptor
+- [x] 7 - Build the shared descriptor loader
+  - [x] 7.1 - Create `scripts/lib/` with a loader that parses the YAML and resolves palette references
+  - [x] 7.2 - Add role resolution with inheritance and language overrides
+  - [x] 7.3 - Report clear errors for unknown palette names, unknown roles and cycles
+  - [x] 7.4 - Check the loader on the real descriptor
 - [ ] 8 - Write the VS Code mapping file
   - [ ] 8.1 - Create `scripts/mappings/vscode.yaml` mapping each syntax role to its TextMate scopes
   - [ ] 8.2 - Map each editor role to its workbench keys and each semantic token to its VS Code token type

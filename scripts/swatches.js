@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawn, execFileSync } = require('child_process');
-const YAML = require('yaml');
+const { loadDescriptor } = require('./lib/descriptor');
 
 const root = path.join(__dirname, '..');
 const input = path.join(root, 'descriptor', 'trond-classic.yaml');
@@ -21,7 +21,6 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 function usage(descriptor) {
   const used = new Map();
   const add = (name, role) => {
-    if (!(name in descriptor.palette)) throw new Error(`${role}: unknown palette name "${name}"`);
     used.set(name, [...(used.get(name) || []), role]);
   };
   for (const [role, name] of Object.entries(descriptor.editor || {})) add(name, `editor ${role}`);
@@ -46,29 +45,19 @@ function usage(descriptor) {
 // able to appear in the same file. Roles that only inherit, and semantic kinds that point at a
 // role, are the same concept on purpose and are not listed.
 function sharedColors(descriptor) {
-  const { syntax = {}, languages = {}, semantic = {}, palette } = descriptor;
-  const effective = (roles, role) => {
-    const style = {};
-    for (const parts = role.split('/'); parts.length; parts.pop()) {
-      const path = parts.join('/');
-      const own = roles[path] || syntax[path] || {};
-      style.color ??= own.color;
-      style.style ??= own.style;
-    }
-    return style.color && palette[style.color];
-  };
+  const { syntax, languages, semantic } = descriptor.source;
   const concepts = [];
-  const add = (scope, name, roles, role) => concepts.push({ scope, name, key: effective(roles, role) });
+  const add = (scope, name, key) => concepts.push({ scope, name, key });
   for (const [role, own] of Object.entries(syntax)) {
-    if (Object.keys(own).length) add('', role, {}, role);
+    if (Object.keys(own).length) add('', role, descriptor.role(role).color);
   }
   for (const [language, roles] of Object.entries(languages)) {
     for (const [role, own] of Object.entries(roles)) {
-      if (Object.keys(own).length) add(language, `${language} ${role}`, roles, role);
+      if (Object.keys(own).length) add(language, `${language} ${role}`, descriptor.role(role, language).color);
     }
   }
   for (const [kind, own] of Object.entries(semantic)) {
-    if (typeof own !== 'string') add('', `semantic ${kind}`, { [kind]: own }, kind);
+    if (typeof own !== 'string') add('', `semantic ${kind}`, descriptor.semantic[kind].color);
   }
 
   const groups = new Map();
@@ -78,7 +67,7 @@ function sharedColors(descriptor) {
     .map(([key, group]) => [key, group.map((c) => c.name)]);
 }
 
-function render(descriptor) {
+function render(descriptor, shared) {
   const used = usage(descriptor);
   const families = new Map();
   for (const [name, hex] of Object.entries(descriptor.palette)) {
@@ -159,7 +148,7 @@ function render(descriptor) {
 <body>
 <h1>${esc(title)}</h1>
 <h2>Shared colors</h2>
-<ul class="shared">${sharedColors(descriptor).map(([key, names]) => `<li><span style="color:${esc(key)}">${esc(key)}</span> ${esc(names.join(', '))}</li>`).join('') || '<li>none</li>'}</ul>
+<ul class="shared">${shared.map(([key, names]) => `<li><span style="color:${esc(key)}">${esc(key)}</span> ${esc(names.join(', '))}</li>`).join('') || '<li>none</li>'}</ul>
 <p>Rows are fade levels, columns are lightness.</p>
 ${[...families].map(section).join('\n')}
 </body>
@@ -184,8 +173,8 @@ function open(file) {
 }
 
 fs.mkdirSync(path.dirname(output), { recursive: true });
-const descriptor = YAML.parse(fs.readFileSync(input, 'utf8'));
-fs.writeFileSync(output, render(descriptor));
+const descriptor = loadDescriptor(input);
+fs.writeFileSync(output, render(descriptor.source, sharedColors(descriptor)));
 for (const [key, names] of sharedColors(descriptor)) console.log(`Shared color ${key}: ${names.join(', ')}`);
 console.log(`Wrote ${path.relative(root, output)}`);
 if (!process.argv.includes('--no-open')) open(output);
