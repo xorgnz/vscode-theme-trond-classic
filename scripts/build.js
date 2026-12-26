@@ -1,6 +1,6 @@
 // Build entry point: loads the descriptor once, runs the requested targets and writes
 // the files they return.
-// Usage: npm run build [-- <target>|all] [--descriptor <folder>] [--out <file>]
+// Usage: npm run build [-- <target>|all] [--descriptor <folder>] [--out <file>] [--merge <file>]
 const fs = require('fs');
 const path = require('path');
 const { parseArgs } = require('util');
@@ -8,6 +8,9 @@ const { loadDescriptor } = require('./lib/descriptor');
 
 // Add a target by writing its module and listing it here.
 const TARGETS = [require('./generate-vscode'), require('./generate-jedit')];
+
+// Targets that can also merge their output into an existing settings file, with --merge.
+const APPLY_STEPS = { jedit: require('./apply-jedit') };
 
 // Paths and names used in messages
 const root = path.join(__dirname, '..');
@@ -18,13 +21,17 @@ function build(argv)
     // Read the command line and pick the targets
     const { values, positionals } = parseArgs({
         args: argv,
-        options: { descriptor: { type: 'string' }, out: { type: 'string' } },
+        options: { descriptor: { type: 'string' }, out: { type: 'string' }, merge: { type: 'string' } },
         allowPositionals: true,
     });
     if (positionals.length > 1) throw new Error(`expected one target, got: ${positionals.join(' ')}`);
     const [requested = 'all'] = positionals;
     const targets = requested === 'all' ? TARGETS : TARGETS.filter((target) => target.name === requested);
     if (!targets.length) throw new Error(`unknown target "${requested}" (expected ${names})`);
+
+    // --merge needs to know which target's output goes into the file.
+    const mergeable = targets.filter((target) => target.name in APPLY_STEPS);
+    if (values.merge !== undefined && mergeable.length !== 1) throw new Error(`--merge works with: ${Object.keys(APPLY_STEPS).join(', ')}`);
 
     // Paths given on the command line are relative to where the command was run.
     const from = process.env.INIT_CWD || process.cwd();
@@ -41,6 +48,16 @@ function build(argv)
         fs.mkdirSync(path.dirname(destination), { recursive: true });
         fs.writeFileSync(destination, file.content);
         console.log(`Wrote ${path.relative(root, destination)}`);
+    }
+
+    // Merge into the user's own file, only on request.
+    if (values.merge !== undefined)
+    {
+        const [target] = mergeable;
+        const file = path.resolve(from, values.merge);
+        console.warn(`Warning: close ${target.name} fully, including any background process. A running copy will not load the merged settings.`);
+        const { changed, added, backup } = APPLY_STEPS[target.name].apply(target.generate(descriptor)[0].content, file);
+        console.log(backup ? `Merged into ${file}: ${changed} changed, ${added} added. Backup: ${backup}` : `${file} is already up to date`);
     }
 }
 

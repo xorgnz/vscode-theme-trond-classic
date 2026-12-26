@@ -22,12 +22,12 @@
 - [x] 5 - Register the target with the build entry point
   - [x] 5.1 - Add the jEdit target to the registry in `scripts/build.js` so `npm run build -- jedit` writes `themes/jedit/trond-classic.props`
   - [x] 5.2 - Check that `npm run build -- all` builds both VS Code and jEdit
-- [ ] 6 - Write the apply (merge) step
-  - [ ] 6.1 - Create `scripts/apply-jedit.js` as a separate module owned by the jEdit target, taking the generated entries and an existing properties file
-  - [ ] 6.2 - Replace the values of the theme's keys in place, append any missing keys, and keep every other line, the order and the line endings
-  - [ ] 6.3 - Write a `.bak` copy before changing the file, and refuse to continue if the backup fails
-  - [ ] 6.4 - Pass `--merge <file>` from the entry point to the apply step, and print a warning that jEdit must be closed
-  - [ ] 6.5 - Check the merge against a copy of the author's sample file
+- [x] 6 - Write the apply (merge) step
+  - [x] 6.1 - Create `scripts/apply-jedit.js` as a separate module owned by the jEdit target, taking the generated entries and an existing properties file
+  - [x] 6.2 - Replace the values of the theme's keys in place, append any missing keys, and keep every other line, the order and the line endings
+  - [x] 6.3 - Write a `.bak` copy before changing the file, and refuse to continue if the backup fails
+  - [x] 6.4 - Pass `--merge <file>` from the entry point to the apply step, and print a warning that jEdit must be closed
+  - [x] 6.5 - Check the merge against a copy of the author's sample file
 - [ ] 7 - Update the documentation
   - [ ] 7.1 - Add a jEdit section to `README.md`: build, merge and the close-jEdit warning
   - [ ] 7.2 - Update `ai-work/00-project-overview.md` for the new target and files
