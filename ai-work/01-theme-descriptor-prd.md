@@ -12,7 +12,7 @@ Replace the hand-written VS Code theme with a YAML descriptor and a dependency-f
 
 ## Scope Boundaries
 
-- In scope: descriptor format and file; editor colors, syntax, semantic tokens, VS Code window chrome, and Python/bash/C++/Markdown/YAML refinements; Node generator; coverage check; repo layout; `npm run build`.
+- In scope: descriptor format and file; editor colors, syntax, semantic tokens, VS Code window chrome, and Python/bash/C++/Markdown/YAML refinements; Node generator; coverage check; repo layout; `npm run build`; installing into the author's VS Code with `npm run deploy`.
 - Out of scope: jEdit and JetBrains generators; byte-for-byte output; light variants; marketplace publishing.
 - Assumptions/constraints: YAML and Node; no third-party dependencies if practical; `package.json` manifest fields and theme path unchanged; descriptor names must not mirror VS Code scope or workbench keys.
 
@@ -31,6 +31,7 @@ Replace the hand-written VS Code theme with a YAML descriptor and a dependency-f
 - R6. `scripts/build.js <target>` is the single entry point and accepts a target name or `all`. `scripts/generate-vscode.js` is the VS Code target: it reads the `descriptor/` folder and `descriptor/editor-vscode.yaml` by default, accepts optional input folder and output path, and writes `themes/trond-classic-color-theme.json`.
 - R7. Node only. If a YAML parser is needed, the descriptor is read with a small built-in parser, or the dependency is justified and recorded in the tech stack.
 - R8. `npm run build` calls `scripts/build.js` directly, so `npm run build -- vscode` or `npm run build -- all` works. The generated theme is committed.
+- R11. `npm run deploy` installs the theme into the VS Code extensions folders named in a local config file, on Windows and in WSL. It runs only on request.
 
 ### Verification
 

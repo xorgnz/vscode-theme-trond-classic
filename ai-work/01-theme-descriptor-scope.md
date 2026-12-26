@@ -27,6 +27,8 @@ The author, who wants one source of truth for the theme across editors, and VS C
 - Repo layout: `descriptor/` for the descriptor, `scripts/` for generators, `themes/` for the committed generated theme.
 - A way to carry VS Code-only details that have no agnostic equivalent.
 
+- A deploy command that installs the theme into VS Code on the author's machines, on Windows and in WSL.
+
 ## Explicitly Out of Scope
 
 - The jEdit generator (feature 02) and JetBrains generators (feature 03).

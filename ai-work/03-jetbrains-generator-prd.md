@@ -40,6 +40,10 @@ Generate a standalone JetBrains editor color scheme (`.icls`) from the theme des
 - R9. `npm run build -- jetbrains` writes `themes/jetbrains/Trond Classic.icls`, and `-- all` includes it.
 - R10. The README explains importing it through Settings > Editor > Color Scheme > Import Scheme.
 
+### Deploy
+
+- `npm run deploy -- jetbrains` copies the scheme into the `colors` folder of each JetBrains IDE named in the local config file. Plain `npm run deploy` covers every configured editor.
+
 ### Tests
 
 - R11. Tests check the generated scheme against the base, the no-bold/italic rule, the overlay of descriptor values, and mapping errors.

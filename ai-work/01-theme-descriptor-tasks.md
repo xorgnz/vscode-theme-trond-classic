@@ -42,25 +42,29 @@
   - [x] 9.2 - Create `scripts/generate-vscode.js` exposing a name and a generate function that returns the theme file content (no file writing, no argument parsing)
   - [x] 9.3 - Support optional input and output path arguments in the entry point, and read `descriptor/editor-vscode.yaml` in the generator
   - [x] 9.4 - Check that `npm run build -- vscode` and `npm run build -- all` run and write a valid theme, and that an unknown target fails clearly
-- [ ] 10 - Write the coverage check
-  - [ ] 10.1 - Create `scripts/check-coverage.js` checking that every UI key and semantic token in the old theme is still styled
-  - [ ] 10.2 - Check every scope name in the old theme gets a color and font style (most specific match, later rules win ties) that match its role in the descriptor
-  - [ ] 10.3 - List old and new colors that differ noticeably in hue, for review, without failing
-  - [ ] 10.4 - Check that it fails on a deliberately broken theme
-- [ ] 11 - Reach full coverage
-  - [ ] 11.1 - Run the check and fix descriptor and mapping gaps until it passes
-  - [ ] 11.2 - Review the listed hue differences with the author
-  - [ ] 11.3 - Commit the regenerated theme and confirm `package.json` needs no manifest change
-  - [ ] 11.4 - Compare the example files in `examples/` by eye with the theme active
-- [ ] 12 - Update the documentation
-  - [ ] 12.1 - Update `README.md` for the descriptor, the build command and the layout
-  - [ ] 12.2 - Update `ai-work/00-project-overview.md` for the new current system
-  - [ ] 12.3 - Check that the README instructions work from a clean checkout
-- [ ] 13 - Write the tests
-  - [ ] 13.1 - Test role inheritance and language overrides with `node --test`
-  - [ ] 13.2 - Test palette resolution and error reporting
-  - [ ] 13.3 - Test the generator output shape and the coverage check's detection
-  - [ ] 13.4 - Add an `npm test` script and check that it passes
+- [ ] 10 - Deploy the theme into VS Code
+  - [ ] 10.1 - Read target folders from a local, untracked config file, with a committed example
+  - [ ] 10.2 - Add `npm run deploy` to copy the built extension into each configured VS Code extensions folder
+  - [ ] 10.3 - Check with the author that the theme appears and applies in both Windows and WSL VS Code
+- [ ] 11 - Write the coverage check
+  - [ ] 11.1 - Create `scripts/check-coverage.js` checking that every UI key and semantic token in the old theme is still styled
+  - [ ] 11.2 - Check every scope name in the old theme gets a color and font style (most specific match, later rules win ties) that match its role in the descriptor
+  - [ ] 11.3 - List old and new colors that differ noticeably in hue, for review, without failing
+  - [ ] 11.4 - Check that it fails on a deliberately broken theme
+- [ ] 12 - Reach full coverage
+  - [ ] 12.1 - Run the check and fix descriptor and mapping gaps until it passes
+  - [ ] 12.2 - Review the listed hue differences with the author
+  - [ ] 12.3 - Commit the regenerated theme and confirm `package.json` needs no manifest change
+  - [ ] 12.4 - Compare the example files in `examples/` by eye with the theme active
+- [ ] 13 - Update the documentation
+  - [ ] 13.1 - Update `README.md` for the descriptor, the build command and the layout
+  - [ ] 13.2 - Update `ai-work/00-project-overview.md` for the new current system
+  - [ ] 13.3 - Check that the README instructions work from a clean checkout
+- [ ] 14 - Write the tests
+  - [ ] 14.1 - Test role inheritance and language overrides with `node --test`
+  - [ ] 14.2 - Test palette resolution and error reporting
+  - [ ] 14.3 - Test the generator output shape and the coverage check's detection
+  - [ ] 14.4 - Add an `npm test` script and check that it passes
 
 ## Task Details
 
@@ -190,7 +194,22 @@
 <!-- task:9:end -->
 
 <!-- task:10:start -->
-### 10 - Write the coverage check
+### 10 - Deploy the theme into VS Code
+
+**Outcome:** On each of the author's machines, one command puts the current theme into VS Code on Windows and in WSL.
+
+**Scope:** `npm run deploy [-- vscode]`, run from WSL. The extensions folders come from a local config file that is not committed (the Windows `.vscode/extensions` folder and `~/.vscode-server/extensions`), and an example file is committed. Installing is a separate step owned by the VS Code target and runs only on request. It copies what the extension needs (`package.json`, `themes/`, `README.md`) and leaves other extensions alone. How VS Code picks up the folder is confirmed here; if a plain copy is not enough, the method changes within this task.
+
+**Acceptance criteria:**
+- A missing config file or folder gives a clear message.
+- Running it twice leaves one installed copy.
+- The theme can be selected in both Windows and WSL VS Code after a reload.
+
+**Dependencies:** 9.
+<!-- task:10:end -->
+
+<!-- task:11:start -->
+### 11 - Write the coverage check
 
 **Outcome:** `scripts/check-coverage.js` shows that the generated theme styles everything the old theme styled, and exits non-zero otherwise.
 
@@ -202,10 +221,10 @@
 - It fails on a deliberately broken theme.
 
 **Dependencies:** 8.
-<!-- task:10:end -->
+<!-- task:11:end -->
 
-<!-- task:11:start -->
-### 11 - Reach full coverage
+<!-- task:12:start -->
+### 12 - Reach full coverage
 
 **Outcome:** The generated theme styles everything the old one did, looks right to the author, and is committed.
 
@@ -216,11 +235,11 @@
 - Changing a palette color and running `npm run build` changes it everywhere it is used.
 - The author accepts how the example files look.
 
-**Dependencies:** 9, 10.
-<!-- task:11:end -->
+**Dependencies:** 9, 11.
+<!-- task:12:end -->
 
-<!-- task:12:start -->
-### 12 - Update the documentation
+<!-- task:13:start -->
+### 13 - Update the documentation
 
 **Outcome:** The README and project overview describe the descriptor workflow.
 
@@ -230,11 +249,11 @@
 - A new reader can edit a color and rebuild by following the README.
 - The overview no longer describes the VS Code file as the source of truth.
 
-**Dependencies:** 11.
-<!-- task:12:end -->
+**Dependencies:** 12.
+<!-- task:13:end -->
 
-<!-- task:13:start -->
-### 13 - Write the tests
+<!-- task:14:start -->
+### 14 - Write the tests
 
 **Outcome:** Automated tests cover the loader, generator and coverage check.
 
@@ -245,8 +264,8 @@
 - Tests confirm the coverage check detects a broken theme.
 - `npm test` passes.
 
-**Dependencies:** 7, 9, 10.
-<!-- task:13:end -->
+**Dependencies:** 7, 9, 11.
+<!-- task:14:end -->
 
 ## Layout change after task 8
 
