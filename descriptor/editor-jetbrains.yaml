@@ -232,5 +232,36 @@ known:
   - YAML_SCALAR_STRING
   - YAML_SIGN
 
+# The Markdown preview is styled by CSS, not by the scheme. These rules are appended to the
+# base stylesheet, so they override its colors and leave the rest of it alone.
+preview:
+  # selector -> which editor concept colors its text and its background
+  editor:
+    "html, body": {foreground: text, background: background}
+    "p, li": {foreground: text}
+  # Markdown concept -> selectors
+  markdown:
+    markup/heading/1: [h1]
+    markup/heading/2: [h2]
+    markup/heading/3: [h3]
+    markup/heading/4: [h4]
+    markup/heading/5: [h5]
+    markup/heading/6: [h6]
+    markup/bold: [strong]
+    markup/italic: [em]
+    markup/strikethrough: [del]
+    markup/code: [code, pre]
+    markup/quote: [blockquote, blockquote p, blockquote li]
+    markup/link: [a]
+    markup/list-marker: ["li::marker"]
+  # general syntax concept -> selectors, for highlighted code blocks
+  syntax:
+    comment: [.token.comment, .token.prolog, .token.doctype, .token.cdata, .hljs-comment]
+    keyword: [.token.keyword, .hljs-keyword]
+    string: [.token.string, .hljs-string]
+    number: [.token.number, .hljs-number]
+    function: [.token.function, .hljs-function]
+    operator: [.token.operator, .hljs-operator]
+
 # Colors only JetBrains uses, name -> color name. None so far.
 colors: {}

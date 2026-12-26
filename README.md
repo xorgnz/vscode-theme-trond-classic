@@ -48,7 +48,7 @@ Task Manager's Details tab shows it as `javaw.exe` too. Other Java programs can 
 For PhpStorm, WebStorm, Rider, PyCharm and IntelliJ IDEA. The theme is an editor color scheme: it colors the editor, not the IDE's window.
 
 1. List each IDE's config folder under `jetbrains` in `deploy.local.json`. On Windows it is `%APPDATA%\JetBrains\<IDE><version>`.
-2. Close those IDEs, then run `npm run deploy -- jetbrains`. This builds the scheme and copies it into each IDE's `colors` folder.
+2. Close those IDEs, then run `npm run deploy -- jetbrains`. This builds the scheme, copies it into each IDE's `colors` folder and sets the Markdown preview CSS. An open IDE rewrites its settings when it exits, so it must be closed.
 3. Start the IDE, open **Settings > Editor > Color Scheme**, and select **Trond Classic**. This is needed only the first time.
 
 If a scheme of that name is already there and differs, for example because you edited it in the IDE, it is first copied to `Trond Classic.icls.bak`.
@@ -61,6 +61,8 @@ To import it by hand instead:
 4. Check that **Trond Classic** is selected, then apply.
 
 Importing by hand has to be repeated in each IDE, and again after changing colors.
+
+**Markdown preview.** The preview is styled by CSS, not by the color scheme. The build writes `themes/jetbrains/markdown-preview.css`: the stylesheet in `scripts/assets/jetbrains/preview.css`, which holds fonts, spacing and borders, followed by the theme's colors. Deploy puts it in **Settings > Languages & Frameworks > Markdown > Custom CSS**, replacing what is there. The settings from before the first deploy are kept in `options/markdown.xml.bak`. To change the layout, edit the asset, not the IDE setting. By hand, paste the built file into **CSS rules**.
 
 ## Commands
 

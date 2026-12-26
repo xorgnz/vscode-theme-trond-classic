@@ -41,7 +41,7 @@ The descriptor covers everything the current VS Code theme styles, through a gen
 
 ## Current System Summary
 
-The descriptor in `descriptor/` is the source of truth, in layers: colors, editor-neutral concepts, per-language concepts, and one file per editor. A shared loader reads it, and `npm run build` generates the VS Code theme, the jEdit settings and the JetBrains scheme. `npm run deploy` installs the VS Code theme on Windows and in WSL, merges the jEdit settings into jEdit's settings file, and copies the JetBrains scheme into each listed IDE. `npm run check` confirms it styles everything the original hand-written theme did.
+The descriptor in `descriptor/` is the source of truth, in layers: colors, editor-neutral concepts, per-language concepts, and one file per editor. A shared loader reads it, and `npm run build` generates the VS Code theme, the jEdit settings and the JetBrains scheme. `npm run deploy` installs the VS Code theme on Windows and in WSL, merges the jEdit settings into jEdit's settings file, and copies the JetBrains scheme and Markdown preview CSS into each listed IDE. `npm run check` confirms it styles everything the original hand-written theme did.
 
 ## Directory Guide
 
@@ -60,6 +60,7 @@ The descriptor in `descriptor/` is the source of truth, in layers: colors, edito
 - `scripts/generate-vscode.js`, `scripts/generate-jedit.js` and `scripts/generate-jetbrains.js` - The generators; `scripts/deploy-jedit.js` and `scripts/apply-jedit.js` merge them into jEdit's settings.
 - `scripts/assets/jetbrains/base.icls` - The frozen base of the JetBrains scheme.
 - `themes/jetbrains/Trond Classic.icls` - The generated scheme.
+- `scripts/assets/jetbrains/preview.css` and `themes/jetbrains/markdown-preview.css` - The base and generated stylesheets of the JetBrains Markdown preview.
 - `scripts/build.js` and `scripts/deploy.js` - The build and install entry points.
 - `deploy.local.example.json` - Template for the untracked `deploy.local.json`.
 - `package.json` - VS Code extension manifest and commands.

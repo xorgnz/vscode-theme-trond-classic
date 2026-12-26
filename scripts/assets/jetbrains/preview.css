@@ -1,0 +1,148 @@
+html, body {
+    color: #f0f0ff;
+    background: #161616;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Links */
+a {
+    color: #52a9ff;
+}
+
+a:hover {
+    color: #8be9fd;
+}
+
+/* Your emphasis customizations */
+strong {
+    color: #e0e000;
+    font-weight: 700;
+}
+
+em {
+    color: #00ffff;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+    padding: 8px 4px;
+    border-radius: 3px;
+}
+
+h1 {
+    color: #52a9ff;
+    background-color: #303030;
+}
+
+h2 {
+    color: #3299ff;
+    background-color: #2a2a2a;
+}
+
+h3 {
+    color: #0e86ff;
+    background-color: #252525;
+}
+
+h4 {
+    color: #006edb;
+    background-color: #202020;
+}
+
+/* Paragraph-ish structure */
+p, li {
+    color: #f0f0ff;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #444;
+}
+
+/* Inline code */
+code {
+    color: #8be9fd;
+    background-color: #202020;
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+}
+
+/* Code blocks */
+pre {
+    background-color: #1d1f21;
+    color: #c5c8c6;
+    padding: 12px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    border: 1px solid #333;
+}
+
+pre code {
+    color: inherit;
+    background: transparent;
+    padding: 0;
+}
+
+/* Tables */
+table {
+    border-collapse: collapse;
+    margin: 1em 0;
+}
+
+th, td {
+    border: 1px solid #444;
+    padding: 6px 10px;
+}
+
+th {
+    background: #2a2a2a;
+    color: #52a9ff;
+}
+
+tr:nth-child(even) {
+    background: #1d1d1d;
+}
+
+/* Blockquotes */
+blockquote {
+    color: #c9c9d8;
+    border-left: 4px solid #52a9ff;
+    background: #202020;
+    margin-left: 0;
+    padding: 0.5em 1em;
+}
+
+/* WebStorm/Prism-ish syntax highlighting fallbacks */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata,
+.hljs-comment {
+    color: #7c7c7c;
+}
+
+.token.keyword,
+.hljs-keyword {
+    color: #c678dd;
+}
+
+.token.string,
+.hljs-string {
+    color: #98c379;
+}
+
+.token.number,
+.hljs-number {
+    color: #d19a66;
+}
+
+.token.function,
+.hljs-function {
+    color: #61afef;
+}
+
+.token.operator,
+.hljs-operator {
+    color: #56b6c2;
+}

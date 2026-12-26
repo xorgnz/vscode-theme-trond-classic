@@ -1,15 +1,17 @@
-// JetBrains target: overlays the descriptor on the frozen base scheme and returns the .icls
-// content; it writes nothing and reads no arguments. Everything JetBrains specific comes from
-// editor-jetbrains.yaml and the base asset.
+// JetBrains target: overlays the descriptor on the frozen base scheme and on the base stylesheet
+// of the Markdown preview, and returns the content of both; it writes nothing and reads no
+// arguments. Everything JetBrains specific comes from editor-jetbrains.yaml and the base assets.
 const fs = require('fs');
 const path = require('path');
 const { DOMParser, XMLSerializer } = require('@xmldom/xmldom');
 const { readYaml } = require('./lib/descriptor');
 
-// Target name, base asset and output file
+// Target name, base assets and output files
 const name = 'jetbrains';
 const BASE = path.join(__dirname, 'assets', 'jetbrains', 'base.icls');
 const OUTPUT = 'themes/jetbrains/Trond Classic.icls';
+const PREVIEW_BASE = path.join(__dirname, 'assets', 'jetbrains', 'preview.css');
+const PREVIEW_OUTPUT = 'themes/jetbrains/markdown-preview.css';
 const EDITOR_FILE = 'editor-jetbrains.yaml';
 
 // Names a problem in the editor file
@@ -107,6 +109,41 @@ function release(option)
     else remove(option);
 }
 
+// The preview stylesheet: the base, followed by a rule for each color the theme has
+function stylesheet(descriptor, preview)
+{
+    const rules = [];
+    const rule = (selectors, color, background) =>
+    {
+        const declarations = [];
+        if (color) declarations.push(`    color: ${color.toLowerCase()};`);
+        if (background) declarations.push(`    background: ${background.toLowerCase()};`);
+        rules.push(`${selectors} {\n${declarations.join('\n')}\n}`);
+    };
+
+    // Text and background of the page
+    const editorColor = (concept) => descriptor.editor[concept] ?? fail(`unknown editor concept "${concept}"`);
+    for (const [selector, { foreground, background }] of Object.entries(preview.editor ?? {}))
+    {
+        rule(selector, foreground && editorColor(foreground), background && editorColor(background));
+    }
+
+    // Markdown elements, then the text inside code blocks
+    for (const [language, concepts] of [['markdown', preview.markdown], [undefined, preview.syntax]])
+    {
+        for (const [concept, selectors] of Object.entries(concepts ?? {}))
+        {
+            const { color, background } = descriptor.role(concept, language);
+            rule(selectors.join(', '), color, background);
+        }
+    }
+
+    const base = fs.readFileSync(PREVIEW_BASE, 'utf8').replace(/\r\n/g, '\n').trimEnd();
+    const header = `/* ${descriptor.meta.name}. Generated from descriptor/; do not edit. */`;
+    const marker = '/* Theme colors. These override the ones above. */';
+    return `${[header, base, marker, ...rules].join('\n\n')}\n`;
+}
+
 // Returns the files to write, as paths relative to the repo root.
 function generate(descriptor)
 {
@@ -178,7 +215,10 @@ function generate(descriptor)
     }
 
     const content = `${new XMLSerializer().serializeToString(document).trimEnd()}\n`;
-    return [{ path: OUTPUT, content }];
+    return [
+        { path: OUTPUT, content },
+        { path: PREVIEW_OUTPUT, content: stylesheet(descriptor, editor.preview ?? {}) },
+    ];
 }
 
 module.exports = { name, generate };
