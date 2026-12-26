@@ -13,12 +13,12 @@
   - [x] 3.2 - Map the four fold-line styles, the text area color keys and the gutter color keys
   - [x] 3.3 - Define which role wins when several roles compete for one style
   - [x] 3.4 - Check that every style is mapped and every mapped role exists in the descriptor
-- [ ] 4 - Write the jEdit generator
-  - [ ] 4.1 - Create `scripts/generate-jedit.js` exposing a name and a generate function that returns the properties content, per the generator contract
-  - [ ] 4.2 - Resolve each style's foreground and, where its role has one, background, and write them in jEdit's escaped format
-  - [ ] 4.3 - Never emit bold or italic, even when the role defines them
-  - [ ] 4.4 - Emit the text area, current-line, selection, gutter and fold-line entries
-  - [ ] 4.5 - Check the generated snippet against the author's sample file format
+- [x] 4 - Write the jEdit generator
+  - [x] 4.1 - Create `scripts/generate-jedit.js` exposing a name and a generate function that returns the properties content, per the generator contract
+  - [x] 4.2 - Resolve each style's foreground and, where its role has one, background, and write them in jEdit's escaped format
+  - [x] 4.3 - Never emit bold or italic, even when the role defines them
+  - [x] 4.4 - Emit the text area, current-line, selection, gutter and fold-line entries
+  - [x] 4.5 - Check the generated snippet against the author's sample file format
 - [ ] 5 - Register the target with the build entry point
   - [ ] 5.1 - Add the jEdit target to the registry in `scripts/build.js` so `npm run build -- jedit` writes `themes/jedit/trond-classic.props`
   - [ ] 5.2 - Check that `npm run build -- all` builds both VS Code and jEdit
