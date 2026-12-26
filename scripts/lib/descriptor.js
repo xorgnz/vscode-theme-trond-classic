@@ -94,7 +94,7 @@ function validate({ colors, concepts, languages }) {
   return problems;
 }
 
-function build({ colors, concepts, languages }) {
+function build({ colors, concepts, languages }, directory) {
   const { palette } = colors;
   const { meta = {}, editor, syntax } = concepts;
 
@@ -128,6 +128,7 @@ function build({ colors, concepts, languages }) {
   }
 
   return {
+    directory,
     meta,
     color,
     role,
@@ -152,7 +153,7 @@ function loadDescriptor(directory) {
   };
   const problems = validate(files);
   if (problems.length) throw new DescriptorError(directory, problems);
-  return build(files);
+  return build(files, directory);
 }
 
 module.exports = { loadDescriptor, DescriptorError, readYaml };

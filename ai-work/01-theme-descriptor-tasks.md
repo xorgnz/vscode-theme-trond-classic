@@ -37,11 +37,11 @@
   - [x] 8.1 - Create `scripts/mappings/vscode.yaml` mapping each syntax role to its TextMate scopes
   - [x] 8.2 - Map each editor role to its workbench keys and each semantic token to its VS Code token type
   - [x] 8.3 - Check that every role in the descriptor is mapped or deliberately unmapped
-- [ ] 9 - Write the build entry point and VS Code generator
-  - [ ] 9.1 - Create `scripts/build.js`: parse arguments, load the `descriptor/` folder once, hold an explicit registry of targets, call the requested target (or all), and write the files each returns
-  - [ ] 9.2 - Create `scripts/generate-vscode.js` exposing a name and a generate function that returns the theme file content (no file writing, no argument parsing)
-  - [ ] 9.3 - Support optional input and output path arguments in the entry point, and read `descriptor/editor-vscode.yaml` in the generator
-  - [ ] 9.4 - Check that `npm run build -- vscode` and `npm run build -- all` run and write a valid theme, and that an unknown target fails clearly
+- [x] 9 - Write the build entry point and VS Code generator
+  - [x] 9.1 - Create `scripts/build.js`: parse arguments, load the `descriptor/` folder once, hold an explicit registry of targets, call the requested target (or all), and write the files each returns
+  - [x] 9.2 - Create `scripts/generate-vscode.js` exposing a name and a generate function that returns the theme file content (no file writing, no argument parsing)
+  - [x] 9.3 - Support optional input and output path arguments in the entry point, and read `descriptor/editor-vscode.yaml` in the generator
+  - [x] 9.4 - Check that `npm run build -- vscode` and `npm run build -- all` run and write a valid theme, and that an unknown target fails clearly
 - [ ] 10 - Write the coverage check
   - [ ] 10.1 - Create `scripts/check-coverage.js` checking that every UI key and semantic token in the old theme is still styled
   - [ ] 10.2 - Check every scope name in the old theme gets a color and font style (most specific match, later rules win ties) that match its role in the descriptor
