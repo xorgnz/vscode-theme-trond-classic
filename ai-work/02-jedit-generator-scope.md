@@ -14,7 +14,7 @@ The author, who uses jEdit and wants it to match the VS Code theme.
 
 ## Core Objectives
 
-1. Map the descriptor's roles onto jEdit's 24 general styles (four fold-line levels, COMMENT1-4, DIGIT, FUNCTION, INVALID, KEYWORD1-4, LABEL, LITERAL1-4, MARKUP, OPERATOR).
+1. Map the descriptor's roles onto jEdit's 22 general styles (four fold-line levels, COMMENT1-4, DIGIT, FUNCTION, INVALID, KEYWORD1-4, LABEL, LITERAL1-4, MARKUP, OPERATOR).
 2. Generate the corresponding properties entries, including the text area's base colors that the styles sit on.
 3. Update only those entries in a given jEdit properties file, preserving every other setting.
 

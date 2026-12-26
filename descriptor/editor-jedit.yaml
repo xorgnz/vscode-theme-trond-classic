@@ -1,6 +1,52 @@
-# Everything specific to jEdit: how the concepts map to its styles and color settings.
+# Everything specific to jEdit: how the concepts map to its color settings and token styles.
 # This is the only descriptor file that knows about jEdit.
 
-# Colors only jEdit uses, setting -> color name. None so far: everything jEdit needs has a
-# concept of its own.
-colors: {}
+# editor concept -> jEdit color settings
+editor:
+  background: [view.bgColor]
+  text: [view.fgColor]
+  caret: [view.caretColor]
+  current-line: [view.lineHighlightColor]
+  selection: [view.selectionColor]
+  selected-text: [view.selectionFgColor]
+  multiple-selection: [view.multipleSelectionColor]
+  eol-marker: [view.eolMarkerColor]
+  wrap-guide: [view.wrapGuideColor]
+  page-break: [view.pageBreaksColor]
+  bracket-match: [view.structureHighlightColor]
+  gutter/background: [view.gutter.bgColor]
+  gutter/text: [view.gutter.fgColor]
+  gutter/highlight: [view.gutter.highlightColor]
+  gutter/current-line: [view.gutter.currentLineColor]
+  gutter/structure: [view.gutter.structureHighlightColor]
+  gutter/marker: [view.gutter.markerColor]
+  gutter/fold: [view.gutter.foldColor]
+  gutter/focus-border: [view.gutter.focusBorderColor]
+  gutter/border: [view.gutter.noFocusBorderColor]
+
+# jEdit style -> the syntax concepts it stands for. A style has one look, so where several
+# concepts share it the FIRST one wins; the rest are listed to record what it also covers.
+# Each jEdit mode decides what it puts in a style, so a few constructs differ by language.
+styles:
+  comment1: [comment]
+  comment2: [comment/block]
+  comment3: [comment/doc]
+  comment4: [comment/doc/tag]
+  literal1: [string]
+  literal2: [string/doc, markup/code]
+  literal3: [markup/bold]
+  literal4: [string/escape, markup/italic]
+  keyword1: [keyword]
+  keyword2: [function/builtin, variable, keyword/preprocessor]
+  keyword3: [type/builtin]
+  keyword4: [annotation, markup/link]
+  digit: [number]
+  operator: [operator]
+  function: [function]
+  label: [label]
+  markup: [keyword/preprocessor]
+  invalid: [error]
+  foldLine.0: [fold/1]
+  foldLine.1: [fold/2]
+  foldLine.2: [fold/3]
+  foldLine.3: [fold/4]

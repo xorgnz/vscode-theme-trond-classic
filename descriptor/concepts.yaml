@@ -23,6 +23,11 @@ editor:
   caret: red/base
   selected-text: gray/ff
   multiple-selection: purple/darker
+  # Guides and markers in the text area
+  eol-marker: gray/60
+  wrap-guide: gray/33
+  page-break: purple/dark
+  bracket-match: mint/light
   # The strip beside the code, with line numbers and fold marks.
   gutter/background: gray/0c
   gutter/text: gray/70

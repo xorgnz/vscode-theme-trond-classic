@@ -13,7 +13,7 @@ view.style.foldLine.0=color\:\#ff000000 bgColor\:\#ffdafeda style\:b
 ```
 
 - `color` is the text color. `bgColor` is optional. `style` is optional; `b` is bold, `i` italic. The theme never writes `style`.
-- The 24 keys are `view.style.` followed by `comment1`-`comment4`, `literal1`-`literal4`, `keyword1`-`keyword4`, `digit`, `function`, `invalid`, `label`, `markup`, `operator` and `foldLine.0`-`foldLine.3`.
+- The 22 keys are `view.style.` followed by `comment1`-`comment4`, `literal1`-`literal4`, `keyword1`-`keyword4`, `digit`, `function`, `invalid`, `label`, `markup`, `operator` and `foldLine.0`-`foldLine.3`.
 
 ## Colors and escaping
 
