@@ -42,10 +42,10 @@
   - [x] 9.2 - Create `scripts/generate-vscode.js` exposing a name and a generate function that returns the theme file content (no file writing, no argument parsing)
   - [x] 9.3 - Support optional input and output path arguments in the entry point, and read `descriptor/editor-vscode.yaml` in the generator
   - [x] 9.4 - Check that `npm run build -- vscode` and `npm run build -- all` run and write a valid theme, and that an unknown target fails clearly
-- [ ] 10 - Deploy the theme into VS Code
-  - [ ] 10.1 - Read target folders from a local, untracked config file, with a committed example
-  - [ ] 10.2 - Add `npm run deploy` to copy the built extension into each configured VS Code extensions folder
-  - [ ] 10.3 - Check with the author that the theme appears and applies in both Windows and WSL VS Code
+- [x] 10 - Deploy the theme into VS Code
+  - [x] 10.1 - Read VS Code command lines from a local, untracked config file, with a committed example
+  - [x] 10.2 - Add `npm run deploy` to package the built extension and install it with each configured command line
+  - [x] 10.3 - Check with the author that the theme appears and applies in both Windows and WSL VS Code
 - [ ] 11 - Write the coverage check
   - [ ] 11.1 - Create `scripts/check-coverage.js` checking that every UI key and semantic token in the old theme is still styled
   - [ ] 11.2 - Check every scope name in the old theme gets a color and font style (most specific match, later rules win ties) that match its role in the descriptor
@@ -198,10 +198,10 @@
 
 **Outcome:** On each of the author's machines, one command puts the current theme into VS Code on Windows and in WSL.
 
-**Scope:** `npm run deploy [-- vscode]`, run from WSL. The extensions folders come from a local config file that is not committed (the Windows `.vscode/extensions` folder and `~/.vscode-server/extensions`), and an example file is committed. Installing is a separate step owned by the VS Code target and runs only on request. It copies what the extension needs (`package.json`, `themes/`, `README.md`) and leaves other extensions alone. How VS Code picks up the folder is confirmed here; if a plain copy is not enough, the method changes within this task.
+**Scope:** `npm run deploy [-- vscode]`, run from WSL. The VS Code command lines, for Windows and for the WSL server, come from `deploy.local.json`, which is not committed; an example file is committed. Installing is a separate step owned by the VS Code target and runs only on request. It packages what the extension needs (`package.json`, `themes/`, `README.md`) as a `.vsix` and installs it, leaving other extensions alone. A plain folder copy was tried and is ignored by VS Code.
 
 **Acceptance criteria:**
-- A missing config file or folder gives a clear message.
+- A missing config file or command line gives a clear message.
 - Running it twice leaves one installed copy.
 - The theme can be selected in both Windows and WSL VS Code after a reload.
 

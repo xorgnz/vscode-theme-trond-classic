@@ -1,0 +1,11 @@
+{
+  "vscode": [
+    {
+      "cli": "/mnt/c/Users/<you>/AppData/Local/Programs/Microsoft VS Code/bin/code.cmd"
+    },
+    {
+      "cli": "~/.vscode-server/bin/*/bin/code-server",
+      "extensionsDir": "~/.vscode-server/extensions"
+    }
+  ]
+}
