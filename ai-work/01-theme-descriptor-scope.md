@@ -15,15 +15,15 @@ The author, who wants one source of truth for the theme across editors, and VS C
 ## Core Objectives
 
 1. Define a YAML descriptor, using agnostic concepts, that is at least as expressive as the current VS Code theme.
-2. Generate a VS Code theme from it that is equivalent in effective colors to the current one.
+2. Generate a VS Code theme from it that styles everything the current one styles, with a similar look.
 3. Keep the descriptor open to per-target sections, so features 02 and 03 can add targets without redesigning it.
 
 ## In Scope
 
-- The descriptor format and a descriptor file reproducing the current theme: palette, editor colors, VS Code window chrome (in a VS Code-only section), general syntax roles, and the Python, bash, C++, Markdown and YAML refinements.
+- The descriptor format and a descriptor file covering everything the current theme styles: palette, editor colors, VS Code window chrome (in a VS Code-only section), general syntax roles, and the Python, bash, C++, Markdown and YAML refinements.
 - The semantic-highlighting rules the current theme has.
 - A dependency-free Node generator script that writes `themes/trond-classic-color-theme.json`.
-- A check that compares the generated theme to the original hand-written one by effective colors.
+- A check that the generated theme styles everything the original hand-written one did.
 - Repo layout: `descriptor/` for the descriptor, `scripts/` for generators, `themes/` for the committed generated theme.
 - A way to carry VS Code-only details that have no agnostic equivalent.
 
@@ -31,7 +31,8 @@ The author, who wants one source of truth for the theme across editors, and VS C
 
 - The jEdit generator (feature 02) and JetBrains generators (feature 03).
 - Byte-for-byte reproduction of the existing theme file.
-- Light variants and new colors or restyling.
+- Light variants.
+- Preserving the old theme's exact colors, or which things happened to share a color.
 - Marketplace packaging and publishing.
 
 ## Assumptions and Constraints

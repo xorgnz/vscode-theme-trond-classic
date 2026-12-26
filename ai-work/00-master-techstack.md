@@ -13,7 +13,7 @@
 
 - Status: Approved
 - Source: `01-theme-descriptor`
-- Choice: Node.js runs the generators and the equivalence check. Node 24 is installed, and the scripts should stay compatible with current LTS releases.
+- Choice: Node.js runs the generators and the coverage check. Node 24 is installed, and the scripts should stay compatible with current LTS releases.
 - Rationale: Author preference, fits the VS Code ecosystem, no compile step.
 - Constraints: No bundler or transpiler. Scripts run directly with `node` and `npm run`.
 

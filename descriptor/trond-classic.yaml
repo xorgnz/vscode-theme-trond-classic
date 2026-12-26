@@ -13,6 +13,8 @@
 # syntax:  role path -> {color: palette name, style: [bold | italic | underline | strikethrough]}.
 #          A role takes each of `color` and `style` from its parent path when it does not set it,
 #          so {} inherits everything. `style: []` means plain, even under a styled parent.
+# languages: language -> role path -> the same form as syntax. Each role overrides a general
+#          role or adds one beneath it, and applies to that language only.
 
 meta:
   name: Trond Classic
@@ -418,6 +420,13 @@ palette:
   pink/light-grey:          "#C18B9F"
   pink/lighter-grey:        "#DBBDC8"
   pink/lightest-grey:       "#EDDEE3"
+  # heading: a blue-to-green gradient for heading levels, outside the ladder
+  heading/1:                "#7CBDFF"
+  heading/2:                "#09C0FA"
+  heading/3:                "#00BED1"
+  heading/4:                "#0EB9AE"
+  heading/5:                "#00B485"
+  heading/6:                "#47AB4F"
 
 # Colors behind and around the code itself.
 editor:
@@ -465,7 +474,7 @@ syntax:
 
   # Markup
   markup: {}
-  markup/heading: {color: azure/light, style: [bold]}
+  markup/heading: {color: heading/1, style: [bold]}
   markup/bold: {color: yellow/dark, style: [bold]}
   markup/italic: {color: mint/base, style: [italic]}
   markup/bold-italic: {color: azure/light, style: [bold, italic]}
@@ -480,6 +489,41 @@ syntax:
   change/added: {color: green/light}
   change/modified: {color: gold/light}
   change/deleted: {color: red/light}
+
+languages:
+  python:
+    string/doc: {color: amber/light}
+    string/prefix: {color: orange/light}
+
+  bash:
+    annotation/option: {}
+    function/builtin/command: {}
+    variable/special: {color: magenta/light}
+
+  cpp:
+    keyword/modifier: {color: blue/lighter}
+    keyword/preprocessor: {color: purple/lighter}
+    type/namespace: {color: cerulean/base-faded}
+
+  markdown:
+    markup/heading/1: {}
+    markup/heading/2: {color: heading/2}
+    markup/heading/3: {color: heading/3}
+    markup/heading/4: {color: heading/4}
+    markup/heading/5: {color: heading/5}
+    markup/heading/6: {color: heading/6}
+    markup/heading/marker: {color: gold/lighter}
+    markup/code/marker: {color: cyan/dark}
+    markup/quote/marker: {color: lime/lighter}
+    markup/link-label: {color: cerulean/dark-faded}
+    markup/link/definition: {color: purple/lighter}
+    markup/reference: {color: purple/lighter}
+    markup/delimiter: {color: gold/lighter}
+
+  yaml:
+    variable/member/key: {}
+    keyword/directive: {style: [bold]}
+    annotation/anchor: {}
 
 targets:
   # Window chrome, styled for VS Code only. Keys are VS Code's; values are palette names.

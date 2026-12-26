@@ -15,7 +15,7 @@ Trond Classic is a dark editor theme: black background, amber comments, blue key
 
 - A neutral descriptor holding the palette, semantic roles (comment kinds, keyword, string, number, operator, punctuation, Markdown headings and so on) and editor colors. Window chrome is styled for VS Code only.
 - Generators, in this order:
-  1. VS Code color theme JSON (must reproduce the existing theme).
+  1. VS Code color theme JSON (must style everything the existing theme does).
   2. jEdit properties file.
   3. JetBrains editor color scheme (`.icls`). The author will do this one later, so it is last and not blocking.
 - Per-language rules for Python, bash, C++ and Markdown.
@@ -30,13 +30,13 @@ Trond Classic is a dark editor theme: black background, amber comments, blue key
 ## Initial Constraints
 
 - Each tool exposes a different set of color slots, so the mapping is lossy and needs overrides.
-- The existing VS Code output must remain visually equivalent, and its TextMate and semantic token scopes must stay compatible.
+- The VS Code output should look broadly like the existing theme, and its TextMate and semantic token scopes must stay compatible.
 - jEdit settings are a Java `.properties` file. Colors are written as `\#AARRGGBB` (for example `view.bgColor=\#ff000000`). The sample jEdit file holds only editor-area colors (`view.bgColor`, `view.fgColor`, `view.caretColor`, `view.selectionColor`, `view.lineHighlightColor` and similar). It also holds machine-specific state such as window geometry and font, which the generator must not overwrite. Syntax-token colors in jEdit are styles (`view.style.*`) and are not yet confirmed.
 - The JetBrains file formats are not yet confirmed.
 
 ## Initially Useful Version
 
-The descriptor reproduces the current VS Code theme through a generator that rebuilds `themes/trond-classic-color-theme.json`. A jEdit generator then emits the editor and syntax colors as properties that can be merged into a jEdit settings file.
+The descriptor covers everything the current VS Code theme styles, through a generator that rebuilds `themes/trond-classic-color-theme.json`. A jEdit generator then emits the editor and syntax colors as properties that can be merged into a jEdit settings file.
 
 ## Current System Summary (before the change)
 
@@ -46,7 +46,7 @@ The repo is a VS Code extension with one theme. It has 139 workbench colors, 74 
 
 ### Top-Level Layout
 
-- `themes/` - The hand-written VS Code theme (`trond-classic-color-theme.json`, about 850 lines), which is the baseline the descriptor must reproduce.
+- `themes/` - The hand-written VS Code theme (`trond-classic-color-theme.json`, about 850 lines), which shows what the descriptor must cover.
 - `examples/` - Sample files in Java, Python, bash, C#, C++, TypeScript and Markdown, for checking colors by eye.
 - `ai-work/` - Planning documents.
 

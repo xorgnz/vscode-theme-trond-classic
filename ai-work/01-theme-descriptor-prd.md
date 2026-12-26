@@ -7,13 +7,13 @@ Replace the hand-written VS Code theme with a YAML descriptor and a dependency-f
 ## Goals
 
 1. One YAML file is the source of truth for the theme's colors and styles.
-2. The generated VS Code theme is equivalent to the current one in effective colors and font styles.
+2. The generated VS Code theme styles everything the old theme styled. The old theme guides roughly how each kind of text should look (operators stay yellowish), but its exact colors, and which things shared a color, are not preserved.
 3. The descriptor can take target-specific sections later without a redesign.
 
 ## Scope Boundaries
 
-- In scope: descriptor format and file; editor colors, syntax, semantic tokens, VS Code window chrome, and Python/bash/C++/Markdown/YAML refinements; Node generator; equivalence check; repo layout; `npm run build`.
-- Out of scope: jEdit and JetBrains generators; byte-for-byte output; light variants or new colors (except snapping non-gray colors to an HSL hue, saturation and lightness grid, recorded in `scripts/fixtures/color-changes.json`); marketplace publishing.
+- In scope: descriptor format and file; editor colors, syntax, semantic tokens, VS Code window chrome, and Python/bash/C++/Markdown/YAML refinements; Node generator; coverage check; repo layout; `npm run build`.
+- Out of scope: jEdit and JetBrains generators; byte-for-byte output; light variants; marketplace publishing.
 - Assumptions/constraints: YAML and Node; no third-party dependencies if practical; `package.json` manifest fields and theme path unchanged; descriptor names must not mirror VS Code scope or workbench keys.
 
 ## Requirements
@@ -34,8 +34,8 @@ Replace the hand-written VS Code theme with a YAML descriptor and a dependency-f
 
 ### Verification
 
-- R9. `scripts/check-equivalence.js` compares the generated theme with the original hand-written theme: every UI key, every semantic token, and the winning color and font style for every scope name in either theme. Mismatches are errors, with an allowlist for intended changes.
-- R10. The original theme is kept as a reference file for the check until the check passes, then the committed generated theme becomes the baseline.
+- R9. `scripts/check-coverage.js` checks that every UI key, semantic token and scope name the old theme styled is still styled by the generated theme, with the color and font style of its role in the descriptor. A missing or wrong style is an error. It also lists old and new colors that differ noticeably in hue, for review; these are not errors.
+- R10. The old theme is kept as a reference file: the list of things that need styling and a guide to how they looked.
 
 ## Layout
 
@@ -43,9 +43,9 @@ Replace the hand-written VS Code theme with a YAML descriptor and a dependency-f
 
 ## Success Criteria
 
-- The equivalence check passes with an empty or justified allowlist.
+- The coverage check passes.
 - Editing a palette color in the YAML and running `npm run build` changes it everywhere it is used.
-- The example files render with the same colors as before.
+- The example files are highlighted as fully as before, with each kind of text looking roughly as it did.
 
 ## Risks
 

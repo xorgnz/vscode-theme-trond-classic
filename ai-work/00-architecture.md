@@ -24,7 +24,7 @@
 - Source: `01-theme-descriptor`
 - Decision: Each target has a mapping data file, owned by that target's generator, that translates agnostic roles into the target's native scopes or keys. The descriptor does not contain mappings.
 - Context: Role translation is stable structure, separate from the per-theme colors and exceptions in the descriptor.
-- Consequences: Generators depend on the descriptor and on their own mapping file, never on each other. The equivalence check depends on the generator's output, not on its internals.
+- Consequences: Generators depend on the descriptor and on their own mapping file, never on each other. The coverage check depends on the generator's output, not on its internals.
 
 ### Settings-file merge responsibility
 

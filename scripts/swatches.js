@@ -31,6 +31,11 @@ function usage(descriptor) {
   for (const [role, style] of Object.entries(descriptor.syntax || {})) {
     if (style.color) add(style.color, `syntax ${role}`);
   }
+  for (const [language, roles] of Object.entries(descriptor.languages || {})) {
+    for (const [role, style] of Object.entries(roles)) {
+      if (style.color) add(style.color, `${language} ${role}`);
+    }
+  }
   return used;
 }
 

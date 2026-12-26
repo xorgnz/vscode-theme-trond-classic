@@ -3,7 +3,7 @@
 - [x] 1 - Set up tooling and preserve the reference theme
   - [x] 1.1 - Add the `yaml` dev dependency and an `npm run build` script (running `node scripts/build.js`) to `package.json`
   - [x] 1.2 - Ignore `node_modules/` in `.gitignore`
-  - [x] 1.3 - Copy the current theme to `scripts/fixtures/original-theme.json` as the equivalence baseline
+  - [x] 1.3 - Copy the current theme to `scripts/fixtures/original-theme.json` as the reference for what needs styling
   - [x] 1.4 - Check that `npm install` and `npm run build` run (the build may be a stub at this point)
 - [x] 2 - Inventory the current theme into agnostic roles
   - [x] 2.1 - List every distinction the 74 token rules, 17 semantic tokens and 139 UI keys make
@@ -17,13 +17,13 @@
 - [x] 4 - Write the descriptor: general syntax roles
   - [x] 4.1 - Add the role hierarchy with styles (comment kinds, string and quote, keyword, number, operator, punctuation and so on)
   - [x] 4.2 - Check that no role names copy VS Code scope names
-- [ ] 5 - Write the descriptor: language refinements
-  - [ ] 5.1 - Add the Python refinements
-  - [ ] 5.2 - Add the bash refinements
-  - [ ] 5.3 - Add the C++ refinements
-  - [ ] 5.4 - Add the Markdown refinements (six heading levels, emphasis, code, links, quotes, lists, tables)
-  - [ ] 5.5 - Add the YAML refinements (keys, directives, anchors)
-  - [ ] 5.6 - Check each refinement against the inventory from task 2
+- [x] 5 - Write the descriptor: language refinements
+  - [x] 5.1 - Add the Python refinements
+  - [x] 5.2 - Add the bash refinements
+  - [x] 5.3 - Add the C++ refinements
+  - [x] 5.4 - Add the Markdown refinements (six heading levels, emphasis, code, links, quotes, lists, tables)
+  - [x] 5.5 - Add the YAML refinements (keys, directives, anchors)
+  - [x] 5.6 - Check each refinement against the inventory from task 2
 - [ ] 6 - Write the descriptor: semantic tokens and VS Code target block
   - [ ] 6.1 - Add the semantic-tokens section for the 17 token types
   - [ ] 6.2 - Complete the `targets.vscode` block (window chrome is in place) with details no role can express
@@ -42,14 +42,14 @@
   - [ ] 9.2 - Create `scripts/generate-vscode.js` exposing a name and a generate function that returns the theme file content (no file writing, no argument parsing)
   - [ ] 9.3 - Support optional input and output path arguments in the entry point, and merge the `targets.vscode` block in the generator
   - [ ] 9.4 - Check that `npm run build -- vscode` and `npm run build -- all` run and write a valid theme, and that an unknown target fails clearly
-- [ ] 10 - Write the equivalence check
-  - [ ] 10.1 - Create `scripts/check-equivalence.js` comparing UI keys and semantic tokens
-  - [ ] 10.2 - Resolve the winning color and font style for every scope name in either theme (most specific match, later rules win ties)
-  - [ ] 10.3 - Support an allowlist file for intended differences and exit non-zero on any other mismatch
+- [ ] 10 - Write the coverage check
+  - [ ] 10.1 - Create `scripts/check-coverage.js` checking that every UI key and semantic token in the old theme is still styled
+  - [ ] 10.2 - Check every scope name in the old theme gets a color and font style (most specific match, later rules win ties) that match its role in the descriptor
+  - [ ] 10.3 - List old and new colors that differ noticeably in hue, for review, without failing
   - [ ] 10.4 - Check that it fails on a deliberately broken theme
-- [ ] 11 - Reach equivalence
+- [ ] 11 - Reach full coverage
   - [ ] 11.1 - Run the check and fix descriptor and mapping gaps until it passes
-  - [ ] 11.2 - Justify each allowlist entry in a comment, keeping the allowlist as short as possible
+  - [ ] 11.2 - Review the listed hue differences with the author
   - [ ] 11.3 - Commit the regenerated theme and confirm `package.json` needs no manifest change
   - [ ] 11.4 - Compare the example files in `examples/` by eye with the theme active
 - [ ] 12 - Update the documentation
@@ -59,7 +59,7 @@
 - [ ] 13 - Write the tests
   - [ ] 13.1 - Test role inheritance and language overrides with `node --test`
   - [ ] 13.2 - Test palette resolution and error reporting
-  - [ ] 13.3 - Test the generator output shape and the equivalence check's detection
+  - [ ] 13.3 - Test the generator output shape and the coverage check's detection
   - [ ] 13.4 - Add an `npm test` script and check that it passes
 
 ## Task Details
@@ -67,7 +67,7 @@
 <!-- task:1:start -->
 ### 1 - Set up tooling and preserve the reference theme
 
-**Outcome:** The repo can install dev dependencies and run `npm run build`, and the original theme is preserved as the equivalence baseline.
+**Outcome:** The repo can install dev dependencies and run `npm run build`, and the original theme is preserved as the reference for what needs styling.
 
 **Scope:** `package.json` (`devDependencies` with `yaml` per `TC2.1`, a `build` script, no change to the extension manifest fields), `.gitignore`, `scripts/fixtures/original-theme.json`.
 
@@ -190,31 +190,31 @@
 <!-- task:9:end -->
 
 <!-- task:10:start -->
-### 10 - Write the equivalence check
+### 10 - Write the coverage check
 
-**Outcome:** `scripts/check-equivalence.js` compares two themes by effective colors and exits non-zero on any unexplained difference.
+**Outcome:** `scripts/check-coverage.js` shows that the generated theme styles everything the old theme styled, and exits non-zero otherwise.
 
-**Scope:** Compares UI keys and semantic tokens directly, and the winning color and font style for every scope name in either theme (most specific scope match, later rules win ties). Applies the color changes in `scripts/fixtures/color-changes.json` to the original theme before comparing. Depends on generator output only, not on generator internals.
+**Scope:** Takes the list of UI keys, semantic tokens and scope names from the old theme. Each must be styled by the generated theme with the color and font style of its role in the descriptor, using the most specific scope match (later rules win ties). Old colors are not expected to be kept. Separately it lists old and new colors that differ noticeably in hue, as a review aid. Depends on the generator's output, the descriptor and the VS Code mapping.
 
 **Acceptance criteria:**
-- It reports every mismatch with the scope or key.
-- An allowlist file excuses intended differences.
+- It reports every missing or wrong entry with the scope or key.
+- Hue differences are listed and never cause a failure.
 - It fails on a deliberately broken theme.
 
-**Dependencies:** 1.
+**Dependencies:** 8.
 <!-- task:10:end -->
 
 <!-- task:11:start -->
-### 11 - Reach equivalence
+### 11 - Reach full coverage
 
-**Outcome:** The generated theme is equivalent to the original, and the generated file is committed as the new baseline.
+**Outcome:** The generated theme styles everything the old one did, looks right to the author, and is committed.
 
-**Scope:** Iterating on the descriptor and mapping file until the check passes, then a visual check of `examples/`.
+**Scope:** Iterating on the descriptor and mapping file until the check passes, then reviewing the hue differences and `examples/`.
 
 **Acceptance criteria:**
-- The equivalence check passes with an empty or justified allowlist.
+- The coverage check passes.
 - Changing a palette color and running `npm run build` changes it everywhere it is used.
-- The example files look the same as before.
+- The author accepts how the example files look.
 
 **Dependencies:** 9, 10.
 <!-- task:11:end -->
@@ -236,13 +236,13 @@
 <!-- task:13:start -->
 ### 13 - Write the tests
 
-**Outcome:** Automated tests cover the loader, generator and equivalence check.
+**Outcome:** Automated tests cover the loader, generator and coverage check.
 
 **Scope:** Tests use `node --test` and need no new dependency. They sit after all implementation tasks, per the planning default.
 
 **Acceptance criteria:**
 - Tests cover role inheritance, language overrides, palette resolution and error reporting.
-- Tests confirm the equivalence check detects a broken theme.
+- Tests confirm the coverage check detects a broken theme.
 - `npm test` passes.
 
 **Dependencies:** 7, 9, 10.

@@ -1,8 +1,8 @@
 # Theme Inventory: Roles for Feature 01
 
-Working note for tasks 3 to 6. Source: `scripts/fixtures/original-theme.json`. Colors here are the original ones; `scripts/fixtures/color-changes.json` lists the color changes made since.
+Working note for tasks 3 to 6. Source: `scripts/fixtures/original-theme.json`. Colors and shared-color groupings here describe the old theme, as a guide only; the descriptor defines the current colors.
 
-Totals: 74 token rules (206 scopes), 17 semantic tokens, 139 UI keys. Every one has a destination below, and entries sharing a role share one color and font style.
+Totals: 74 token rules (206 scopes), 17 semantic tokens, 139 UI keys. Every one has a destination below, and entries sharing a role shared one color and font style.
 
 ## Design
 

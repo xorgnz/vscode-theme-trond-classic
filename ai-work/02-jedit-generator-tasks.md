@@ -7,7 +7,7 @@
 - [ ] 2 - Extend the descriptor for jEdit
   - [ ] 2.1 - Add the agnostic roles jEdit needs: error, four fold levels, current-line highlight, selected-text foreground, multiple-selection and caret (reusing existing roles where they fit)
   - [ ] 2.2 - Add the `targets.jedit` block for anything that has no agnostic equivalent
-  - [ ] 2.3 - Check that the VS Code equivalence check from feature 01 still passes and that the agnostic sections contain no jEdit key names
+  - [ ] 2.3 - Check that the generated VS Code theme is unchanged and that the agnostic sections contain no jEdit key names
 - [ ] 3 - Write the jEdit mapping file
   - [ ] 3.1 - Create `scripts/mappings/jedit.yaml` assigning roles to the 20 token styles (comment, literal, keyword, function, label, operator, digit, markup, invalid), following PRD R2
   - [ ] 3.2 - Map the four fold-line styles and the text area color keys
@@ -63,7 +63,7 @@
 **Scope:** `descriptor/trond-classic.yaml`. New agnostic roles are added only where no existing role fits. Per the approved per-target data decision, anything jEdit-specific goes in `targets.jedit`.
 
 **Acceptance criteria:**
-- Feature 01's equivalence check still passes.
+- The generated VS Code theme is unchanged.
 - New roles have sensible dark-theme colors, including the four fold levels.
 
 **Dependencies:** 1; feature 01 complete.

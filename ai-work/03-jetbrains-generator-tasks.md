@@ -9,7 +9,7 @@
   - [ ] 2.1 - Add PHP and JS/TS refinements, each inheriting its general role's color by default
   - [ ] 2.2 - Add any further agnostic roles the editor colors need (gutter, whitespace, matching braces, indent guides), reusing existing roles where they fit
   - [ ] 2.3 - Add the `targets.jetbrains` block for anything with no agnostic equivalent
-  - [ ] 2.4 - Check that feature 01's equivalence check still passes and the agnostic sections contain no JetBrains names
+  - [ ] 2.4 - Check that the generated VS Code theme is unchanged and the agnostic sections contain no JetBrains names
 - [ ] 3 - Write the JetBrains mapping file
   - [ ] 3.1 - Create `scripts/mappings/jetbrains.yaml` mapping roles to the general and per-language attribute names found in task 1
   - [ ] 3.2 - Map the core editor colors (background, text, caret, current line, selection, line numbers, gutter, whitespace, matching braces, indent guides)
@@ -59,7 +59,7 @@
 **Scope:** `descriptor/trond-classic.yaml`. Per the approved role taxonomy, new refinements sit in the languages section and inherit from general roles. JetBrains-only details go in `targets.jetbrains`.
 
 **Acceptance criteria:**
-- Feature 01's equivalence check still passes.
+- The generated VS Code theme is unchanged.
 - New PHP and JS/TS refinements change nothing visually until tuned.
 
 **Dependencies:** 1; feature 01 complete.
