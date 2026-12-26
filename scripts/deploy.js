@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Add an editor by writing its module and listing it here.
-const EDITORS = [require('./deploy-vscode'), require('./deploy-jedit')];
+const EDITORS = [require('./deploy-vscode'), require('./deploy-jedit'), require('./deploy-jetbrains')];
 
 // The untracked config for this machine, and its template
 const root = path.join(__dirname, '..');

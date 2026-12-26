@@ -16,11 +16,12 @@ npm run deploy
 
 Close jEdit first (see [jEdit](#jedit)). Then reload VS Code, run **Preferences: Color Theme** and pick **Trond Classic**.
 
-`deploy.local.json` lists what to install into on this machine, and is not committed. The example has two VS Code entries and one for jEdit:
+`deploy.local.json` lists what to install into on this machine, and is not committed. The example has two VS Code entries, one for jEdit and two for JetBrains IDEs:
 
 - **Windows VS Code:** replace `<you>` with your Windows user name. A system-wide install is under `/mnt/c/Program Files/Microsoft VS Code/bin/code.cmd` instead.
 - **WSL VS Code server:** works as written, once you have opened a WSL folder in VS Code at least once.
 - **jEdit:** the settings file to merge the theme into. Replace `<you>` here too.
+- **JetBrains:** each IDE's config folder, one entry per IDE. Replace `<you>`, and check the version in the folder name.
 
 Delete an entry you don't want.
 
@@ -44,14 +45,22 @@ Task Manager's Details tab shows it as `javaw.exe` too. Other Java programs can 
 
 ## JetBrains IDEs
 
-For PhpStorm, WebStorm, Rider, PyCharm and IntelliJ IDEA. The theme is an editor color scheme: it colors the editor, not the IDE's window. `npm run deploy` does not install it; you import it by hand.
+For PhpStorm, WebStorm, Rider, PyCharm and IntelliJ IDEA. The theme is an editor color scheme: it colors the editor, not the IDE's window.
+
+1. List each IDE's config folder under `jetbrains` in `deploy.local.json`. On Windows it is `%APPDATA%\JetBrains\<IDE><version>`.
+2. Close those IDEs, then run `npm run deploy -- jetbrains`. This builds the scheme and copies it into each IDE's `colors` folder.
+3. Start the IDE, open **Settings > Editor > Color Scheme**, and select **Trond Classic**. This is needed only the first time.
+
+If a scheme of that name is already there and differs, for example because you edited it in the IDE, it is first copied to `Trond Classic.icls.bak`.
+
+To import it by hand instead:
 
 1. Run `npm install` once, then `npm run build -- jetbrains`. This writes `themes/jetbrains/Trond Classic.icls`.
 2. In the IDE, open **Settings > Editor > Color Scheme**.
 3. Open the menu (gear icon) beside the **Scheme** list, choose **Import Scheme**, and pick that file. An IDE on Windows reaches a WSL folder through `\\wsl.localhost\`.
 4. Check that **Trond Classic** is selected, then apply.
 
-Repeat this in each IDE, and again after changing colors.
+Importing by hand has to be repeated in each IDE, and again after changing colors.
 
 ## Commands
 
@@ -60,7 +69,7 @@ Repeat this in each IDE, and again after changing colors.
 | `npm run build` | Writes every editor's theme into `themes/` from the descriptor |
 | `npm run build -- <editor>` | Writes one: `vscode`, `jedit` or `jetbrains` |
 | `npm run deploy` | Builds, then installs into everything in `deploy.local.json` |
-| `npm run deploy -- <editor>` | Installs into one: `vscode` or `jedit` |
+| `npm run deploy -- <editor>` | Installs into one: `vscode`, `jedit` or `jetbrains` |
 | `npm run check` | Checks that the built theme styles everything the original theme did |
 | `npm test` | Tests the loader, the generator and the coverage check, and checks sample code against VS Code's own grammars |
 | `npm run swatches` | Opens a page of every color and where it is used, and lists shared colors |
@@ -74,7 +83,7 @@ Repeat this in each IDE, and again after changing colors.
    string: {color: blue/lighter-grey}
    ```
 
-3. Run `npm run deploy`, then reload VS Code and restart jEdit. In a JetBrains IDE, import the scheme again.
+3. Run `npm run deploy`, then reload VS Code and restart jEdit and any JetBrains IDE.
 
 To change what a name means everywhere it is used, edit its value in `descriptor/colors.yaml`.
 

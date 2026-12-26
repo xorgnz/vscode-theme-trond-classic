@@ -41,7 +41,7 @@ The descriptor covers everything the current VS Code theme styles, through a gen
 
 ## Current System Summary
 
-The descriptor in `descriptor/` is the source of truth, in layers: colors, editor-neutral concepts, per-language concepts, and one file per editor. A shared loader reads it, and `npm run build` generates the VS Code theme, the jEdit settings and the JetBrains scheme. `npm run deploy` installs the VS Code theme on Windows and in WSL, and merges the jEdit settings into jEdit's settings file. `npm run check` confirms it styles everything the original hand-written theme did. The JetBrains scheme is imported by hand in each IDE.
+The descriptor in `descriptor/` is the source of truth, in layers: colors, editor-neutral concepts, per-language concepts, and one file per editor. A shared loader reads it, and `npm run build` generates the VS Code theme, the jEdit settings and the JetBrains scheme. `npm run deploy` installs the VS Code theme on Windows and in WSL, merges the jEdit settings into jEdit's settings file, and copies the JetBrains scheme into each listed IDE. `npm run check` confirms it styles everything the original hand-written theme did.
 
 ## Directory Guide
 

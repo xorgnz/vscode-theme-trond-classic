@@ -12,5 +12,13 @@
     {
       "properties": "/mnt/c/Users/<you>/AppData/Roaming/jEdit/properties"
     }
+  ],
+  "jetbrains": [
+    {
+      "config": "/mnt/c/Users/<you>/AppData/Roaming/JetBrains/PhpStorm2026.3"
+    },
+    {
+      "config": "/mnt/c/Users/<you>/AppData/Roaming/JetBrains/WebStorm2026.3"
+    }
   ]
 }

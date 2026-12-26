@@ -29,12 +29,17 @@
   - [x] 6.1 - Add a JetBrains section to `README.md`, with the import steps (Settings > Editor > Color Scheme > Import Scheme)
   - [x] 6.2 - Update `ai-work/00-project-overview.md` for the new target and files
   - [x] 6.3 - Check that the import steps work in the author's IDE
-- [ ] 7 - Write the tests
-  - [ ] 7.1 - Test that descriptor values overlay the base, unmapped code colors are removed and the base's other attributes are unchanged
-  - [ ] 7.2 - Test that no bold or italic is ever written
-  - [ ] 7.3 - Test the precedence of the `descriptor/editor-jetbrains.yaml` block over mapped values
-  - [ ] 7.4 - Test mapping errors (unknown role, unknown attribute)
-  - [ ] 7.5 - Check that `npm test` passes
+- [x] 7 - Write the tests
+  - [x] 7.1 - Test that descriptor values overlay the base, unmapped code colors are removed and the base's other attributes are unchanged
+  - [x] 7.2 - Test that no bold or italic is ever written
+  - [x] 7.3 - Test the precedence of the `descriptor/editor-jetbrains.yaml` block over mapped values
+  - [x] 7.4 - Test mapping errors (unknown role, unknown attribute)
+  - [x] 7.5 - Check that `npm test` passes
+- [x] 8 - Deploy the scheme to JetBrains IDEs
+  - [x] 8.1 - Create `scripts/deploy-jetbrains.js` and register it in `scripts/deploy.js`
+  - [x] 8.2 - Add `jetbrains` entries to `deploy.local.example.json` and document the command
+  - [x] 8.3 - Test copying, backing up and reporting bad entries
+  - [x] 8.4 - Check that the deployed scheme appears in the author's IDEs
 
 ## Task Details
 
@@ -136,3 +141,18 @@
 
 **Dependencies:** 4.
 <!-- task:7:end -->
+
+<!-- task:8:start -->
+### 8 - Deploy the scheme to JetBrains IDEs
+
+**Outcome:** `npm run deploy -- jetbrains` installs the scheme, and plain `npm run deploy` includes it.
+
+**Scope:** `scripts/deploy-jetbrains.js`, its registry entry in `scripts/deploy.js`, the config template, the README and the project overview. Tests for the module are part of this task.
+
+**Acceptance criteria:**
+- The scheme is copied into the `colors` folder of every IDE listed under `jetbrains` in `deploy.local.json`.
+- A scheme that differs is backed up first, to a name the IDE does not load.
+- A missing config folder or path is reported, and the other entries are still tried.
+
+**Dependencies:** 5.
+<!-- task:8:end -->
