@@ -18,7 +18,8 @@
     ]
   },
   "scripts": {
-    "build": "node scripts/build.js"
+    "build": "node scripts/build.js",
+    "swatches": "node scripts/swatches.js"
   },
   "devDependencies": {
     "yaml": "^2.9.1"

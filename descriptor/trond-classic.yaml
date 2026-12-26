@@ -1,184 +1,618 @@
 # Trond Classic theme descriptor: the source of truth for the theme's colors and styles.
 # Editor-neutral: no editor's key or scope names belong outside the `targets` section.
+# Window chrome is not part of the shared theme; a target may style it in its own block.
 #
 # palette: every color is defined once here, as "#RRGGBB" or "#RRGGBBAA".
-# ui:      role path -> palette name. Paths use "/", for example surface/base.
+#          Hue colors are named family/lightness[-fade][-aNN], and every combination is listed:
+#            lightness   HSL: darkest 10, darker 20, dark 35, base 50, light 65, lighter 80, lightest 90
+#            fade        HSL saturation: (none) 100, faded 60, grey 30
+#            aNN         alpha as a percentage
+#          Grays have no hue and are named by their channel value. Colors outside this scheme,
+#          such as a custom range, can be added with any name.
+# editor:  role -> palette name.
+# syntax:  role path -> {color: palette name, style: [bold | italic | underline | strikethrough]}.
+#          A role takes each of `color` and `style` from its parent path when it does not set it,
+#          so {} inherits everything. `style: []` means plain, even under a styled parent.
 
 meta:
   name: Trond Classic
   type: dark
 
 palette:
-  # Neutrals, grays named by their channel value
-  black: "#000000"
-  white: "#FFFFFF"
-  gray-0c: "#0C0C0C"
-  gray-10: "#101010"
-  gray-14: "#141414"
-  gray-16: "#161616"
-  gray-1c: "#1C1C1C"
-  gray-26: "#262626"
-  gray-2a: "#2A2A2A"
-  gray-33: "#333333"
-  gray-3a: "#3A3A3A"
-  gray-60: "#606060"
-  gray-70: "#707070"
-  gray-80: "#808080"
-  gray-90: "#909090"
-  gray-b0: "#B0B0B0"
-  gray-c0: "#C0C0C0"
-  gray-c8: "#C8C8C8"
-  gray-e0: "#E0E0E0"
+  # gray
+  gray/00:                  "#000000"
+  gray/0c:                  "#0C0C0C"
+  gray/10:                  "#101010"
+  gray/14:                  "#141414"
+  gray/16:                  "#161616"
+  gray/1c:                  "#1C1C1C"
+  gray/26:                  "#262626"
+  gray/2a:                  "#2A2A2A"
+  gray/33:                  "#333333"
+  gray/3a:                  "#3A3A3A"
+  gray/60:                  "#606060"
+  gray/70:                  "#707070"
+  gray/80:                  "#808080"
+  gray/90:                  "#909090"
+  gray/b0:                  "#B0B0B0"
+  gray/c0:                  "#C0C0C0"
+  gray/c8:                  "#C8C8C8"
+  gray/e0:                  "#E0E0E0"
+  gray/ff:                  "#FFFFFF"
+  gray/00-a60:              "#00000099"
+  gray/80-a20:              "#80808033"
+  gray/80-a40:              "#80808066"
+  gray/80-a67:              "#808080AA"
+  # red (hue 0)
+  red/darkest:              "#330000"
+  red/darker:               "#660000"
+  red/dark:                 "#B30000"
+  red/base:                 "#FF0000"
+  red/light:                "#FF4D4D"
+  red/lighter:              "#FF9999"
+  red/lightest:             "#FFCCCC"
+  red/darkest-faded:        "#290A0A"
+  red/darker-faded:         "#521414"
+  red/dark-faded:           "#8F2424"
+  red/base-faded:           "#CC3333"
+  red/light-faded:          "#DB7070"
+  red/lighter-faded:        "#EBADAD"
+  red/lightest-faded:       "#F5D6D6"
+  red/darkest-grey:         "#211212"
+  red/darker-grey:          "#422424"
+  red/dark-grey:            "#743E3E"
+  red/base-grey:            "#A65959"
+  red/light-grey:           "#C18B8B"
+  red/lighter-grey:         "#DBBDBD"
+  red/lightest-grey:        "#EDDEDE"
+  # orange (hue 20)
+  orange/darkest:           "#331100"
+  orange/darker:            "#662200"
+  orange/dark:              "#B33B00"
+  orange/base:              "#FF5500"
+  orange/light:             "#FF884D"
+  orange/lighter:           "#FFBB99"
+  orange/lightest:          "#FFDDCC"
+  orange/darkest-faded:     "#29140A"
+  orange/darker-faded:      "#522914"
+  orange/dark-faded:        "#8F4724"
+  orange/base-faded:        "#CC6633"
+  orange/light-faded:       "#DB9470"
+  orange/lighter-faded:     "#EBC2AD"
+  orange/lightest-faded:    "#F5E0D6"
+  orange/darkest-grey:      "#211712"
+  orange/darker-grey:       "#422E24"
+  orange/dark-grey:         "#74503E"
+  orange/base-grey:         "#A67359"
+  orange/light-grey:        "#C19D8B"
+  orange/lighter-grey:      "#DBC7BD"
+  orange/lightest-grey:     "#EDE3DE"
+  # amber (hue 38)
+  amber/darkest:            "#332000"
+  amber/darker:             "#664100"
+  amber/dark:               "#B37100"
+  amber/base:               "#FFA200"
+  amber/light:              "#FFBE4D"
+  amber/lighter:            "#FFDA99"
+  amber/lightest:           "#FFECCC"
+  amber/darkest-faded:      "#291E0A"
+  amber/darker-faded:       "#523B14"
+  amber/dark-faded:         "#8F6824"
+  amber/base-faded:         "#CC9433"
+  amber/light-faded:        "#DBB470"
+  amber/lighter-faded:      "#EBD4AD"
+  amber/lightest-faded:     "#F5EAD6"
+  amber/darkest-grey:       "#211C12"
+  amber/darker-grey:        "#423724"
+  amber/dark-grey:          "#74603E"
+  amber/base-grey:          "#A68A59"
+  amber/light-grey:         "#C1AD8B"
+  amber/lighter-grey:       "#DBD0BD"
+  amber/lightest-grey:      "#EDE8DE"
+  amber/darkest-a33:        "#33200055"
+  # gold (hue 46)
+  gold/darkest:             "#332700"
+  gold/darker:              "#664E00"
+  gold/dark:                "#B38900"
+  gold/base:                "#FFC300"
+  gold/light:               "#FFD54D"
+  gold/lighter:             "#FFE799"
+  gold/lightest:            "#FFF3CC"
+  gold/darkest-faded:       "#29220A"
+  gold/darker-faded:        "#524314"
+  gold/dark-faded:          "#8F7624"
+  gold/base-faded:          "#CCA833"
+  gold/light-faded:         "#DBC270"
+  gold/lighter-faded:       "#EBDCAD"
+  gold/lightest-faded:      "#F5EED6"
+  gold/darkest-grey:        "#211E12"
+  gold/darker-grey:         "#423B24"
+  gold/dark-grey:           "#74683E"
+  gold/base-grey:           "#A69459"
+  gold/light-grey:          "#C1B48B"
+  gold/lighter-grey:        "#DBD4BD"
+  gold/lightest-grey:       "#EDEADE"
+  # yellow (hue 60)
+  yellow/darkest:           "#333300"
+  yellow/darker:            "#666600"
+  yellow/dark:              "#B2B300"
+  yellow/base:              "#FFFF00"
+  yellow/light:             "#FFFF4D"
+  yellow/lighter:           "#FFFF99"
+  yellow/lightest:          "#FFFFCC"
+  yellow/darkest-faded:     "#29290A"
+  yellow/darker-faded:      "#525214"
+  yellow/dark-faded:        "#8F8F24"
+  yellow/base-faded:        "#CCCC33"
+  yellow/light-faded:       "#DBDB70"
+  yellow/lighter-faded:     "#EBEBAD"
+  yellow/lightest-faded:    "#F5F5D6"
+  yellow/darkest-grey:      "#212112"
+  yellow/darker-grey:       "#424224"
+  yellow/dark-grey:         "#74743E"
+  yellow/base-grey:         "#A6A659"
+  yellow/light-grey:        "#C1C18B"
+  yellow/lighter-grey:      "#DBDBBD"
+  yellow/lightest-grey:     "#EDEDDE"
+  # lime (hue 84)
+  lime/darkest:             "#1F3300"
+  lime/darker:              "#3D6600"
+  lime/dark:                "#6BB300"
+  lime/base:                "#99FF00"
+  lime/light:               "#B8FF4D"
+  lime/lighter:             "#D6FF99"
+  lime/lightest:            "#EBFFCC"
+  lime/darkest-faded:       "#1D290A"
+  lime/darker-faded:        "#395214"
+  lime/dark-faded:          "#648F24"
+  lime/base-faded:          "#8FCC33"
+  lime/light-faded:         "#B0DB70"
+  lime/lighter-faded:       "#D2EBAD"
+  lime/lightest-faded:      "#E9F5D6"
+  lime/darkest-grey:        "#1B2112"
+  lime/darker-grey:         "#364224"
+  lime/dark-grey:           "#5F743E"
+  lime/base-grey:           "#87A659"
+  lime/light-grey:          "#ABC18B"
+  lime/lighter-grey:        "#CFDBBD"
+  lime/lightest-grey:       "#E7EDDE"
+  # green (hue 120)
+  green/darkest:            "#003300"
+  green/darker:             "#006600"
+  green/dark:               "#00B300"
+  green/base:               "#00FF00"
+  green/light:              "#4DFF4D"
+  green/lighter:            "#99FF99"
+  green/lightest:           "#CCFFCC"
+  green/darkest-faded:      "#0A290A"
+  green/darker-faded:       "#145214"
+  green/dark-faded:         "#248F24"
+  green/base-faded:         "#33CC33"
+  green/light-faded:        "#70DB70"
+  green/lighter-faded:      "#ADEBAD"
+  green/lightest-faded:     "#D6F5D6"
+  green/darkest-grey:       "#122112"
+  green/darker-grey:        "#244224"
+  green/dark-grey:          "#3E743E"
+  green/base-grey:          "#59A659"
+  green/light-grey:         "#8BC18B"
+  green/lighter-grey:       "#BDDBBD"
+  green/lightest-grey:      "#DEEDDE"
+  # mint (hue 147)
+  mint/darkest:             "#003317"
+  mint/darker:              "#00662E"
+  mint/dark:                "#00B350"
+  mint/base:                "#00FF73"
+  mint/light:               "#4DFF9D"
+  mint/lighter:             "#99FFC7"
+  mint/lightest:            "#CCFFE3"
+  mint/darkest-faded:       "#0A2918"
+  mint/darker-faded:        "#145230"
+  mint/dark-faded:          "#248F54"
+  mint/base-faded:          "#33CC78"
+  mint/light-faded:         "#70DBA0"
+  mint/lighter-faded:       "#ADEBC9"
+  mint/lightest-faded:      "#D6F5E4"
+  mint/darkest-grey:        "#122119"
+  mint/darker-grey:         "#244231"
+  mint/dark-grey:           "#3E7457"
+  mint/base-grey:           "#59A67C"
+  mint/light-grey:          "#8BC1A3"
+  mint/lighter-grey:        "#BDDBCA"
+  mint/lightest-grey:       "#DEEDE5"
+  # teal (hue 167)
+  teal/darkest:             "#003328"
+  teal/darker:              "#006650"
+  teal/dark:                "#00B38C"
+  teal/base:                "#00FFC8"
+  teal/light:               "#4DFFD8"
+  teal/lighter:             "#99FFE9"
+  teal/lightest:            "#CCFFF4"
+  teal/darkest-faded:       "#0A2922"
+  teal/darker-faded:        "#145244"
+  teal/dark-faded:          "#248F78"
+  teal/base-faded:          "#33CCAB"
+  teal/light-faded:         "#70DBC4"
+  teal/lighter-faded:       "#ADEBDD"
+  teal/lightest-faded:      "#D6F5EE"
+  teal/darkest-grey:        "#12211E"
+  teal/darker-grey:         "#24423C"
+  teal/dark-grey:           "#3E7468"
+  teal/base-grey:           "#59A695"
+  teal/light-grey:          "#8BC1B5"
+  teal/lighter-grey:        "#BDDBD5"
+  teal/lightest-grey:       "#DEEDEA"
+  # cyan (hue 180)
+  cyan/darkest:             "#003333"
+  cyan/darker:              "#006666"
+  cyan/dark:                "#00B2B3"
+  cyan/base:                "#00FFFF"
+  cyan/light:               "#4DFFFF"
+  cyan/lighter:             "#99FFFF"
+  cyan/lightest:            "#CCFFFF"
+  cyan/darkest-faded:       "#0A2929"
+  cyan/darker-faded:        "#145252"
+  cyan/dark-faded:          "#248F8F"
+  cyan/base-faded:          "#33CCCC"
+  cyan/light-faded:         "#70DBDB"
+  cyan/lighter-faded:       "#ADEBEB"
+  cyan/lightest-faded:      "#D6F5F5"
+  cyan/darkest-grey:        "#122121"
+  cyan/darker-grey:         "#244242"
+  cyan/dark-grey:           "#3E7474"
+  cyan/base-grey:           "#59A6A6"
+  cyan/light-grey:          "#8BC1C1"
+  cyan/lighter-grey:        "#BDDBDB"
+  cyan/lightest-grey:       "#DEEDED"
+  # cerulean (hue 188)
+  cerulean/darkest:         "#002C33"
+  cerulean/darker:          "#005866"
+  cerulean/dark:            "#009BB3"
+  cerulean/base:            "#00DDFF"
+  cerulean/light:           "#4DE7FF"
+  cerulean/lighter:         "#99F1FF"
+  cerulean/lightest:        "#CCF8FF"
+  cerulean/darkest-faded:   "#0A2529"
+  cerulean/darker-faded:    "#144952"
+  cerulean/dark-faded:      "#24818F"
+  cerulean/base-faded:      "#33B8CC"
+  cerulean/light-faded:     "#70CDDB"
+  cerulean/lighter-faded:   "#ADE2EB"
+  cerulean/lightest-faded:  "#D6F1F5"
+  cerulean/darkest-grey:    "#121F21"
+  cerulean/darker-grey:     "#243E42"
+  cerulean/dark-grey:       "#3E6D74"
+  cerulean/base-grey:       "#599CA6"
+  cerulean/light-grey:      "#8BB9C1"
+  cerulean/lighter-grey:    "#BDD7DB"
+  cerulean/lightest-grey:   "#DEEBED"
+  # azure (hue 204)
+  azure/darkest:            "#001F33"
+  azure/darker:             "#003D66"
+  azure/dark:               "#006BB3"
+  azure/base:               "#0099FF"
+  azure/light:              "#4DB8FF"
+  azure/lighter:            "#99D6FF"
+  azure/lightest:           "#CCEBFF"
+  azure/darkest-faded:      "#0A1D29"
+  azure/darker-faded:       "#143952"
+  azure/dark-faded:         "#24648F"
+  azure/base-faded:         "#338FCC"
+  azure/light-faded:        "#70B0DB"
+  azure/lighter-faded:      "#ADD2EB"
+  azure/lightest-faded:     "#D6E9F5"
+  azure/darkest-grey:       "#121B21"
+  azure/darker-grey:        "#243642"
+  azure/dark-grey:          "#3E5F74"
+  azure/base-grey:          "#5987A6"
+  azure/light-grey:         "#8BABC1"
+  azure/lighter-grey:       "#BDCFDB"
+  azure/lightest-grey:      "#DEE7ED"
+  # blue (hue 228)
+  blue/darkest:             "#000A33"
+  blue/darker:              "#001466"
+  blue/dark:                "#0024B3"
+  blue/base:                "#0033FF"
+  blue/light:               "#4D70FF"
+  blue/lighter:             "#99ADFF"
+  blue/lightest:            "#CCD6FF"
+  blue/darkest-faded:       "#0A1029"
+  blue/darker-faded:        "#142152"
+  blue/dark-faded:          "#24398F"
+  blue/base-faded:          "#3352CC"
+  blue/light-faded:         "#7086DB"
+  blue/lighter-faded:       "#ADBAEB"
+  blue/lightest-faded:      "#D6DCF5"
+  blue/darkest-grey:        "#121521"
+  blue/darker-grey:         "#242A42"
+  blue/dark-grey:           "#3E4974"
+  blue/base-grey:           "#5969A6"
+  blue/light-grey:          "#8B96C1"
+  blue/lighter-grey:        "#BDC3DB"
+  blue/lightest-grey:       "#DEE1ED"
+  # navy (hue 240)
+  navy/darkest:             "#000033"
+  navy/darker:              "#000066"
+  navy/dark:                "#0000B3"
+  navy/base:                "#0000FF"
+  navy/light:               "#4D4DFF"
+  navy/lighter:             "#9999FF"
+  navy/lightest:            "#CCCCFF"
+  navy/darkest-faded:       "#0A0A29"
+  navy/darker-faded:        "#141452"
+  navy/dark-faded:          "#24248F"
+  navy/base-faded:          "#3333CC"
+  navy/light-faded:         "#7070DB"
+  navy/lighter-faded:       "#ADADEB"
+  navy/lightest-faded:      "#D6D6F5"
+  navy/darkest-grey:        "#121221"
+  navy/darker-grey:         "#242442"
+  navy/dark-grey:           "#3E3E74"
+  navy/base-grey:           "#5959A6"
+  navy/light-grey:          "#8B8BC1"
+  navy/lighter-grey:        "#BDBDDB"
+  navy/lightest-grey:       "#DEDEED"
+  # purple (hue 264)
+  purple/darkest:           "#140033"
+  purple/darker:            "#290066"
+  purple/dark:              "#4700B3"
+  purple/base:              "#6600FF"
+  purple/light:             "#944DFF"
+  purple/lighter:           "#C299FF"
+  purple/lightest:          "#E0CCFF"
+  purple/darkest-faded:     "#160A29"
+  purple/darker-faded:      "#2D1452"
+  purple/dark-faded:        "#4F248F"
+  purple/base-faded:        "#7033CC"
+  purple/light-faded:       "#9B70DB"
+  purple/lighter-faded:     "#C6ADEB"
+  purple/lightest-faded:    "#E2D6F5"
+  purple/darkest-grey:      "#181221"
+  purple/darker-grey:       "#302442"
+  purple/dark-grey:         "#543E74"
+  purple/base-grey:         "#7859A6"
+  purple/light-grey:        "#A08BC1"
+  purple/lighter-grey:      "#C9BDDB"
+  purple/lightest-grey:     "#E4DEED"
+  # magenta (hue 300)
+  magenta/darkest:          "#330033"
+  magenta/darker:           "#660066"
+  magenta/dark:             "#B300B2"
+  magenta/base:             "#FF00FF"
+  magenta/light:            "#FF4DFF"
+  magenta/lighter:          "#FF99FF"
+  magenta/lightest:         "#FFCCFF"
+  magenta/darkest-faded:    "#290A29"
+  magenta/darker-faded:     "#521452"
+  magenta/dark-faded:       "#8F248F"
+  magenta/base-faded:       "#CC33CC"
+  magenta/light-faded:      "#DB70DB"
+  magenta/lighter-faded:    "#EBADEB"
+  magenta/lightest-faded:   "#F5D6F5"
+  magenta/darkest-grey:     "#211221"
+  magenta/darker-grey:      "#422442"
+  magenta/dark-grey:        "#743E74"
+  magenta/base-grey:        "#A659A6"
+  magenta/light-grey:       "#C18BC1"
+  magenta/lighter-grey:     "#DBBDDB"
+  magenta/lightest-grey:    "#EDDEED"
+  # pink (hue 338)
+  pink/darkest:             "#330013"
+  pink/darker:              "#660025"
+  pink/dark:                "#B30041"
+  pink/base:                "#FF005D"
+  pink/light:               "#FF4D8E"
+  pink/lighter:             "#FF99BE"
+  pink/lightest:            "#FFCCDF"
+  pink/darkest-faded:       "#290A15"
+  pink/darker-faded:        "#52142B"
+  pink/dark-faded:          "#8F244B"
+  pink/base-faded:          "#CC336B"
+  pink/light-faded:         "#DB7097"
+  pink/lighter-faded:       "#EBADC4"
+  pink/lightest-faded:      "#F5D6E1"
+  pink/darkest-grey:        "#211217"
+  pink/darker-grey:         "#42242F"
+  pink/dark-grey:           "#743E52"
+  pink/base-grey:           "#A65975"
+  pink/light-grey:          "#C18B9F"
+  pink/lighter-grey:        "#DBBDC8"
+  pink/lightest-grey:       "#EDDEE3"
 
-  # Translucent
-  shadow: "#00000099"
-  gray-veil-faint: "#80808033"
-  gray-veil: "#80808066"
-  gray-veil-strong: "#808080AA"
-  amber-veil: "#44300055"
+# Colors behind and around the code itself.
+editor:
+  background: gray/00
+  text: gray/ff
+  current-line: yellow/darkest
+  selection: navy/darker
+  match: magenta/darker
+  match-border: amber/base
+  fold: orange/darkest
 
-  # Blues
-  ink: "#0A0A1A"
-  navy-dim: "#1A1A40"
-  navy-deep: "#02005A"
-  navy: "#000066"
-  navy-bright: "#000099"
-  cobalt-dim: "#1A1AA0"
-  cobalt: "#2040C0"
-  cobalt-bright: "#3050E0"
-  blue: "#6080FF"
-  blue-soft: "#80A0FF"
-  blue-pale: "#90A8FF"
-  steel: "#B0C4E8"
-  sky: "#52A9FF"
-  azure: "#2EA4F3"
-  cerulean: "#42A1D3"
+syntax:
+  # Comments
+  comment: {color: amber/base}
+  comment/block: {color: amber/dark}
+  comment/doc: {color: amber/light}
+  comment/doc/tag: {color: amber/lighter}
 
-  # Purples and pinks
-  violet: "#B080FF"
-  lavender-bright: "#D1ADFA"
-  lavender: "#D0B0FF"
-  plum: "#700070"
-  magenta: "#FF40FF"
-  rose: "#FF70A0"
-  pink: "#FFB0D0"
+  # Literals
+  string: {color: blue/lighter}
+  string/quote: {color: lime/lighter}
+  string/escape: {color: gold/light}
+  string/placeholder: {color: gold/light}
+  string/regexp: {color: orange/light}
+  number: {color: yellow/base}
+  constant: {}
+  constant/builtin: {color: magenta/light}
 
-  # Cyans and teals
-  cyan: "#00D0D0"
-  cyan-mid: "#00C0C0"
-  teal: "#00B0B0"
-  teal-blue: "#3199A6"
-  aqua: "#50C0D0"
-  turquoise: "#00E0B0"
+  # Keywords, operators and punctuation
+  keyword: {color: blue/light}
+  operator: {color: lime/lighter}
+  punctuation: {color: gold/lighter}
+  punctuation/bracket: {}
 
-  # Greens
-  sea-green: "#219178"
-  forest: "#10894B"
-  green-dark: "#008225"
-  green-mid: "#30C030"
-  green-pure: "#00D000"
-  green: "#60FF60"
-  green-soft: "#70FF70"
-  emerald: "#40E080"
-  spring: "#00FF73"
-  lime: "#C8FF80"
-  lime-pale: "#E0FFA0"
+  # Names
+  function: {color: green/lighter}
+  function/builtin: {color: mint/base-faded}
+  type: {color: cyan/dark}
+  type/builtin: {color: cyan/dark}
+  variable: {color: pink/lighter}
+  variable/parameter: {color: pink/lighter}
+  variable/member: {color: purple/lighter}
+  variable/self: {color: orange/light, style: [italic]}
+  annotation: {color: amber/lighter}
 
-  # Yellows, ambers and browns
-  olive-deep: "#333300"
-  yellow: "#FFFF00"
-  mustard: "#E0E000"
-  gold: "#FFD040"
-  sand: "#FFD080"
-  apricot-light: "#FFCC70"
-  apricot: "#FFB43C"
-  peach: "#FFB060"
-  coral: "#FF9060"
-  amber: "#FFA000"
-  amber-dark: "#E39000"
-  ochre: "#885500"
-  bronze: "#805000"
-  cream: "#FFF0C0"
-  umber: "#441100"
+  # Markup
+  markup: {}
+  markup/heading: {color: azure/light, style: [bold]}
+  markup/bold: {color: yellow/dark, style: [bold]}
+  markup/italic: {color: mint/base, style: [italic]}
+  markup/bold-italic: {color: azure/light, style: [bold, italic]}
+  markup/strikethrough: {color: gray/90, style: [strikethrough]}
+  markup/code: {color: purple/lighter}
+  markup/quote: {color: blue/lighter, style: [italic]}
+  markup/link: {color: cerulean/dark-faded, style: [underline]}
+  markup/list-marker: {color: amber/lighter, style: [bold]}
 
-  # Reds
-  red: "#FF6060"
-  maroon: "#330000"
-  olive-brown: "#332800"
+  # Changes in diffs
+  change: {}
+  change/added: {color: green/light}
+  change/modified: {color: gold/light}
+  change/deleted: {color: red/light}
 
-ui:
-  # Backgrounds
-  surface/base: black
-  surface/chrome: gray-0c
-  surface/section: gray-16
-  surface/raised: gray-14
-  surface/field: gray-10
-  surface/hover: gray-1c
-  surface/preview: ink
-
-  # Text and icons
-  text/editor: white
-  text/strong: white
-  text/bright: gray-e0
-  text/base: gray-c8
-  text/icon: gray-c0
-  text/unfocused: gray-b0
-  text/muted: gray-90
-  text/inactive: gray-80
-  text/faint: gray-70
-  text/disabled: gray-60
-  text/on-accent: black
-
-  # Lines
-  border/base: gray-2a
-  border/strong: gray-3a
-  border/separator: gray-33
-  border/shadow: shadow
-
-  # Accents
-  accent/primary: amber
-  accent/primary-dim: bronze
-  accent/primary-wash: amber-veil
-  accent/secondary: blue
-  accent/secondary-hover: blue-pale
-
-  # Selection
-  selection/editor: navy-deep
-  selection/text: navy-bright
-  selection/active: navy
-  selection/inactive: navy-dim
-
-  # Editor highlights
-  highlight/line: olive-deep
-  highlight/match: plum
-  highlight/fold: umber
-
-  # Buttons
-  button/primary: cobalt
-  button/primary-hover: cobalt-bright
-  button/secondary: gray-26
-  button/secondary-hover: gray-33
-
-  # Status bar
-  statusbar/base: navy
-  statusbar/hover: cobalt-dim
-  statusbar/no-project: umber
-  statusbar/debugging: ochre
-
-  # Scrollbar
-  scrollbar/idle: gray-veil-faint
-  scrollbar/hover: gray-veil
-  scrollbar/active: gray-veil-strong
-
-  # Problem states
-  state/error: red
-  state/error-surface: maroon
-  state/warning: gold
-  state/warning-surface: olive-brown
-
-  # Version control
-  vcs/added: green
-  vcs/modified: gold
-  vcs/deleted: red
-  vcs/conflict: magenta
-  vcs/ignored: gray-60
+targets:
+  # Window chrome, styled for VS Code only. Keys are VS Code's; values are palette names.
+  vscode:
+    colors:
+      editor.findMatchHighlightBorder: gray/00
+      focusBorder: blue/light
+      foreground: gray/c8
+      descriptionForeground: gray/90
+      disabledForeground: gray/60
+      errorForeground: red/light
+      icon.foreground: gray/c0
+      selection.background: navy/dark
+      widget.shadow: gray/00-a60
+      sash.hoverBorder: blue/light
+      activityBar.background: gray/0c
+      activityBar.foreground: gray/ff
+      activityBar.inactiveForeground: gray/70
+      activityBar.border: gray/2a
+      activityBar.activeBorder: amber/base
+      activityBarBadge.background: blue/light
+      activityBarBadge.foreground: gray/00
+      sideBar.background: gray/0c
+      sideBar.foreground: gray/c8
+      sideBar.border: gray/2a
+      sideBarTitle.foreground: amber/base
+      sideBarSectionHeader.background: gray/16
+      sideBarSectionHeader.foreground: gray/e0
+      sideBarSectionHeader.border: gray/2a
+      list.activeSelectionBackground: navy/darker
+      list.activeSelectionForeground: gray/ff
+      list.inactiveSelectionBackground: navy/darker-grey
+      list.hoverBackground: gray/1c
+      list.focusBackground: navy/darker
+      list.highlightForeground: amber/base
+      list.errorForeground: red/light
+      list.warningForeground: gold/light
+      tree.indentGuidesStroke: gray/33
+      editorGroupHeader.tabsBackground: gray/0c
+      editorGroupHeader.tabsBorder: gray/2a
+      editorGroup.border: gray/2a
+      tab.activeBackground: gray/00
+      tab.activeForeground: gray/ff
+      tab.activeBorderTop: amber/base
+      tab.inactiveBackground: gray/0c
+      tab.inactiveForeground: gray/80
+      tab.border: gray/2a
+      tab.hoverBackground: gray/1c
+      tab.unfocusedActiveForeground: gray/b0
+      tab.unfocusedActiveBorderTop: amber/darker
+      breadcrumb.foreground: gray/90
+      breadcrumb.focusForeground: gray/ff
+      breadcrumb.activeSelectionForeground: amber/base
+      panel.background: gray/00
+      panel.border: gray/2a
+      panelTitle.activeForeground: gray/ff
+      panelTitle.activeBorder: amber/base
+      panelTitle.inactiveForeground: gray/80
+      statusBar.background: navy/darker
+      statusBar.foreground: gray/ff
+      statusBar.border: gray/2a
+      statusBar.noFolderBackground: orange/darkest
+      statusBar.debuggingBackground: amber/darker
+      statusBar.debuggingForeground: gray/ff
+      statusBarItem.hoverBackground: navy/dark-faded
+      statusBarItem.remoteBackground: blue/light
+      statusBarItem.remoteForeground: gray/00
+      titleBar.activeBackground: gray/0c
+      titleBar.activeForeground: gray/c8
+      titleBar.inactiveBackground: gray/0c
+      titleBar.inactiveForeground: gray/70
+      titleBar.border: gray/2a
+      menu.background: gray/14
+      menu.foreground: gray/e0
+      menu.selectionBackground: navy/darker
+      menu.selectionForeground: gray/ff
+      menu.separatorBackground: gray/33
+      menubar.selectionBackground: gray/1c
+      input.background: gray/10
+      input.foreground: gray/ff
+      input.border: gray/3a
+      input.placeholderForeground: gray/70
+      inputOption.activeBorder: amber/base
+      inputOption.activeBackground: amber/darkest-a33
+      inputValidation.errorBackground: red/darkest
+      inputValidation.errorBorder: red/light
+      inputValidation.warningBackground: gold/darkest
+      inputValidation.warningBorder: gold/light
+      dropdown.background: gray/10
+      dropdown.foreground: gray/e0
+      dropdown.border: gray/3a
+      button.background: blue/base-faded
+      button.foreground: gray/ff
+      button.hoverBackground: blue/base-faded
+      button.secondaryBackground: gray/26
+      button.secondaryForeground: gray/e0
+      button.secondaryHoverBackground: gray/33
+      badge.background: blue/light
+      badge.foreground: gray/00
+      progressBar.background: amber/base
+      scrollbarSlider.background: gray/80-a20
+      scrollbarSlider.hoverBackground: gray/80-a40
+      scrollbarSlider.activeBackground: gray/80-a67
+      editorWidget.background: gray/14
+      editorWidget.border: gray/3a
+      editorSuggestWidget.background: gray/14
+      editorSuggestWidget.selectedBackground: navy/darker
+      editorSuggestWidget.highlightForeground: amber/base
+      editorHoverWidget.background: gray/14
+      editorHoverWidget.border: gray/3a
+      quickInput.background: gray/14
+      quickInputList.focusBackground: navy/darker
+      quickInputTitle.background: gray/1c
+      pickerGroup.foreground: amber/base
+      pickerGroup.border: gray/2a
+      notifications.background: gray/14
+      notifications.foreground: gray/e0
+      notifications.border: gray/3a
+      notificationCenterHeader.background: gray/1c
+      peekView.border: blue/light
+      peekViewEditor.background: navy/darkest-faded
+      peekViewResult.background: gray/0c
+      peekViewTitle.background: gray/0c
+      terminal.background: gray/00
+      terminal.foreground: gray/e0
+      terminalCursor.foreground: amber/base
+      terminal.selectionBackground: navy/dark
+      gitDecoration.modifiedResourceForeground: gold/light
+      gitDecoration.addedResourceForeground: green/light
+      gitDecoration.untrackedResourceForeground: green/light
+      gitDecoration.deletedResourceForeground: red/light
+      gitDecoration.conflictingResourceForeground: magenta/light
+      gitDecoration.ignoredResourceForeground: gray/60
+      textLink.foreground: blue/light
+      textLink.activeForeground: blue/lighter
+      textCodeBlock.background: gray/14

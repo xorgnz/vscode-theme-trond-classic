@@ -13,11 +13,11 @@ Trond Classic is a dark editor theme: black background, amber comments, blue key
 
 ### In Scope
 
-- A neutral descriptor holding the palette, semantic roles (comment kinds, keyword, string, number, operator, punctuation, Markdown headings and so on) and UI chrome colors.
+- A neutral descriptor holding the palette, semantic roles (comment kinds, keyword, string, number, operator, punctuation, Markdown headings and so on) and editor colors. Window chrome is styled for VS Code only.
 - Generators, in this order:
   1. VS Code color theme JSON (must reproduce the existing theme).
   2. jEdit properties file.
-  3. JetBrains theme (`.theme.json`) and editor color scheme (`.icls`). The author will do this one later, so it is last and not blocking.
+  3. JetBrains editor color scheme (`.icls`). The author will do this one later, so it is last and not blocking.
 - Per-language rules for Python, bash, C++ and Markdown.
 - Per-target overrides where a tool cannot express a role the same way.
 

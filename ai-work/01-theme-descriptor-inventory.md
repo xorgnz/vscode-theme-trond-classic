@@ -1,6 +1,6 @@
 # Theme Inventory: Roles for Feature 01
 
-Working note for tasks 3 to 6. Source: `scripts/fixtures/original-theme.json`.
+Working note for tasks 3 to 6. Source: `scripts/fixtures/original-theme.json`. Colors here are the original ones; `scripts/fixtures/color-changes.json` lists the color changes made since.
 
 Totals: 74 token rules (206 scopes), 17 semantic tokens, 139 UI keys. Every one has a destination below, and entries sharing a role share one color and font style.
 
@@ -11,7 +11,7 @@ Totals: 74 token rules (206 scopes), 17 semantic tokens, 139 UI keys. Every one 
 - The language column in the scope table tells the mapping file (task 8) which scopes belong to which language.
 - No language overrides the style of a general role: where languages use the same role, their colors already agree.
 - Semantic tokens stay in their own section (PRD R4).
-- VS Code only: `editor.findMatchHighlightBorder` (a black border that hides the default), plus the `$schema` and `semanticHighlighting` metadata.
+- VS Code only: window chrome and `editor.findMatchHighlightBorder`, plus the `$schema` and `semanticHighlighting` metadata.
 
 ## Points to keep in tasks 3 to 8
 
@@ -184,65 +184,21 @@ Totals: 74 token rules (206 scopes), 17 semantic tokens, 139 UI keys. Every one 
 | 73 | yaml | `variable` | `source.yaml variable.other.alias`<br>`source.yaml punctuation.definition.alias` |
 | 74 | yaml | `type` | `source.yaml storage.type.tag-handle`<br>`source.yaml support.type.tag` |
 
-## UI roles
+## Editor roles
 
-| Role | Color | Keys |
-|---|---|---|
-| `surface/base` | #000000 | `editor.background`<br>`tab.activeBackground`<br>`panel.background`<br>`terminal.background` |
-| `surface/chrome` | #0C0C0C | `activityBar.background`<br>`sideBar.background`<br>`editorGroupHeader.tabsBackground`<br>`tab.inactiveBackground`<br>`titleBar.activeBackground`<br>`titleBar.inactiveBackground`<br>`peekViewResult.background`<br>`peekViewTitle.background` |
-| `surface/section` | #161616 | `sideBarSectionHeader.background` |
-| `surface/raised` | #141414 | `menu.background`<br>`editorWidget.background`<br>`editorSuggestWidget.background`<br>`editorHoverWidget.background`<br>`quickInput.background`<br>`notifications.background`<br>`textCodeBlock.background` |
-| `surface/field` | #101010 | `input.background`<br>`dropdown.background` |
-| `surface/hover` | #1C1C1C | `list.hoverBackground`<br>`tab.hoverBackground`<br>`menubar.selectionBackground`<br>`quickInputTitle.background`<br>`notificationCenterHeader.background` |
-| `surface/preview` | #0A0A1A | `peekViewEditor.background` |
-| `text/editor` | #FFFFFF | `editor.foreground` |
-| `text/strong` | #FFFFFF | `activityBar.foreground`<br>`list.activeSelectionForeground`<br>`tab.activeForeground`<br>`breadcrumb.focusForeground`<br>`panelTitle.activeForeground`<br>`statusBar.foreground`<br>`statusBar.debuggingForeground`<br>`menu.selectionForeground`<br>`input.foreground`<br>`button.foreground` |
-| `text/bright` | #E0E0E0 | `sideBarSectionHeader.foreground`<br>`menu.foreground`<br>`dropdown.foreground`<br>`button.secondaryForeground`<br>`notifications.foreground`<br>`terminal.foreground` |
-| `text/base` | #C8C8C8 | `foreground`<br>`sideBar.foreground`<br>`titleBar.activeForeground` |
-| `text/icon` | #C0C0C0 | `icon.foreground` |
-| `text/unfocused` | #B0B0B0 | `tab.unfocusedActiveForeground` |
-| `text/muted` | #909090 | `descriptionForeground`<br>`breadcrumb.foreground` |
-| `text/inactive` | #808080 | `tab.inactiveForeground`<br>`panelTitle.inactiveForeground` |
-| `text/faint` | #707070 | `activityBar.inactiveForeground`<br>`titleBar.inactiveForeground`<br>`input.placeholderForeground` |
-| `text/disabled` | #606060 | `disabledForeground` |
-| `text/on-accent` | #000000 | `activityBarBadge.foreground`<br>`statusBarItem.remoteForeground`<br>`badge.foreground` |
-| `border/base` | #2A2A2A | `activityBar.border`<br>`sideBar.border`<br>`sideBarSectionHeader.border`<br>`editorGroupHeader.tabsBorder`<br>`editorGroup.border`<br>`tab.border`<br>`panel.border`<br>`statusBar.border`<br>`titleBar.border`<br>`pickerGroup.border` |
-| `border/strong` | #3A3A3A | `input.border`<br>`dropdown.border`<br>`editorWidget.border`<br>`editorHoverWidget.border`<br>`notifications.border` |
-| `border/separator` | #333333 | `tree.indentGuidesStroke`<br>`menu.separatorBackground` |
-| `border/shadow` | #00000099 | `widget.shadow` |
-| `accent/primary` | #FFA000 | `editor.findMatchBorder`<br>`activityBar.activeBorder`<br>`sideBarTitle.foreground`<br>`list.highlightForeground`<br>`tab.activeBorderTop`<br>`breadcrumb.activeSelectionForeground`<br>`panelTitle.activeBorder`<br>`inputOption.activeBorder`<br>`progressBar.background`<br>`editorSuggestWidget.highlightForeground`<br>`pickerGroup.foreground`<br>`terminalCursor.foreground` |
-| `accent/primary-dim` | #805000 | `tab.unfocusedActiveBorderTop` |
-| `accent/primary-wash` | #44300055 | `inputOption.activeBackground` |
-| `accent/secondary` | #6080FF | `focusBorder`<br>`sash.hoverBorder`<br>`activityBarBadge.background`<br>`statusBarItem.remoteBackground`<br>`badge.background`<br>`peekView.border`<br>`textLink.foreground` |
-| `accent/secondary-hover` | #90A8FF | `textLink.activeForeground` |
-| `selection/editor` | #02005A | `editor.selectionBackground` |
-| `selection/text` | #000099 | `selection.background`<br>`terminal.selectionBackground` |
-| `selection/active` | #000066 | `list.activeSelectionBackground`<br>`list.focusBackground`<br>`menu.selectionBackground`<br>`editorSuggestWidget.selectedBackground`<br>`quickInputList.focusBackground` |
-| `selection/inactive` | #1A1A40 | `list.inactiveSelectionBackground` |
-| `highlight/line` | #333300 | `editor.lineHighlightBackground` |
-| `highlight/match` | #700070 | `editor.findMatchHighlightBackground`<br>`editor.findMatchBackground` |
-| `highlight/fold` | #441100 | `editor.foldBackground` |
-| `button/primary` | #2040C0 | `button.background` |
-| `button/primary-hover` | #3050E0 | `button.hoverBackground` |
-| `button/secondary` | #262626 | `button.secondaryBackground` |
-| `button/secondary-hover` | #333333 | `button.secondaryHoverBackground` |
-| `statusbar/base` | #000066 | `statusBar.background` |
-| `statusbar/hover` | #1A1AA0 | `statusBarItem.hoverBackground` |
-| `statusbar/no-project` | #441100 | `statusBar.noFolderBackground` |
-| `statusbar/debugging` | #885500 | `statusBar.debuggingBackground` |
-| `scrollbar/idle` | #80808033 | `scrollbarSlider.background` |
-| `scrollbar/hover` | #80808066 | `scrollbarSlider.hoverBackground` |
-| `scrollbar/active` | #808080AA | `scrollbarSlider.activeBackground` |
-| `state/error` | #FF6060 | `errorForeground`<br>`list.errorForeground`<br>`inputValidation.errorBorder` |
-| `state/error-surface` | #330000 | `inputValidation.errorBackground` |
-| `state/warning` | #FFD040 | `list.warningForeground`<br>`inputValidation.warningBorder` |
-| `state/warning-surface` | #332800 | `inputValidation.warningBackground` |
-| `vcs/added` | #60FF60 | `gitDecoration.addedResourceForeground`<br>`gitDecoration.untrackedResourceForeground` |
-| `vcs/modified` | #FFD040 | `gitDecoration.modifiedResourceForeground` |
-| `vcs/deleted` | #FF6060 | `gitDecoration.deletedResourceForeground` |
-| `vcs/conflict` | #FF40FF | `gitDecoration.conflictingResourceForeground` |
-| `vcs/ignored` | #606060 | `gitDecoration.ignoredResourceForeground` |
-| VS Code only | #000000 | `editor.findMatchHighlightBorder` |
+Colors behind and around the code are shared. Window chrome is VS Code only, in `targets.vscode.colors`.
+
+| Role | Keys |
+|---|---|
+| `editor/background` | `editor.background` |
+| `editor/text` | `editor.foreground` |
+| `editor/current-line` | `editor.lineHighlightBackground` |
+| `editor/selection` | `editor.selectionBackground` |
+| `editor/match` | `editor.findMatchHighlightBackground`<br>`editor.findMatchBackground` |
+| `editor/match-border` | `editor.findMatchBorder` |
+| `editor/fold` | `editor.foldBackground` |
+
+The other 131 keys are window chrome.
 
 ## Semantic tokens
 

@@ -14,9 +14,9 @@
   - [x] 3.1 - Create `descriptor/trond-classic.yaml` with theme metadata and the named palette
   - [x] 3.2 - Add the agnostic UI roles
   - [x] 3.3 - Check that the file parses and every role refers to a palette entry
-- [ ] 4 - Write the descriptor: general syntax roles
-  - [ ] 4.1 - Add the role hierarchy with styles (comment kinds, string and quote, keyword, number, operator, punctuation and so on)
-  - [ ] 4.2 - Check that no role names copy VS Code scope names
+- [x] 4 - Write the descriptor: general syntax roles
+  - [x] 4.1 - Add the role hierarchy with styles (comment kinds, string and quote, keyword, number, operator, punctuation and so on)
+  - [x] 4.2 - Check that no role names copy VS Code scope names
 - [ ] 5 - Write the descriptor: language refinements
   - [ ] 5.1 - Add the Python refinements
   - [ ] 5.2 - Add the bash refinements
@@ -26,7 +26,7 @@
   - [ ] 5.6 - Check each refinement against the inventory from task 2
 - [ ] 6 - Write the descriptor: semantic tokens and VS Code target block
   - [ ] 6.1 - Add the semantic-tokens section for the 17 token types
-  - [ ] 6.2 - Add the `targets.vscode` block for chrome and details no role can express
+  - [ ] 6.2 - Complete the `targets.vscode` block (window chrome is in place) with details no role can express
   - [ ] 6.3 - Check that the agnostic sections contain no VS Code keys or scope names
 - [ ] 7 - Build the shared descriptor loader
   - [ ] 7.1 - Create `scripts/lib/` with a loader that parses the YAML and resolves palette references
@@ -35,7 +35,7 @@
   - [ ] 7.4 - Check the loader on the real descriptor
 - [ ] 8 - Write the VS Code mapping file
   - [ ] 8.1 - Create `scripts/mappings/vscode.yaml` mapping each syntax role to its TextMate scopes
-  - [ ] 8.2 - Map each UI role to its workbench keys and each semantic token to its VS Code token type
+  - [ ] 8.2 - Map each editor role to its workbench keys and each semantic token to its VS Code token type
   - [ ] 8.3 - Check that every role in the descriptor is mapped or deliberately unmapped
 - [ ] 9 - Write the build entry point and VS Code generator
   - [ ] 9.1 - Create `scripts/build.js`: parse arguments, load the descriptor once, hold an explicit registry of targets, call the requested target (or all), and write the files each returns
@@ -138,7 +138,7 @@
 
 **Outcome:** Semantic token colors have their own section, and VS Code-only details live in `targets.vscode`.
 
-**Scope:** The 17 semantic token types as a separate section (per the PRD). The target block holds only what no agnostic role can express, such as raw scope rules and chrome with no UI role.
+**Scope:** The 17 semantic token types as a separate section (per the PRD). The target block holds only what no agnostic role can express, such as raw scope rules and window chrome.
 
 **Acceptance criteria:**
 - Agnostic sections contain no VS Code keys or scope names.
@@ -194,7 +194,7 @@
 
 **Outcome:** `scripts/check-equivalence.js` compares two themes by effective colors and exits non-zero on any unexplained difference.
 
-**Scope:** Compares UI keys and semantic tokens directly, and the winning color and font style for every scope name in either theme (most specific scope match, later rules win ties). Depends on generator output only, not on generator internals.
+**Scope:** Compares UI keys and semantic tokens directly, and the winning color and font style for every scope name in either theme (most specific scope match, later rules win ties). Applies the color changes in `scripts/fixtures/color-changes.json` to the original theme before comparing. Depends on generator output only, not on generator internals.
 
 **Acceptance criteria:**
 - It reports every mismatch with the scope or key.

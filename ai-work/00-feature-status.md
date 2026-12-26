@@ -4,4 +4,4 @@
 |---|---|---|---|---|
 | 01-theme-descriptor | 🟠 active | 2026-12-25 | | Neutral theme descriptor plus a VS Code generator that reproduces the current theme |
 | 02-jedit-generator | 🟡 planned | 2026-12-25 | | jEdit properties generator, including confirming how syntax colors are stored |
-| 03-jetbrains-generator | 🟡 planned | 2026-12-25 | | JetBrains .theme.json and .icls generators |
+| 03-jetbrains-generator | 🟡 planned | 2026-12-25 | | JetBrains editor color scheme (.icls) generator |

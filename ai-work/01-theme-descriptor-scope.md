@@ -20,7 +20,7 @@ The author, who wants one source of truth for the theme across editors, and VS C
 
 ## In Scope
 
-- The descriptor format and a descriptor file reproducing the current theme: palette, UI chrome, general syntax roles, and the Python, bash, C++, Markdown and YAML refinements.
+- The descriptor format and a descriptor file reproducing the current theme: palette, editor colors, VS Code window chrome (in a VS Code-only section), general syntax roles, and the Python, bash, C++, Markdown and YAML refinements.
 - The semantic-highlighting rules the current theme has.
 - A dependency-free Node generator script that writes `themes/trond-classic-color-theme.json`.
 - A check that compares the generated theme to the original hand-written one by effective colors.

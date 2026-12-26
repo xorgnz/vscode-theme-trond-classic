@@ -1,0 +1,142 @@
+// Writes a color swatch page for the descriptor's palette and opens it.
+// Usage: npm run swatches [-- --no-open]
+const fs = require('fs');
+const path = require('path');
+const { spawn, execFileSync } = require('child_process');
+const YAML = require('yaml');
+
+const root = path.join(__dirname, '..');
+const input = path.join(root, 'descriptor', 'trond-classic.yaml');
+const output = path.join(root, 'build', 'swatches.html');
+
+// family/lightness[-fade]; grays (hex names) don't match.
+const LADDER = /\/(darkest|darker|dark|base|light|lighter|lightest)(-faded|-grey)?$/;
+
+// Alpha variants of a color are left off the page.
+const TRANSLUCENT = /-a\d+$/;
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+// Which roles refer to each palette name.
+function usage(descriptor) {
+  const used = new Map();
+  const add = (name, role) => {
+    if (!(name in descriptor.palette)) throw new Error(`${role}: unknown palette name "${name}"`);
+    used.set(name, [...(used.get(name) || []), role]);
+  };
+  for (const [role, name] of Object.entries(descriptor.editor || {})) add(name, `editor ${role}`);
+  const chrome = {};
+  for (const name of Object.values(descriptor.targets?.vscode?.colors || {})) chrome[name] = (chrome[name] || 0) + 1;
+  for (const [name, count] of Object.entries(chrome)) add(name, `vscode chrome (${count})`);
+  for (const [role, style] of Object.entries(descriptor.syntax || {})) {
+    if (style.color) add(style.color, `syntax ${role}`);
+  }
+  return used;
+}
+
+function render(descriptor) {
+  const used = usage(descriptor);
+  const families = new Map();
+  for (const [name, hex] of Object.entries(descriptor.palette)) {
+    if (TRANSLUCENT.test(name)) continue;
+    const family = name.split('/')[0];
+    if (!families.has(family)) families.set(family, []);
+    families.get(family).push([name, hex]);
+  }
+
+  const card = ([name, hex]) => {
+    const roles = used.get(name) || [];
+    return `<div class="card">
+  <div class="chip"><div style="background:${esc(hex)}"></div></div>
+  <div class="sample" style="color:${esc(hex)}">Sample text 0O1l {}()</div>
+  <b>${esc(name)}</b>
+  <code>${esc(hex)}</code>
+  <ul>${roles.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+</div>`;
+  };
+
+  // Lays a family out from its names, family/lightness[-fade]: one row per fade, one
+  // column per lightness, both in palette order. Other names are listed below the table.
+  const grid = (colors) => {
+    const cells = new Map();
+    const columns = new Set();
+    const rows = new Set();
+    const others = [];
+    for (const entry of colors) {
+      const match = entry[0].match(LADDER);
+      if (!match) {
+        others.push(entry);
+        continue;
+      }
+      const [, column, fade = ''] = match;
+      columns.add(column);
+      rows.add(fade);
+      cells.set(`${column} ${fade}`, entry);
+    }
+    const row = (cards) => (cards.length ? `<div class="row">\n${cards.map(card).join('\n')}\n</div>` : '');
+    if (!cells.size) return row(others);
+
+    const head = [...columns].map((c) => `<th>${esc(c)}</th>`).join('');
+    const body = [...rows].map((fade) => {
+      const tds = [...columns].map((c) => {
+        const entry = cells.get(`${c} ${fade}`);
+        return `<td>${entry ? card(entry) : ''}</td>`;
+      });
+      return `<tr><th>${esc(fade || 'full')}</th>${tds.join('')}</tr>`;
+    }).join('\n');
+    return `<table>\n<tr><th></th>${head}</tr>\n${body}\n</table>\n${row(others)}`;
+  };
+
+  const section = ([family, colors]) => `<h2>${esc(family)}</h2>\n${grid(colors)}`;
+
+  const title = `${descriptor.meta.name} palette`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${esc(title)}</title>
+<style>
+  body { background: #000; color: #c8c8c8; font: 13px system-ui, sans-serif; margin: 24px; }
+  h2 { font-size: 15px; margin: 24px 0 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .card { width: 176px; border: 1px solid #2a2a2a; padding: 8px; display: flex; flex-direction: column; gap: 3px; }
+  .chip { height: 56px; background: repeating-conic-gradient(#444 0 25%, #222 0 50%) 0 0 / 16px 16px; }
+  .chip div { height: 100%; }
+  .sample, code { font-family: ui-monospace, Consolas, monospace; }
+  ul { margin: 4px 0 0; padding: 0; list-style: none; color: #909090; font-size: 11px; }
+  table { border-collapse: separate; border-spacing: 6px; table-layout: fixed; width: 100%; min-width: 1000px; }
+  th { font-weight: normal; color: #909090; text-align: left; }
+  th:first-child { width: 64px; }
+  td { vertical-align: top; }
+  td .card { width: auto; margin-bottom: 6px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1>${esc(title)}</h1>
+<p>Rows are fade levels, columns are lightness.</p>
+${[...families].map(section).join('\n')}
+</body>
+</html>
+`;
+}
+
+function open(file) {
+  let command = 'xdg-open';
+  let args = [file];
+  if (process.env.WSL_DISTRO_NAME) {
+    command = 'explorer.exe';
+    args = [execFileSync('wslpath', ['-w', file], { encoding: 'utf8' }).trim()];
+  } else if (process.platform === 'darwin') {
+    command = 'open';
+  } else if (process.platform === 'win32') {
+    command = 'explorer.exe';
+  }
+  const child = spawn(command, args, { detached: true, stdio: 'ignore' });
+  child.on('error', () => console.log('Could not open a browser; open the file by hand.'));
+  child.unref();
+}
+
+fs.mkdirSync(path.dirname(output), { recursive: true });
+fs.writeFileSync(output, render(YAML.parse(fs.readFileSync(input, 'utf8'))));
+console.log(`Wrote ${path.relative(root, output)}`);
+if (!process.argv.includes('--no-open')) open(output);
