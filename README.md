@@ -1,12 +1,12 @@
 # Trond Classic
 
-A dark editor theme: black background, amber comments, blue keywords. The design lives in a small set of YAML files, and scripts generate each editor's theme from them. VS Code and jEdit are supported; JetBrains is planned.
+A dark editor theme: black background, amber comments, blue keywords. The design lives in a small set of YAML files, and scripts generate each editor's theme from them. VS Code, jEdit and JetBrains IDEs are supported.
 
 In VS Code it styles the whole workbench (side bar, tabs, status bar, panels, widgets) as well as the editor.
 
 ## Setup
 
-You need Node 22 or later, and VS Code, jEdit or both. The commands are run from WSL.
+You need Node 22 or later, and at least one of the supported editors. The commands are run from WSL.
 
 ```sh
 npm install
@@ -42,12 +42,23 @@ Before changing the file, the merge copies it to `properties.bak`. To go back, c
 
 Task Manager's Details tab shows it as `javaw.exe` too. Other Java programs can use that name. If jEdit will not exit, end it with `/mnt/c/Windows/System32/taskkill.exe /PID <number> /F`, using the number from that list; unsaved text is lost.
 
+## JetBrains IDEs
+
+For PhpStorm, WebStorm, Rider, PyCharm and IntelliJ IDEA. The theme is an editor color scheme: it colors the editor, not the IDE's window. `npm run deploy` does not install it; you import it by hand.
+
+1. Run `npm install` once, then `npm run build -- jetbrains`. This writes `themes/jetbrains/Trond Classic.icls`.
+2. In the IDE, open **Settings > Editor > Color Scheme**.
+3. Open the menu (gear icon) beside the **Scheme** list, choose **Import Scheme**, and pick that file. An IDE on Windows reaches a WSL folder through `\\wsl.localhost\`.
+4. Check that **Trond Classic** is selected, then apply.
+
+Repeat this in each IDE, and again after changing colors.
+
 ## Commands
 
 | Command | What it does |
 | :------ | :----------- |
 | `npm run build` | Writes every editor's theme into `themes/` from the descriptor |
-| `npm run build -- <editor>` | Writes one: `vscode` or `jedit` |
+| `npm run build -- <editor>` | Writes one: `vscode`, `jedit` or `jetbrains` |
 | `npm run deploy` | Builds, then installs into everything in `deploy.local.json` |
 | `npm run deploy -- <editor>` | Installs into one: `vscode` or `jedit` |
 | `npm run check` | Checks that the built theme styles everything the original theme did |
@@ -63,7 +74,7 @@ Task Manager's Details tab shows it as `javaw.exe` too. Other Java programs can 
    string: {color: blue/lighter-grey}
    ```
 
-3. Run `npm run deploy`, then reload VS Code and restart jEdit.
+3. Run `npm run deploy`, then reload VS Code and restart jEdit. In a JetBrains IDE, import the scheme again.
 
 To change what a name means everywhere it is used, edit its value in `descriptor/colors.yaml`.
 
@@ -78,6 +89,7 @@ Never edit the generated files in `themes/`: the next build overwrites them.
 | `concepts-<language>.yaml` | What one language adds or does differently |
 | `editor-vscode.yaml` | Everything specific to VS Code: its names for the concepts, and the window colors |
 | `editor-jedit.yaml` | Everything specific to jEdit: its color settings, and which concept each of its token styles shows |
+| `editor-jetbrains.yaml` | Everything specific to JetBrains IDEs: their color and attribute names for the concepts |
 
 Only an `editor-*.yaml` file knows about its editor.
 
@@ -103,7 +115,7 @@ jEdit has one set of token styles for all languages, so it gets only general col
 | Folder | Holds |
 | :----- | :---- |
 | `descriptor/` | The theme's design |
-| `scripts/` | Build, deploy, check and swatch scripts. `scripts/fixtures/` keeps the original hand-written theme, which `npm run check` reads |
+| `scripts/` | Build, deploy, check and swatch scripts. `scripts/fixtures/` keeps the original hand-written theme, which `npm run check` reads. `scripts/assets/` holds the base scheme the JetBrains theme is built on |
 | `test/` | Tests, run by `npm test` |
 | `themes/` | Generated themes, committed |
 | `examples/` | Sample code |
@@ -111,6 +123,8 @@ jEdit has one set of token styles for all languages, so it gets only general col
 
 ## Limitations
 
+- The JetBrains scheme starts from a fixed copy of the IDE's dark scheme. Console, terminal, diff and other colors the descriptor does not define come from that copy, including its bold and italic.
+- There are no Rider-specific C# names in the JetBrains mapping, so some C# colors in Rider may differ from VS Code.
 - jEdit's own language files decide which of its styles a piece of text gets, and they differ. For example, Java's `true`, `null` and `this` share a style with Python docstrings, so they are amber. In Java and JavaScript, `//` comments are darker than `/* */` comments.
 - Some scope names in `editor-vscode.yaml` were carried over from the original theme and may not exist in the real grammars, so a few tokens may stay uncolored.
 - `npm run check` confirms that each rule exists with the right color. It does not confirm that the rule wins for a given piece of code, since VS Code may prefer a more specific one. `npm test` checks this for a few samples per language, and skips that part where VS Code is not installed. To see what colors a token, run **Developer: Inspect Editor Tokens and Scopes**, then add its scope under the right concept in `editor-vscode.yaml`.

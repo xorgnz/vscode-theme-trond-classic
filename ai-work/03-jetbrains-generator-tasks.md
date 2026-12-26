@@ -25,10 +25,10 @@
 - [x] 5 - Register the target with the build entry point
   - [x] 5.1 - Add the JetBrains target to the registry in `scripts/build.js` so `npm run build -- jetbrains` writes `themes/jetbrains/Trond Classic.icls`
   - [x] 5.2 - Check that `npm run build -- all` builds every registered target
-- [ ] 6 - Update the documentation
-  - [ ] 6.1 - Add a JetBrains section to `README.md`, with the import steps (Settings > Editor > Color Scheme > Import Scheme)
-  - [ ] 6.2 - Update `ai-work/00-project-overview.md` for the new target and files
-  - [ ] 6.3 - Check that the import steps work in the author's IDE
+- [x] 6 - Update the documentation
+  - [x] 6.1 - Add a JetBrains section to `README.md`, with the import steps (Settings > Editor > Color Scheme > Import Scheme)
+  - [x] 6.2 - Update `ai-work/00-project-overview.md` for the new target and files
+  - [x] 6.3 - Check that the import steps work in the author's IDE
 - [ ] 7 - Write the tests
   - [ ] 7.1 - Test that descriptor values overlay the base, unmapped code colors are removed and the base's other attributes are unchanged
   - [ ] 7.2 - Test that no bold or italic is ever written
