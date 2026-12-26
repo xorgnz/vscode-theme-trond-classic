@@ -1,23 +1,23 @@
 ## Tasks
 
-- [ ] 1 - Confirm the jEdit style format
-  - [ ] 1.1 - Get a properties file saved from the author's jEdit with a background-colored style and a fold-line style changed
-  - [ ] 1.2 - Record the confirmed syntax for style values, backgrounds and fold-line keys, and the escaping rules, as a working note
-  - [ ] 1.3 - Check the note against the author's sample file (`view.*` keys and `\#AARRGGBB` colors)
+- [x] 1 - Confirm the jEdit style format
+  - [x] 1.1 - Get a properties file saved from the author's jEdit with a background-colored style and a fold-line style changed
+  - [x] 1.2 - Record the confirmed syntax for style values, backgrounds and fold-line keys, and the escaping rules, as a working note
+  - [x] 1.3 - Check the note against the author's sample file (`view.*` keys and `\#AARRGGBB` colors)
 - [ ] 2 - Extend the descriptor for jEdit
-  - [ ] 2.1 - Add the agnostic roles jEdit needs: error, four fold levels, current-line highlight, selected-text foreground, multiple-selection and caret (reusing existing roles where they fit)
+  - [ ] 2.1 - Add the agnostic roles jEdit needs: error, four fold levels, current-line highlight, selected-text foreground, multiple-selection, caret and the gutter colors (reusing existing roles where they fit)
   - [ ] 2.2 - Start `descriptor/editor-jedit.yaml` for anything that has no agnostic equivalent
   - [ ] 2.3 - Check that the generated VS Code theme is unchanged and that the agnostic sections contain no jEdit key names
 - [ ] 3 - Write the jEdit editor file
   - [ ] 3.1 - Create `descriptor/editor-jedit.yaml` assigning roles to the 20 token styles (comment, literal, keyword, function, label, operator, digit, markup, invalid), following PRD R2
-  - [ ] 3.2 - Map the four fold-line styles and the text area color keys
+  - [ ] 3.2 - Map the four fold-line styles, the text area color keys and the gutter color keys
   - [ ] 3.3 - Define which role wins when several roles compete for one style
   - [ ] 3.4 - Check that every style is mapped and every mapped role exists in the descriptor
 - [ ] 4 - Write the jEdit generator
   - [ ] 4.1 - Create `scripts/generate-jedit.js` exposing a name and a generate function that returns the properties content, per the generator contract
   - [ ] 4.2 - Resolve each style's foreground and, where its role has one, background, and write them in jEdit's escaped format
   - [ ] 4.3 - Never emit bold or italic, even when the role defines them
-  - [ ] 4.4 - Emit the text area, current-line, selection and fold-line entries
+  - [ ] 4.4 - Emit the text area, current-line, selection, gutter and fold-line entries
   - [ ] 4.5 - Check the generated snippet against the author's sample file format
 - [ ] 5 - Register the target with the build entry point
   - [ ] 5.1 - Add the jEdit target to the registry in `scripts/build.js` so `npm run build -- jedit` writes `themes/jedit/trond-classic.props`

@@ -36,6 +36,7 @@ Generate jEdit highlight settings from the theme descriptor (feature 01) and app
 - R4. Each style gets a foreground, and a background when its role has one. Bold and italic are never written, even if the descriptor defines them.
 - R5. Four fold-line level styles, with dark tinted backgrounds suited to the black theme, defined as new descriptor roles.
 - R6. Text area colors: background, text, caret, current line highlight, selection background, selected-text foreground and multiple-selection, from descriptor roles (adding any that are missing).
+- Gutter colors (`view.gutter.*`): background, line numbers, highlighted and current line numbers, structure highlight, markers, fold markers and focus borders, from descriptor roles (adding any that are missing). Without them jEdit's light gray gutter stays beside the black text area.
 
 ### Output and merge
 
