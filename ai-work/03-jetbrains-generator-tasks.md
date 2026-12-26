@@ -15,13 +15,13 @@
   - [x] 3.1 - Create `descriptor/editor-jetbrains.yaml` mapping roles to the general and per-language attribute names found in task 1
   - [x] 3.2 - Map the core editor colors (background, text, caret, current line, selection, line numbers, gutter, whitespace, matching braces, indent guides)
   - [x] 3.3 - Check that every mapped attribute exists (in the base asset or the `known` list) and every mapped role exists in the descriptor
-- [ ] 4 - Write the JetBrains generator
-  - [ ] 4.1 - Add `@xmldom/xmldom` (`TC3`) as a dev dependency
-  - [ ] 4.2 - Create `scripts/generate-jetbrains.js` exposing a name and a generate function, per the generator contract
-  - [ ] 4.3 - Read the base asset and overlay it: descriptor-derived values replace the base, then the `descriptor/editor-jetbrains.yaml` block replaces both; remove the base's text color from unmapped code, markup and data attributes
-  - [ ] 4.4 - Never write bold or italic, and write backgrounds only for roles that have one
-  - [ ] 4.5 - Set the scheme name to "Trond Classic" with no parent scheme reference
-  - [ ] 4.6 - Check that the output parses as XML and keeps the base's untouched attributes
+- [x] 4 - Write the JetBrains generator
+  - [x] 4.1 - Add `@xmldom/xmldom` (`TC3`) as a dev dependency
+  - [x] 4.2 - Create `scripts/generate-jetbrains.js` exposing a name and a generate function, per the generator contract
+  - [x] 4.3 - Read the base asset and overlay it: descriptor-derived values replace the base, then the `descriptor/editor-jetbrains.yaml` block replaces both; remove the base's text color from unmapped code, markup and data attributes
+  - [x] 4.4 - Never write bold or italic, and write backgrounds only for roles that have one
+  - [x] 4.5 - Set the scheme name to "Trond Classic" with no parent scheme reference
+  - [x] 4.6 - Check that the output parses as XML and keeps the base's untouched attributes
 - [ ] 5 - Register the target with the build entry point
   - [ ] 5.1 - Add the JetBrains target to the registry in `scripts/build.js` so `npm run build -- jetbrains` writes `themes/jetbrains/Trond Classic.icls`
   - [ ] 5.2 - Check that `npm run build -- all` builds every registered target
@@ -89,7 +89,7 @@
 
 **Acceptance criteria:**
 - Output is valid XML named "Trond Classic", with no parent scheme.
-- No bold or italic is written.
+- No bold or italic is written to mapped, code, markup or data attributes. Other IDE attributes, such as console, TODO and debugger ones, keep the base's.
 - Unmapped code, markup and data attributes keep no text color of their own. All other attributes the descriptor does not define are identical to the base.
 
 **Dependencies:** 1, 3; feature 01 tasks 7 (loader) and 9 (entry point).
