@@ -32,12 +32,12 @@
   - [x] 7.1 - Add a jEdit section to `README.md`: build, merge and the close-jEdit warning
   - [x] 7.2 - Update `ai-work/00-project-overview.md` for the new target and files
   - [x] 7.3 - Check that the README steps work against a copy of the sample file
-- [ ] 8 - Write the tests
-  - [ ] 8.1 - Snapshot test of the generated snippet
-  - [ ] 8.2 - Test that the merge preserves unrelated lines, ordering and line endings, appends missing keys and writes a backup
-  - [ ] 8.3 - Test that no bold or italic is ever written
-  - [ ] 8.4 - Test the competing-role rule and mapping errors
-  - [ ] 8.5 - Check that `npm test` passes
+- [x] 8 - Write the tests
+  - [x] 8.1 - Snapshot test of the generated snippet
+  - [x] 8.2 - Test that the merge preserves unrelated lines, ordering and line endings, appends missing keys and writes a backup
+  - [x] 8.3 - Test that no bold or italic is ever written
+  - [x] 8.4 - Test the competing-role rule and mapping errors
+  - [x] 8.5 - Check that `npm test` passes
 
 ## Task Details
 
