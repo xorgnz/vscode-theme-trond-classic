@@ -41,7 +41,7 @@ The descriptor covers everything the current VS Code theme styles, through a gen
 
 ## Current System Summary
 
-The descriptor in `descriptor/` is the source of truth, in layers: colors, editor-neutral concepts, per-language concepts, and one file per editor. A shared loader reads it, and `npm run build` generates the VS Code theme and the jEdit settings. `npm run deploy` installs that theme into VS Code on Windows and in WSL. `npm run check` confirms it styles everything the original hand-written theme did. For jEdit, `npm run build -- jedit --merge <file>` merges the theme into a settings file; deploy does not cover jEdit yet. The JetBrains generator is not built yet.
+The descriptor in `descriptor/` is the source of truth, in layers: colors, editor-neutral concepts, per-language concepts, and one file per editor. A shared loader reads it, and `npm run build` generates the VS Code theme and the jEdit settings. `npm run deploy` installs the VS Code theme on Windows and in WSL, and merges the jEdit settings into jEdit's settings file. `npm run check` confirms it styles everything the original hand-written theme did. The JetBrains generator is not built yet.
 
 ## Directory Guide
 
@@ -57,7 +57,7 @@ The descriptor in `descriptor/` is the source of truth, in layers: colors, edito
 
 - `descriptor/colors.yaml` and `descriptor/concepts.yaml` - The colors and what uses them.
 - `descriptor/editor-vscode.yaml` and `descriptor/editor-jedit.yaml` - Everything specific to each editor.
-- `scripts/generate-vscode.js` and `scripts/generate-jedit.js` - The generators; `scripts/apply-jedit.js` merges into jEdit's settings.
+- `scripts/generate-vscode.js` and `scripts/generate-jedit.js` - The generators; `scripts/deploy-jedit.js` and `scripts/apply-jedit.js` merge them into jEdit's settings.
 - `scripts/build.js` and `scripts/deploy.js` - The build and install entry points.
 - `deploy.local.example.json` - Template for the untracked `deploy.local.json`.
 - `package.json` - VS Code extension manifest and commands.

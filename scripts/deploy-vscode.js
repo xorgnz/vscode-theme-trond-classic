@@ -88,6 +88,7 @@ function deploy(entries, root)
         }
     }
     if (failures.length) throw new Error(failures.join('\n'));
+    console.log('Reload any open VS Code window to see the change.');
 }
 
 module.exports = { name, deploy };

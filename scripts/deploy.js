@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Add an editor by writing its module and listing it here.
-const EDITORS = [require('./deploy-vscode')];
+const EDITORS = [require('./deploy-vscode'), require('./deploy-jedit')];
 
 // The untracked config for this machine, and its template
 const root = path.join(__dirname, '..');
@@ -28,7 +28,6 @@ function main(argv)
     const editors = EDITORS.filter((editor) => (requested === 'all' ? editor.name in config : editor.name === requested));
     if (!editors.length) throw new Error(`${CONFIG} lists no supported editor`);
     for (const editor of editors) editor.deploy(config[editor.name], root);
-    console.log('Reload any open VS Code window to see the change.');
 }
 
 // Report failures without a stack trace

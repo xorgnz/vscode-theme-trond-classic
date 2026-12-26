@@ -1,14 +1,14 @@
-// The jEdit target: the generated snippet, the mapping rules and the merge into a settings file.
+// The jEdit target: the generated snippet, the mapping rules, the merge into a settings file and deploy.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { execFileSync } = require('child_process');
 const YAML = require('yaml');
 const { loadDescriptor } = require('../scripts/lib/descriptor');
 const jedit = require('../scripts/generate-jedit');
 const { apply } = require('../scripts/apply-jedit');
+const deploy = require('../scripts/deploy-jedit');
 
 const root = path.join(__dirname, '..');
 
@@ -168,15 +168,20 @@ test('a missing settings file is reported, not created', (t) =>
     assert.ok(!fs.existsSync(file));
 });
 
-test('build --merge merges for jEdit only', (t) =>
+test('deploy merges the built snippet into every configured settings file', (t) =>
 {
-    // --out keeps the run from writing into the repo.
-    const file = settings(t, 'other=1\n');
-    const out = path.join(path.dirname(file), 'snippet.props');
-    const run = (...args) => execFileSync('node', [path.join(root, 'scripts', 'build.js'), ...args], { encoding: 'utf8', stdio: 'pipe' });
+    // Silence the progress messages.
+    t.mock.method(console, 'log', () => { });
+    const files = [settings(t, 'other=1\n'), settings(t, 'other=2\n')];
+    deploy.deploy(files.map((properties) => ({ properties })), root);
+    for (const file of files) assert.match(contents(file), /^other=\d\n[\s\S]*^view\.style\.comment1=/m);
+});
 
-    run('jedit', '--out', out, '--merge', file);
-    assert.ok(contents(file).startsWith('other=1\n'));
-    assert.match(contents(file), /^view\.style\.comment1=/m);
-    assert.throws(() => run('vscode', '--out', out, '--merge', file), /--merge works with: jedit/);
+test('deploy reports bad entries and still tries the rest', (t) =>
+{
+    t.mock.method(console, 'log', () => { });
+    const file = settings(t, 'other=1\n');
+    assert.throws(() => deploy.deploy([{}, { properties: file }], root), /needs a "properties" path/);
+    assert.match(contents(file), /^view\.bgColor=/m);
+    assert.throws(() => deploy.deploy([], root), /at least one entry/);
 });

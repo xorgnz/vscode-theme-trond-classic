@@ -7,5 +7,10 @@
       "cli": "~/.vscode-server/bin/*/bin/code-server",
       "extensionsDir": "~/.vscode-server/extensions"
     }
+  ],
+  "jedit": [
+    {
+      "properties": "/mnt/c/Users/<you>/AppData/Roaming/jEdit/properties"
+    }
   ]
 }

@@ -42,11 +42,11 @@ Generate jEdit highlight settings from the theme descriptor (feature 01) and app
 ### Output and merge
 
 - R7. Generates a theme-only snippet at `themes/jedit/trond-classic.props` in jEdit's escaped format (`\#AARRGGBB` for colors).
-- R8. `--merge <file>` updates only the theme's keys in that file, keeps all other lines, order and line endings, appends missing keys, and writes a `.bak` first. It warns that jEdit must be closed, because jEdit rewrites its file on exit.
+- R8. The merge, run by deploy, updates only the theme's keys in the settings file, keeps all other lines, order and line endings, appends missing keys, and writes a `.bak` first. It warns that jEdit must be exited fully and restarted, because a running copy does not load the change.
 
 ### Deploy
 
-- `npm run deploy -- jedit` runs the merge (R8) on the settings file named in the local config file. Plain `npm run deploy` covers every configured editor.
+- `npm run deploy -- jedit` runs the merge (R8) on each settings file named in the local config file. It is the only way the merge runs; `build` only writes files. Plain `npm run deploy` covers every configured editor.
 
 ### Tests
 

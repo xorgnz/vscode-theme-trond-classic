@@ -6,7 +6,7 @@ In VS Code it styles the whole workbench (side bar, tabs, status bar, panels, wi
 
 ## Setup
 
-You need Node 22 or later, and VS Code. The commands are run from WSL.
+You need Node 22 or later, and VS Code, jEdit or both. The commands are run from WSL.
 
 ```sh
 npm install
@@ -14,26 +14,22 @@ cp deploy.local.example.json deploy.local.json   # then edit the paths
 npm run deploy
 ```
 
-Then reload VS Code, run **Preferences: Color Theme** and pick **Trond Classic**.
+Close jEdit first (see [jEdit](#jedit)). Then reload VS Code, run **Preferences: Color Theme** and pick **Trond Classic**.
 
-`deploy.local.json` lists the VS Code command lines to install into, and is not committed. The example has two entries:
+`deploy.local.json` lists what to install into on this machine, and is not committed. The example has two VS Code entries and one for jEdit:
 
 - **Windows VS Code:** replace `<you>` with your Windows user name. A system-wide install is under `/mnt/c/Program Files/Microsoft VS Code/bin/code.cmd` instead.
 - **WSL VS Code server:** works as written, once you have opened a WSL folder in VS Code at least once.
+- **jEdit:** the settings file to merge the theme into. Replace `<you>` here too.
 
 Delete an entry you don't want.
 
 ## jEdit
 
-jEdit has no theme files: its colors are lines in its settings file, among your other settings. The theme is merged into that file, changing only its own lines. `npm run deploy` does not do this yet.
+jEdit has no theme files: its colors are lines in its settings file, among your other settings. `npm run deploy` merges the theme into that file, changing only its own lines.
 
 1. Close jEdit completely (see below). A running copy neither loads the new colors nor saves its own settings afterwards.
-2. From WSL, with your Windows user name in place of `<you>`:
-
-   ```sh
-   npm run build -- jedit --merge /mnt/c/Users/<you>/AppData/Roaming/jEdit/properties
-   ```
-
+2. Run `npm run deploy`, or `npm run deploy -- jedit` to leave VS Code alone.
 3. Start jEdit.
 
 Before changing the file, the merge copies it to `properties.bak`. To go back, close jEdit and copy that over `properties`. A merge that would change nothing leaves both files alone.
@@ -52,8 +48,8 @@ Task Manager's Details tab shows it as `javaw.exe` too. Other Java programs can 
 | :------ | :----------- |
 | `npm run build` | Writes every editor's theme into `themes/` from the descriptor |
 | `npm run build -- <editor>` | Writes one: `vscode` or `jedit` |
-| `npm run build -- jedit --merge <file>` | Also merges the jEdit theme into that settings file |
-| `npm run deploy` | Builds, then installs the theme into each VS Code in `deploy.local.json` |
+| `npm run deploy` | Builds, then installs into everything in `deploy.local.json` |
+| `npm run deploy -- <editor>` | Installs into one: `vscode` or `jedit` |
 | `npm run check` | Checks that the built theme styles everything the original theme did |
 | `npm test` | Tests the loader, the generator and the coverage check, and checks sample code against VS Code's own grammars |
 | `npm run swatches` | Opens a page of every color and where it is used, and lists shared colors |
@@ -67,7 +63,7 @@ Task Manager's Details tab shows it as `javaw.exe` too. Other Java programs can 
    string: {color: blue/lighter-grey}
    ```
 
-3. Run `npm run deploy` and reload VS Code. For jEdit, run the merge above.
+3. Run `npm run deploy`, then reload VS Code and restart jEdit.
 
 To change what a name means everywhere it is used, edit its value in `descriptor/colors.yaml`.
 
